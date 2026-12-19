@@ -1,0 +1,5 @@
+_private/
+node_modules/
+.env
+*.token
+.claude/settings.local.json
