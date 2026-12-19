@@ -1,0 +1,225 @@
+/* ============================================================
+   Gubbi & Moose design tokens
+   Source of brand colours: the existing Square site and the logo.
+     Square primary  #9B804A  (gold)
+     Square secondary #132A1F (midnight green), #F2EDE3 (cream)
+     Logo (sampled, +/-4): clay #A4744C, butter #F4E4AC, cocoa #74442C, ink #3C3434
+
+   Layer 1  --md-sys-*   semantic roles. Light and dark modes change ONLY this layer.
+   Layer 2  --gm-*       brand aliases used by the components. Never mode-specific.
+
+   WCAG AA notes (computed, see docs/design-system.md):
+     #9B804A on white 3.76, on cream 3.23, white on #9B804A 3.76  -> fails 4.5:1 for text.
+     So #9B804A stays the brand and decorative colour (rules, icons, large display
+     type at 3:1). Text, links and buttons use --md-sys-color-primary, which is a
+     deeper gold (#7A6234) on light and a lighter gold (#C9AE74) on dark.
+   ============================================================ */
+
+/* ─── Self-hosted fonts (latin subset) ───────────────────────── */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/playfair-display-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/libre-franklin-latin.woff2") format("woff2");
+}
+
+/* ─── LAYER 1: semantic tokens (light) ──────────────────────── */
+:root {
+  color-scheme: light dark;
+
+  --md-sys-color-background: #f2ede3;
+  --md-sys-color-on-background: #132a1f;
+  --md-sys-color-surface: #fbf8f2;
+  --md-sys-color-on-surface: #132a1f;
+  --md-sys-color-surface-variant: #e8dfcd;
+  --md-sys-color-on-surface-variant: #4a4535;
+  --md-sys-color-surface-inverse: #132a1f;
+  --md-sys-color-on-surface-inverse: #f2ede3;
+
+  --md-sys-color-primary: #7a6234;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ecdcb5;
+  --md-sys-color-on-primary-container: #3d2f10;
+  --md-sys-color-brand: #9b804a;
+
+  --md-sys-color-secondary: #132a1f;
+  --md-sys-color-on-secondary: #f2ede3;
+
+  --md-sys-color-tertiary: #74442c;
+  --md-sys-color-on-tertiary: #ffffff;
+
+  --md-sys-color-outline: #857a62;
+  --md-sys-color-outline-variant: #d6cbb4;
+  --md-sys-color-focus: #132a1f;
+  --md-sys-color-error: #9a2a2a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-scrim: rgb(19 42 31 / 0.5);
+
+  --md-sys-shadow-color: 19 42 31;
+  --md-sys-image-dim: 1;
+  /* The original logo file has an opaque white background. Light: multiply it away on cream. Dark: seat it on a cream plate. */
+  --md-sys-logo-blend: multiply;
+  --md-sys-logo-plate: transparent;
+}
+
+/* Dark: user preference unless the page pins a theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --md-sys-color-background: #132a1f;
+    --md-sys-color-on-background: #f2ede3;
+    --md-sys-color-surface: #1a3527;
+    --md-sys-color-on-surface: #f2ede3;
+    --md-sys-color-surface-variant: #254231;
+    --md-sys-color-on-surface-variant: #d3ccba;
+    --md-sys-color-surface-inverse: #f2ede3;
+    --md-sys-color-on-surface-inverse: #132a1f;
+
+    --md-sys-color-primary: #c9ae74;
+    --md-sys-color-on-primary: #132a1f;
+    --md-sys-color-primary-container: #3b3620;
+    --md-sys-color-on-primary-container: #f1dfb2;
+    --md-sys-color-brand: #9b804a;
+
+    --md-sys-color-secondary: #f2ede3;
+    --md-sys-color-on-secondary: #132a1f;
+
+    --md-sys-color-tertiary: #e0b898;
+    --md-sys-color-on-tertiary: #132a1f;
+
+    --md-sys-color-outline: #7f947f;
+    --md-sys-color-outline-variant: #2f4d3b;
+    --md-sys-color-focus: #f2ede3;
+    --md-sys-color-error: #ffb4a9;
+    --md-sys-color-on-error: #3a0b07;
+    --md-sys-color-scrim: rgb(0 0 0 / 0.6);
+
+    --md-sys-shadow-color: 0 0 0;
+    --md-sys-image-dim: 0.92;
+    --md-sys-logo-blend: normal;
+    --md-sys-logo-plate: #fbf8f2;
+  }
+}
+:root[data-theme="dark"] {
+  --md-sys-color-background: #132a1f;
+  --md-sys-color-on-background: #f2ede3;
+  --md-sys-color-surface: #1a3527;
+  --md-sys-color-on-surface: #f2ede3;
+  --md-sys-color-surface-variant: #254231;
+  --md-sys-color-on-surface-variant: #d3ccba;
+  --md-sys-color-surface-inverse: #f2ede3;
+  --md-sys-color-on-surface-inverse: #132a1f;
+  --md-sys-color-primary: #c9ae74;
+  --md-sys-color-on-primary: #132a1f;
+  --md-sys-color-primary-container: #3b3620;
+  --md-sys-color-on-primary-container: #f1dfb2;
+  --md-sys-color-brand: #9b804a;
+  --md-sys-color-secondary: #f2ede3;
+  --md-sys-color-on-secondary: #132a1f;
+  --md-sys-color-tertiary: #e0b898;
+  --md-sys-color-on-tertiary: #132a1f;
+  --md-sys-color-outline: #7f947f;
+  --md-sys-color-outline-variant: #2f4d3b;
+  --md-sys-color-focus: #f2ede3;
+  --md-sys-color-error: #ffb4a9;
+  --md-sys-color-on-error: #3a0b07;
+  --md-sys-color-scrim: rgb(0 0 0 / 0.6);
+  --md-sys-shadow-color: 0 0 0;
+  --md-sys-image-dim: 0.92;
+  --md-sys-logo-blend: normal;
+  --md-sys-logo-plate: #fbf8f2;
+}
+
+/* ─── LAYER 2: brand aliases ────────────────────────────────── */
+:root {
+  /* Colour roles */
+  --gm-bg: var(--md-sys-color-background);
+  --gm-text: var(--md-sys-color-on-background);
+  --gm-text-muted: var(--md-sys-color-on-surface-variant);
+  --gm-surface: var(--md-sys-color-surface);
+  --gm-surface-alt: var(--md-sys-color-surface-variant);
+  --gm-inverse: var(--md-sys-color-surface-inverse);
+  --gm-on-inverse: var(--md-sys-color-on-surface-inverse);
+  --gm-accent: var(--md-sys-color-primary);          /* text, links, buttons */
+  --gm-on-accent: var(--md-sys-color-on-primary);
+  --gm-accent-soft: var(--md-sys-color-primary-container);
+  --gm-on-accent-soft: var(--md-sys-color-on-primary-container);
+  --gm-brand: var(--md-sys-color-brand);              /* decorative only */
+  --gm-button-bg: var(--md-sys-color-secondary);
+  --gm-button-text: var(--md-sys-color-on-secondary);
+  --gm-clay: var(--md-sys-color-tertiary);
+  --gm-border: var(--md-sys-color-outline-variant);
+  --gm-border-strong: var(--md-sys-color-outline);
+  --gm-focus: var(--md-sys-color-focus);
+  --gm-error: var(--md-sys-color-error);
+  --gm-scrim: var(--md-sys-color-scrim);
+  --gm-logo-blend: var(--md-sys-logo-blend);
+  --gm-logo-plate: var(--md-sys-logo-plate);
+  --gm-image-dim: var(--md-sys-image-dim);
+
+  /* Logo palette: constants, same in both modes */
+  --gm-logo-clay: #a4744c;
+  --gm-logo-butter: #f4e4ac;
+  --gm-logo-cocoa: #74442c;
+  --gm-logo-ink: #3c3434;
+
+  /* Type */
+  --gm-font-display: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --gm-font-body: "Libre Franklin", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gm-step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --gm-step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --gm-step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --gm-step-2: clamp(1.4rem, 1.25rem + 0.75vw, 1.7rem);
+  --gm-step-3: clamp(1.75rem, 1.45rem + 1.5vw, 2.4rem);
+  --gm-step-4: clamp(2.2rem, 1.7rem + 2.5vw, 3.5rem);
+  --gm-step-5: clamp(2.7rem, 1.9rem + 4vw, 4.9rem);
+  --gm-leading-tight: 1.1;
+  --gm-leading-body: 1.6;
+
+  /* Space (4px base) */
+  --gm-space-1: 0.25rem;
+  --gm-space-2: 0.5rem;
+  --gm-space-3: 0.75rem;
+  --gm-space-4: 1rem;
+  --gm-space-5: 1.5rem;
+  --gm-space-6: 2rem;
+  --gm-space-7: 3rem;
+  --gm-space-8: 4.5rem;
+  --gm-space-9: 6.5rem;
+
+  /* Shape: Square used 4px cards and 8px buttons; kept, plus the arch from the logo's soft forms */
+  --gm-radius-sm: 4px;
+  --gm-radius-md: 8px;
+  --gm-radius-lg: 16px;
+  --gm-radius-arch: 999px 999px var(--gm-radius-md) var(--gm-radius-md);
+
+  /* Elevation */
+  --gm-shadow-1: 0 1px 2px rgb(var(--md-sys-shadow-color) / 0.08), 0 2px 8px rgb(var(--md-sys-shadow-color) / 0.06);
+  --gm-shadow-2: 0 4px 12px rgb(var(--md-sys-shadow-color) / 0.1), 0 12px 32px rgb(var(--md-sys-shadow-color) / 0.1);
+
+  /* Layout */
+  --gm-container: 76rem;
+  --gm-gutter: clamp(1rem, 4vw, 2rem);
+  --gm-header-h: 4.25rem;
+
+  /* Motion */
+  --gm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gm-dur: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --gm-dur: 0ms; }
+}
