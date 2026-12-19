@@ -8,7 +8,7 @@
    Layer 1  --md-sys-*   semantic roles. Light and dark modes change ONLY this layer.
    Layer 2  --gm-*       brand aliases used by the components. Never mode-specific.
 
-   WCAG AA notes (computed, see docs/design-system.md):
+   WCAG AA notes (computed with the contrast checker):
      #9B804A on white 3.76, on cream 3.23, white on #9B804A 3.76  -> fails 4.5:1 for text.
      So #9B804A stays the brand and decorative colour (rules, icons, large display
      type at 3:1). Text, links and buttons use --md-sys-color-primary, which is a
