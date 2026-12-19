@@ -1,0 +1,3 @@
+# PREVIEW SITE: not for indexing. Replace with an Allow rule and a Sitemap line at launch.
+User-agent: *
+Disallow: /
