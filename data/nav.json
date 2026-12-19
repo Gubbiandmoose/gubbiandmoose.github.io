@@ -8,103 +8,108 @@
     {
       "id": "shop",
       "label": "Shop",
-      "url": "/products.html",
+      "url": "/shop/all.html",
+      "columns": "2.2fr 1fr",
       "groups": [
         {
           "heading": "Shop by category",
-          "from": "categories"
+          "from": "categories",
+          "layout": "cards"
         },
         {
           "heading": "Collections",
-          "from": "collections"
+          "from": "collections",
+          "layout": "chips",
+          "single": true
         }
       ],
       "viewAll": {
         "label": "See everything",
-        "url": "/products.html"
+        "url": "/shop/all.html"
       }
     },
     {
       "id": "gifts",
       "label": "Gifts",
       "url": "/collections/gifts-under-20.html",
+      "columns": "1.5fr 1fr",
       "groups": [
         {
           "heading": "Gift ideas",
-          "items": [
-            {
-              "label": "Gifts under $20",
-              "url": "/collections/gifts-under-20.html",
-              "desc": "Small pieces that wrap well"
-            },
-            {
-              "label": "Sets and boxes",
-              "url": "/collections/gift-sets.html",
-              "desc": "Ready to give, nothing to assemble"
-            },
-            {
-              "label": "Custom and party favours",
-              "url": "/collections/custom-favours.html",
-              "desc": "Your colours, your words"
-            }
-          ]
+          "from": "collections",
+          "layout": "cards"
         },
         {
           "heading": "By occasion",
-          "from": "tags:occasion"
+          "from": "tags:occasion",
+          "layout": "chips",
+          "single": true
         }
       ],
       "viewAll": {
         "label": "All gifting pieces",
-        "url": "/products.html?tags=gift"
+        "url": "/shop/all.html?tags=gift"
       }
     },
     {
       "id": "explore",
       "label": "Scents & materials",
-      "url": "/products.html",
+      "url": "/shop/all.html",
+      "columns": "1.5fr 1fr",
       "groups": [
         {
           "heading": "Shop by scent",
-          "from": "tags:scent"
+          "from": "tags:scent",
+          "layout": "chips"
         },
         {
           "heading": "Shop by material",
-          "from": "tags:material"
+          "from": "tags:material",
+          "layout": "chips"
         }
       ],
       "viewAll": {
         "label": "Browse all filters",
-        "url": "/products.html"
+        "url": "/shop/all.html"
       }
     },
     {
       "id": "ingredients",
       "label": "Ingredients",
-      "url": "/ingredients.html"
+      "url": "/about/ingredients.html"
     },
     {
       "id": "about",
       "label": "About",
-      "url": "/about.html",
+      "url": "/about/our-story.html",
+      "compact": true,
       "groups": [
         {
-          "heading": "About",
+          "heading": "About us",
           "items": [
             {
               "label": "Our story",
-              "url": "/about.html",
-              "desc": "Two people, one home studio in Ottawa"
+              "url": "/about/our-story.html",
+              "desc": "Two people, one home studio in Ottawa",
+              "icon": "heart"
             },
             {
               "label": "Ingredients and documents",
-              "url": "/ingredients.html",
-              "desc": "What is in each piece"
+              "url": "/about/ingredients.html",
+              "desc": "What is in each piece",
+              "icon": "leaf"
+            },
+            {
+              "label": "Custom orders and favours",
+              "url": "/collections/custom-favours.html",
+              "desc": "Your colours, your words",
+              "icon": "palette"
             },
             {
               "label": "Instagram",
               "url": "https://www.instagram.com/gubbiandmoose/",
               "desc": "New pieces and works in progress",
+              "icon": "instagram",
               "external": true
             }
           ]
@@ -114,25 +119,29 @@
     {
       "id": "help",
       "label": "Help",
-      "url": "/faqs.html",
+      "url": "/help/faqs.html",
+      "compact": true,
       "groups": [
         {
           "heading": "Help",
           "items": [
             {
               "label": "FAQs",
-              "url": "/faqs.html",
-              "desc": "Care, heat, food contact and customising"
+              "url": "/help/faqs.html",
+              "desc": "Ordering, care, heat and customising",
+              "icon": "question"
             },
             {
               "label": "Returns",
-              "url": "/returns.html",
-              "desc": "14 days, unused and in original packaging"
+              "url": "/help/returns.html",
+              "desc": "14 days, unused and in original packaging",
+              "icon": "return"
             },
             {
               "label": "Contact",
-              "url": "/contact.html",
-              "desc": "Custom orders, party favours, wholesale"
+              "url": "/help/contact.html",
+              "desc": "Custom orders, party favours, wholesale",
+              "icon": "mail"
             }
           ]
         }
@@ -152,7 +161,7 @@
         "extra": [
           {
             "label": "All products",
-            "url": "/products.html"
+            "url": "/shop/all.html"
           }
         ]
       },
@@ -165,15 +174,15 @@
         "items": [
           {
             "label": "Ingredients and documents",
-            "url": "/ingredients.html"
+            "url": "/about/ingredients.html"
           },
           {
             "label": "About",
-            "url": "/about.html"
+            "url": "/about/our-story.html"
           },
           {
             "label": "FAQs",
-            "url": "/faqs.html"
+            "url": "/help/faqs.html"
           }
         ]
       },
@@ -182,11 +191,11 @@
         "items": [
           {
             "label": "Returns",
-            "url": "/returns.html"
+            "url": "/help/returns.html"
           },
           {
             "label": "Contact",
-            "url": "/contact.html"
+            "url": "/help/contact.html"
           },
           {
             "label": "Instagram",

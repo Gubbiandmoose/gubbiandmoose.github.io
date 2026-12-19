@@ -1,0 +1,41 @@
+{
+  "_help": "Text for the About page. Photos are product slugs. Categories are ids from taxonomy.json. Icons: heart, gift, leaf, mail, instagram, return, question, flame, pin, lock, truck, palette, box, spark.",
+  "hero": {
+    "title": "Made at home, with a lot of heart.",
+    "lead": "Each piece here is handcrafted at home in Ottawa, in small batches, by a little team of two.",
+    "photos": ["firefly-glow-candle-holder", "peony-candle-bouquet"],
+    "primary": { "label": "Shop the studio", "url": "/shop/all.html" },
+    "secondary": { "label": "What we use", "url": "/about/ingredients.html" }
+  },
+  "make": {
+    "title": "What we make",
+    "intro": "Three kinds of things, all made by hand.",
+    "items": [
+      { "category": "candles", "text": "Soy wax, soy blends and beeswax, poured, rolled and shaped by hand." },
+      { "category": "home-fragrance", "text": "Reed diffusers and refillable car diffusers." },
+      { "category": "home-decor", "text": "Trays, bowls, candle holders and incense holders from a blend of concrete and plant-derived monomers." }
+    ]
+  },
+  "story": {
+    "kicker": "How it started",
+    "title": "A simple idea.",
+    "paragraphs": [
+      "After countless experiments with materials, we settled on the blends we use today. I started with a simple idea: bring the best of what I make to you, and share the journey along the way.",
+      "The brand celebrates remarkable bonds and friendships, whether you bring a piece home or give it to someone you love. Our little team is the hubby and I."
+    ]
+  },
+  "values": {
+    "title": "What we care about",
+    "items": [
+      { "icon": "heart", "title": "Small batches", "text": "Made by hand at home, so colours and finishes vary a little from piece to piece." },
+      { "icon": "gift", "title": "Made for gifting", "text": "Many pieces can be made in your colours for weddings, showers and parties.", "url": "/collections/custom-favours.html", "linkLabel": "See custom and party favours" },
+      { "icon": "leaf", "title": "Ingredients in the open", "text": "Every product page lists its materials, and supplier documents are gathered in one place.", "url": "/about/ingredients.html", "linkLabel": "Materials and documents" }
+    ]
+  },
+  "cta": {
+    "title": "Have something in mind?",
+    "text": "Tell us about the occasion, the colours and the date. We usually have plenty of ideas.",
+    "primary": { "label": "Get in touch", "url": "/help/contact.html" },
+    "secondary": { "label": "Browse everything", "url": "/shop/all.html" }
+  }
+}

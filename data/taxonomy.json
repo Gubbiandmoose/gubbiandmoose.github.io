@@ -3,7 +3,7 @@
     {
       "id": "candles",
       "label": "Candles",
-      "url": "/candles.html",
+      "url": "/shop/candles.html",
       "blurb": "Hand-poured, hand-rolled and hand-dipped candles: beeswax tapers, sculpted blooms, gift sets.",
       "intro": "Every candle is made by hand in Ottawa, in small batches. Wax types are listed on each product page, with supplier documents on the ingredients page.",
       "cover": "marbled-beeswax-taper-candle-pair"
@@ -11,7 +11,7 @@
     {
       "id": "home-fragrance",
       "label": "Home Fragrance",
-      "url": "/home-fragrance.html",
+      "url": "/shop/home-fragrance.html",
       "blurb": "Flame-free reed diffusers for the home and refillable diffusers for the car.",
       "intro": "Reed diffusers for a steady, flame-free scent at home, and compact refillable diffusers for the car.",
       "cover": "refillable-car-diffusers"
@@ -19,7 +19,7 @@
     {
       "id": "home-decor",
       "label": "Home Decor",
-      "url": "/home-decor.html",
+      "url": "/shop/home-decor.html",
       "blurb": "Trays, bowls, pots and holders, shaped by hand in soft colours and marble effects.",
       "intro": "Small, useful pieces for shelves, coffee tables and bedside tables: trinket trays, incense holders, candle holders and mini bowls.",
       "cover": "cloud-tray"

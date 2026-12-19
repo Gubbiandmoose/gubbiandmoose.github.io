@@ -5,7 +5,7 @@
     "text": "Beeswax tapers, floral candle bouquets, reed diffusers and small decor pieces. Everything is made at home in small batches, so no two are exactly alike.",
     "primary": {
       "label": "Shop everything",
-      "url": "/products.html"
+      "url": "/shop/all.html"
     },
     "secondary": {
       "label": "Gifts under $20",
@@ -30,7 +30,7 @@
     ],
     "link": {
       "label": "See materials and documents",
-      "url": "/ingredients.html"
+      "url": "/about/ingredients.html"
     }
   },
   "custom": {
@@ -38,7 +38,7 @@
     "text": "Many pieces can be made in your colours, with your words on the packaging. Tell us what you have in mind before you order.",
     "link": {
       "label": "Ask about custom orders",
-      "url": "/contact.html"
+      "url": "/help/contact.html"
     },
     "secondary": {
       "label": "Custom and party favours",

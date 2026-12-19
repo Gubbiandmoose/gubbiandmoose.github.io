@@ -1,0 +1,19 @@
+{
+  "_help": "Returns page. {email} is filled from site.json. Use [label](url) for links.",
+  "title": "Returns",
+  "lead": "Thank you for shopping our handmade art. If you are not fully satisfied, we are happy to help.",
+  "primary": { "label": "Email us about a return", "url": "mailto:{email}?subject=Return%20or%20damaged%20item" },
+  "secondary": { "label": "Read the FAQs", "url": "/help/faqs.html" },
+  "cards": [
+    { "icon": "return", "title": "14 days", "text": "Returns are accepted within 14 days of delivery." },
+    { "icon": "box", "title": "Unused, in original packaging", "text": "Items must be unused and in their original condition and packaging." },
+    { "icon": "palette", "title": "Custom pieces are final sale", "text": "Custom and personalised pieces cannot be returned." }
+  ],
+  "more": {
+    "title": "Damaged or not as ordered?",
+    "items": [
+      "If an item arrives damaged or is not what you ordered, contact us within 5 days of delivery with photos at [{email}](mailto:{email}).",
+      "Return shipping is the buyer's responsibility unless the item is defective."
+    ]
+  }
+}

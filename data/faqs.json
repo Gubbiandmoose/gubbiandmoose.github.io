@@ -1,0 +1,42 @@
+{
+  "_help": "FAQ groups. Use [label](/path) in an answer to add a link. Set open to true to expand a group's first question.",
+  "title": "FAQs",
+  "lead": "Quick answers about ordering, care and custom pieces.",
+  "primary": { "label": "Ask us something else", "url": "/help/contact.html" },
+  "secondary": { "label": "Returns", "url": "/help/returns.html" },
+  "groups": [
+    {
+      "title": "Ordering and delivery",
+      "icon": "truck",
+      "open": true,
+      "items": [
+        { "q": "How do I order?", "a": "Open a product and press Choose options and check out. That takes you to the same product on our Square store, where you pick your option, choose pickup, delivery or shipping, and pay securely. Square handles the cart and payment." },
+        { "q": "How does pickup, delivery and shipping work?", "a": "Local pickup in Ottawa is free. Local delivery and shipping are also offered. You choose at Square checkout, where the options and prices are shown before you pay. If you pick pickup we confirm the time with you." }
+      ]
+    },
+    {
+      "title": "Care and use",
+      "icon": "leaf",
+      "items": [
+        { "q": "Are the products waterproof?", "a": "The decor pieces have a water-resistant coating that can weaken over the years depending on use. They can be resealed with any sealant made for porous materials." },
+        { "q": "How do I clean the products?", "a": "Wipe them with a cloth, damp or dry, and clean stains straight away. Please do not use harsh chemicals or detergents." },
+        { "q": "Can I put food on the trays and bowls?", "a": "We are gathering documentation for the coating we use and will answer this properly once it is published on the [ingredients page](/about/ingredients.html). Until then, please treat the pieces as decor." },
+        { "q": "Are the pieces breakable?", "a": "They are made to be durable, but they can break if dropped on a hard surface." },
+        { "q": "Can I stand candles or incense on the holders?", "a": "Yes, the holders are made for candles and incense sticks. They are not microwave or oven safe." },
+        { "q": "Why do the colours differ from the photos?", "a": "Every piece is made by hand, so colours and finishes vary slightly from one to the next." }
+      ]
+    },
+    {
+      "title": "Custom orders",
+      "icon": "palette",
+      "items": [
+        { "q": "Can I customise my order?", "a": "Yes, we would love to hear your ideas and help bring them to life on a budget. We also have plenty of ideas for wedding and party favours, and we can make custom candles too. Let us know in advance. [Get in touch](/help/contact.html)." }
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Still have a question?",
+    "text": "Email us or message us on Instagram. We are happy to help.",
+    "primary": { "label": "Contact us", "url": "/help/contact.html" }
+  }
+}

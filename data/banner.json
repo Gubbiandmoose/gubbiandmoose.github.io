@@ -15,7 +15,7 @@
       "start": "",
       "end": "",
       "message": "Free local pickup in Ottawa.",
-      "link": { "label": "How it works", "url": "/faqs.html" }
+      "link": { "label": "How it works", "url": "/help/faqs.html" }
     },
     {
       "id": "discount-code-example",
@@ -24,7 +24,7 @@
       "end": "",
       "message": "Use code YOURCODE at checkout for a little off.",
       "code": "YOURCODE",
-      "link": { "label": "Shop now", "url": "/products.html" },
+      "link": { "label": "Shop now", "url": "/shop/all.html" },
       "note": "Example only. Codes must first exist in Square. This site only displays them."
     }
   ]
