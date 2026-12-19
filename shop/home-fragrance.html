@@ -53,7 +53,13 @@
       <label class="gm-sort">Sort by <select id="sort"><option value="recommended">Recommended</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="name">Name</option></select></label>
     </div>
   </div>
-  <div id="filters" class="gm-filterpanel" hidden></div>
+  <dialog id="filters-dialog" class="gm-modal" aria-labelledby="filters-title">
+    <div class="gm-modal__box">
+      <div class="gm-modal__head"><h2 id="filters-title" class="gm-modal__title">Filters</h2><button type="button" class="gm-iconbtn" id="filters-close" aria-label="Close filters"><span aria-hidden="true">×</span></button></div>
+      <div id="filters" class="gm-filterpanel"></div>
+      <div class="gm-modal__foot"><button type="button" class="gm-link-btn" id="filters-clear" hidden>Clear all</button><button type="button" class="gm-btn" id="filters-done">Show <span id="filters-count">results</span></button></div>
+    </div>
+  </dialog>
   <ul id="active-filters" class="gm-activefilters" aria-label="Active filters"></ul>
   <ul id="grid" class="gm-grid"></ul>
 </div>

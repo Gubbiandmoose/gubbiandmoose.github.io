@@ -92,9 +92,14 @@ export async function catalog() {
   const filtersEl = $("#filters");
   const toggleBtn = $("#filters-toggle");
   const activeEl = $("#active-filters");
-  const setPanel = (on) => { filtersEl.hidden = !on; toggleBtn.setAttribute("aria-expanded", String(on)); };
-  toggleBtn.addEventListener("click", () => setPanel(filtersEl.hidden));
-  setPanel(state.tags.size > 0 || !!state.category); // a shared link with filters opens the panel
+  // Filters live in a modal: clicking the dimmed area, pressing Escape or Done closes it.
+  const dlg = $("#filters-dialog");
+  toggleBtn.addEventListener("click", () => { dlg.showModal(); toggleBtn.setAttribute("aria-expanded", "true"); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => toggleBtn.setAttribute("aria-expanded", "false"));
+  $("#filters-close").addEventListener("click", () => dlg.close());
+  $("#filters-done").addEventListener("click", () => dlg.close());
+  $("#filters-clear").addEventListener("click", () => { state.tags.clear(); state.category = ""; update(); });
   const gridEl = $("#grid");
   const statusEl = $("#result-status");
   const clearBtn = h("button", { type: "button", class: "gm-link-btn", onclick: () => { state.tags.clear(); state.category = ""; update(); } }, "Clear filters");
@@ -138,6 +143,8 @@ export async function catalog() {
       ...(state.category ? [h("li", {}, h("button", { type: "button", class: "gm-remove", "aria-label": `Remove filter ${cat.catById[state.category].label}`, onclick: () => { state.category = ""; update(); } }, cat.catById[state.category].label, h("span", { "aria-hidden": "true" }, " ×")))] : []),
       ...[...state.tags].map((t) => h("li", {}, h("button", { type: "button", class: "gm-remove", "aria-label": `Remove filter ${cat.tagById[t].label}`, onclick: () => { state.tags.delete(t); update(); } }, cat.tagById[t].label, h("span", { "aria-hidden": "true" }, " ×"))))
     );
+    $("#filters-count").textContent = `${list.length} ${list.length === 1 ? "product" : "products"}`;
+    $("#filters-clear").hidden = !(state.tags.size || state.category);
     toggleBtn.firstChild.textContent = state.tags.size + (state.category ? 1 : 0) ? `Filters (${state.tags.size + (state.category ? 1 : 0)})` : "Filters";
     gridEl.replaceChildren(...list.map((p) => h("li", {}, productCard(cat, p, undefined, "h2"))));
     const active = state.tags.size + (state.category ? 1 : 0);
