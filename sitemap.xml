@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gubbiandmoose.com/</loc></url>
-  <url><loc>https://gubbiandmoose.com/products.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/candles.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/home-fragrance.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/home-decor.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/shop/all.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/shop/candles.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/shop/home-fragrance.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/shop/home-decor.html</loc></url>
   <url><loc>https://gubbiandmoose.com/collections/gifts-under-20.html</loc></url>
   <url><loc>https://gubbiandmoose.com/collections/gift-sets.html</loc></url>
   <url><loc>https://gubbiandmoose.com/collections/custom-favours.html</loc></url>
@@ -26,10 +26,10 @@
   <url><loc>https://gubbiandmoose.com/products/spiral-incense-holder-with-tray.html</loc></url>
   <url><loc>https://gubbiandmoose.com/products/spiral-incense-stick-holder.html</loc></url>
   <url><loc>https://gubbiandmoose.com/products/vase-with-floral-candle-bouquet.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/ingredients.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/about.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/faqs.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/returns.html</loc></url>
-  <url><loc>https://gubbiandmoose.com/contact.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/about/ingredients.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/about/our-story.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/help/faqs.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/help/returns.html</loc></url>
+  <url><loc>https://gubbiandmoose.com/help/contact.html</loc></url>
   <url><loc>https://gubbiandmoose.com/search.html</loc></url>
 </urlset>

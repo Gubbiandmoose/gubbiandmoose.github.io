@@ -29,28 +29,33 @@
 <a class="gm-skip" href="#main">Skip to content</a>
 <div id="gm-banner" class="gm-banner" role="region" aria-label="Announcement"></div>
 <header id="gm-header" class="gm-header">
-  <noscript><div class="gm-container gm-noscript"><a href="/">Gubbi &amp; Moose</a> · <a href="/products.html">Shop</a> · <a href="/ingredients.html">Ingredients</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a></div></noscript>
+  <noscript><div class="gm-container gm-noscript"><a href="/">Gubbi &amp; Moose</a> · <a href="/shop/all.html">Shop</a> · <a href="/about/ingredients.html">Ingredients</a> · <a href="/about/our-story.html">About</a> · <a href="/help/contact.html">Contact</a></div></noscript>
 </header>
 <main id="main">
-<header class="gm-pagehead">
-  <div class="gm-container">
-    <nav aria-label="Breadcrumb"><ol class="gm-crumbs"><li><a href="/">Home</a></li><li><a href="/products.html">Shop</a></li><li aria-current="page">Custom &amp; party favours</li></ol></nav>
-    <p class="gm-eyebrow">Collection</p>
-    <h1 class="gm-h1">Custom &amp; party favours</h1>
-    <p class="gm-lead">Weddings, baby showers, housewarmings. Many pieces can be made in your colours or with your words. Tell us what you have in mind before you order.</p>
-    <p class="gm-actions"><a class="gm-btn" href="#grid">Browse the pieces</a><a class="gm-btn gm-btn--ghost" href="/contact.html">Ask about a custom order</a></p>
-    <ul class="gm-pills" id="other-hubs" aria-label="More to browse"></ul>
+<header class="gm-pagehead gm-pagehead--split">
+  <div class="gm-container gm-pagehead__grid">
+    <div class="gm-pagehead__copy">
+      <nav aria-label="Breadcrumb"><ol class="gm-crumbs"><li><a href="/">Home</a></li><li><a href="/shop/all.html">Shop</a></li><li aria-current="page">Custom &amp; party favours</li></ol></nav>
+      <p class="gm-eyebrow">Collection</p>
+      <h1 class="gm-h1">Custom &amp; party favours</h1>
+      <p class="gm-lead">Weddings, baby showers, housewarmings. Many pieces can be made in your colours or with your words. Tell us what you have in mind before you order.</p>
+      <p class="gm-actions"><a class="gm-btn" href="#grid">Browse the pieces</a><a class="gm-btn gm-btn--ghost" href="/help/contact.html">Ask about a custom order</a></p>
+      <ul class="gm-pills" id="other-hubs" aria-label="More to browse"></ul>
+    </div>
+    <div class="gm-pagehead__art" id="hub-art"></div>
   </div>
 </header>
 <div class="gm-container gm-catalog">
-  <details class="gm-filters" id="filters-wrap"><summary>Filter</summary><div id="filters"></div></details>
-  <div class="gm-catalog__results">
-    <div class="gm-toolbar">
-      <p id="result-status" role="status" aria-live="polite"></p>
+  <div class="gm-toolbar">
+    <p id="result-status" role="status" aria-live="polite"></p>
+    <div class="gm-toolbar__ctl">
+      <button type="button" class="gm-filterbtn" id="filters-toggle" aria-expanded="false" aria-controls="filters"><span>Filters</span></button>
       <label class="gm-sort">Sort by <select id="sort"><option value="recommended">Recommended</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="name">Name</option></select></label>
     </div>
-    <ul id="grid" class="gm-grid"></ul>
   </div>
+  <div id="filters" class="gm-filterpanel" hidden></div>
+  <ul id="active-filters" class="gm-activefilters" aria-label="Active filters"></ul>
+  <ul id="grid" class="gm-grid"></ul>
 </div>
 </main>
 <footer id="gm-footer" class="gm-footer"></footer>

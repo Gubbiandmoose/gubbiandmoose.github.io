@@ -1,5 +1,5 @@
 /* Page renderers. Each reads its mount points and the data files only. */
-import { h, getJSON, loadCatalog, productCard, priceLabel, related, inCategory, inCollection, setMeta, statusLabel, money } from "./core.js";
+import { h, getJSON, loadCatalog, productCard, priceLabel, related, inCategory, inCollection, setMeta, statusLabel, money, icon, photoFor } from "./core.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -48,7 +48,21 @@ export async function home() {
 
   // Promises
   const pr = $("#promises");
-  cat.site.promises.forEach((x) => pr.append(h("li", {}, h("h3", {}, x.title), h("p", {}, x.text))));
+  cat.site.promises.forEach((x) => pr.append(h("li", {}, x.icon && h("span", { class: "gm-iconcard__icon" }, icon(x.icon)), h("h3", {}, x.title), h("p", {}, x.text))));
+
+  // Browse by scent and by occasion: round photos from the products that carry each tag
+  const strip = (mountId, group) => {
+    const mount = $(mountId);
+    if (!mount) return;
+    cat.taxonomy.tags.filter((t) => t.group === group).forEach((t) => {
+      const ph = photoFor(cat, "tag", t.id);
+      mount.append(h("li", {}, h("a", { class: "gm-bubble", href: `/shop/all.html?tags=${t.id}` },
+        ph ? h("img", { src: ph.src, alt: "", width: 160, height: 160, loading: "lazy", decoding: "async" }) : h("span", { class: "gm-bubble__img" }),
+        h("span", { class: "gm-bubble__label" }, t.label))));
+    });
+  };
+  strip("#home-scents", "scent");
+  strip("#home-occasions", "occasion");
 }
 
 /* ── Catalogue / hubs ──────────────────────────────────────── */
@@ -75,19 +89,19 @@ export async function catalog() {
   if (type === "all" && cat.catById[q.get("category")]) state.category = q.get("category");
   if (["price-asc", "price-desc", "name"].includes(q.get("sort"))) state.sort = q.get("sort");
 
-  const wrap = $("#filters-wrap");
-  const mq = matchMedia("(min-width: 62rem)");
-  const syncWrap = () => { wrap.open = mq.matches; };
-  syncWrap();
-  mq.addEventListener("change", syncWrap);
   const filtersEl = $("#filters");
+  const toggleBtn = $("#filters-toggle");
+  const activeEl = $("#active-filters");
+  const setPanel = (on) => { filtersEl.hidden = !on; toggleBtn.setAttribute("aria-expanded", String(on)); };
+  toggleBtn.addEventListener("click", () => setPanel(filtersEl.hidden));
+  setPanel(state.tags.size > 0 || !!state.category); // a shared link with filters opens the panel
   const gridEl = $("#grid");
   const statusEl = $("#result-status");
   const clearBtn = h("button", { type: "button", class: "gm-link-btn", onclick: () => { state.tags.clear(); state.category = ""; update(); } }, "Clear filters");
 
   const countFor = (pred) => items.filter(pred).length;
-  const chip = (label, pressed, count, onclick) =>
-    h("button", { type: "button", class: "gm-chip", "aria-pressed": String(pressed), onclick }, label, h("span", { class: "gm-chip__n" }, count));
+  const chip = (key, label, pressed, count, onclick) =>
+    h("button", { type: "button", class: "gm-chip", "aria-pressed": String(pressed), dataset: { key }, onclick }, label, h("span", { class: "gm-chip__n" }, count));
 
   function buildFilters() {
     filtersEl.replaceChildren();
@@ -95,14 +109,14 @@ export async function catalog() {
       filtersEl.append(
         h("fieldset", { class: "gm-filter" }, h("legend", {}, "Category"),
           h("div", { class: "gm-chips" },
-            cat.taxonomy.categories.map((c) => chip(c.label, state.category === c.id, countFor((p) => inCategory(p, c.id)), () => { state.category = state.category === c.id ? "" : c.id; update(); }))))
+            cat.taxonomy.categories.map((c) => chip(`c:${c.id}`, c.label, state.category === c.id, countFor((p) => inCategory(p, c.id)), () => { state.category = state.category === c.id ? "" : c.id; update(); }))))
       );
     }
     groups.forEach((g) => {
       filtersEl.append(
         h("fieldset", { class: "gm-filter" }, h("legend", {}, g.label),
           h("div", { class: "gm-chips" },
-            g.tags.map((t) => chip(t.label, state.tags.has(t.id), countFor((p) => p.tags.includes(t.id)), () => { state.tags.has(t.id) ? state.tags.delete(t.id) : state.tags.add(t.id); update(); }))))
+            g.tags.map((t) => chip(`t:${t.id}`, t.label, state.tags.has(t.id), countFor((p) => p.tags.includes(t.id)), () => { state.tags.has(t.id) ? state.tags.delete(t.id) : state.tags.add(t.id); update(); }))))
       );
     });
   }
@@ -117,10 +131,17 @@ export async function catalog() {
 
   function update(first) {
     const list = visible();
+    const focusKey = document.activeElement?.dataset?.key;
     buildFilters();
+    if (focusKey) filtersEl.querySelector(`[data-key="${focusKey}"]`)?.focus();
+    activeEl.replaceChildren(
+      ...(state.category ? [h("li", {}, h("button", { type: "button", class: "gm-remove", "aria-label": `Remove filter ${cat.catById[state.category].label}`, onclick: () => { state.category = ""; update(); } }, cat.catById[state.category].label, h("span", { "aria-hidden": "true" }, " ×")))] : []),
+      ...[...state.tags].map((t) => h("li", {}, h("button", { type: "button", class: "gm-remove", "aria-label": `Remove filter ${cat.tagById[t].label}`, onclick: () => { state.tags.delete(t); update(); } }, cat.tagById[t].label, h("span", { "aria-hidden": "true" }, " ×"))))
+    );
+    toggleBtn.firstChild.textContent = state.tags.size + (state.category ? 1 : 0) ? `Filters (${state.tags.size + (state.category ? 1 : 0)})` : "Filters";
     gridEl.replaceChildren(...list.map((p) => h("li", {}, productCard(cat, p, undefined, "h2"))));
     const active = state.tags.size + (state.category ? 1 : 0);
-    statusEl.replaceChildren(`${list.length} ${list.length === 1 ? "product" : "products"}`, active ? [" ", clearBtn] : "");
+    statusEl.replaceChildren(`${list.length} ${list.length === 1 ? "product" : "products"}`, ...(active ? [" ", clearBtn] : []));
     if (!list.length) gridEl.append(h("li", { class: "gm-empty" }, "Nothing matches those filters. Try removing one."));
     const sp = new URLSearchParams();
     if (state.category) sp.set("category", state.category);
@@ -139,6 +160,13 @@ export async function catalog() {
   if (sib) {
     const links = [...cat.taxonomy.categories, ...cat.taxonomy.collections.filter((c) => c.active)].filter((c) => c.id !== id);
     links.forEach((c) => sib.append(h("li", {}, h("a", { href: c.url, class: "gm-pill" }, c.label))));
+  }
+  // Cover photo beside the title on category and collection pages
+  const art = $("#hub-art");
+  if (art) {
+    const cover = hub && cat.products.find((p) => p.slug === hub.cover)?.images[0];
+    if (cover) art.append(h("img", { src: cover.src, alt: cover.alt, width: 600, height: 750, loading: "eager", decoding: "async" }));
+    else art.remove();
   }
   if (hub) setMeta({ title: `${hub.label} | Gubbi & Moose` });
 }
@@ -219,7 +247,7 @@ export async function product() {
     $("#p-ingredients-list").append(
       ...list.map((i) =>
         h("li", { class: "gm-mat" },
-          h("div", {}, h("h3", { class: "gm-mat__name" }, h("a", { href: `/ingredients.html#${i.id}` }, i.name)), h("p", { class: "gm-mat__what" }, i.what)),
+          h("div", {}, h("h3", { class: "gm-mat__name" }, h("a", { href: `/about/ingredients.html#${i.id}` }, i.name)), h("p", { class: "gm-mat__what" }, i.what)),
           h("ul", { class: "gm-docs" }, i.documents.length ? i.documents.map(docChip) : h("li", { class: "gm-doc gm-doc--none" }, "No document expected for this material"))
         )
       )
@@ -229,7 +257,7 @@ export async function product() {
 
   // Tags
   const tagsEl = $("#p-tags");
-  p.tags.forEach((t) => { const tag = cat.tagById[t]; if (tag) tagsEl.append(h("li", {}, h("a", { class: "gm-pill", href: `/products.html?tags=${t}` }, tag.label))); });
+  p.tags.forEach((t) => { const tag = cat.tagById[t]; if (tag) tagsEl.append(h("li", {}, h("a", { class: "gm-pill", href: `/shop/all.html?tags=${t}` }, tag.label))); });
   (p.collections || []).forEach((c) => { const col = cat.colById[c]; if (col?.active) tagsEl.append(h("li", {}, h("a", { class: "gm-pill gm-pill--solid", href: col.url }, col.label))); });
 
   // Related
