@@ -452,3 +452,16 @@ button.gm-pill { background: transparent; font-family: inherit; cursor: pointer;
   .gm-modal { margin: auto 0 0; width: 100vw; max-width: none; max-height: 88dvh; border-radius: var(--gm-radius-lg) var(--gm-radius-lg) 0 0; }
   .gm-modal__box { max-height: 88dvh; }
 }
+
+/* Location and hours */
+.gm-visit { display: grid; gap: var(--gm-space-6); align-items: start; }
+.gm-visit__main > * + * { margin-top: var(--gm-space-4); }
+.gm-visit__block { display: flex; align-items: center; gap: var(--gm-space-3); }
+.gm-visit__address { font-style: normal; font-family: var(--gm-font-display); font-size: var(--gm-step-2); line-height: 1.25; }
+.gm-hours { display: grid; gap: 0.35rem; max-width: 22rem; }
+.gm-hours > div { display: flex; justify-content: space-between; gap: var(--gm-space-4); padding: 0.55rem 0; border-bottom: 1px solid var(--gm-border); }
+.gm-hours dt { font-weight: 600; }
+.gm-visit__card { display: grid; gap: var(--gm-space-3); justify-items: start; padding: var(--gm-space-5); background: var(--gm-surface); border: 1px solid var(--gm-border); border-radius: var(--gm-radius-lg); }
+.gm-visit__card h3 { font-family: var(--gm-font-display); font-weight: 400; font-size: var(--gm-step-2); }
+.gm-visit__card .gm-actions { margin-top: 0; }
+@media (min-width: 48rem) { .gm-visit { grid-template-columns: 1.2fr 1fr; gap: var(--gm-space-8); } }

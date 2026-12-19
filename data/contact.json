@@ -2,12 +2,38 @@
   "_help": "Contact page. {email}, {instagram}, {instagramUrl} and {location} are filled from site.json.",
   "title": "Contact",
   "lead": "Reach out if you have an idea, a custom order in mind, or want to talk wholesale.",
-  "primary": { "label": "Email us", "url": "mailto:{email}?subject=Custom%20order%20enquiry" },
-  "secondary": { "label": "Message on Instagram", "url": "{instagramUrl}", "external": true },
+  "primary": {
+    "label": "Email us",
+    "url": "mailto:{email}?subject=Custom%20order%20enquiry"
+  },
+  "secondary": {
+    "label": "Message on Instagram",
+    "url": "{instagramUrl}",
+    "external": true
+  },
   "cards": [
-    { "icon": "mail", "title": "Email", "text": "The best way to reach us for custom orders, party favours and wholesale.", "url": "mailto:{email}", "linkLabel": "{email}" },
-    { "icon": "instagram", "title": "Instagram", "text": "See new pieces and works in progress, or send us a message.", "url": "{instagramUrl}", "linkLabel": "{instagram}", "external": true },
-    { "icon": "pin", "title": "Where we are", "text": "{location}. Local pickup is free; we confirm the time with you." }
+    {
+      "icon": "mail",
+      "title": "Email",
+      "text": "The best way to reach us for custom orders, party favours and wholesale.",
+      "url": "mailto:{email}",
+      "linkLabel": "{email}"
+    },
+    {
+      "icon": "instagram",
+      "title": "Instagram",
+      "text": "See new pieces and works in progress, or send us a message.",
+      "url": "{instagramUrl}",
+      "linkLabel": "{instagram}",
+      "external": true
+    },
+    {
+      "icon": "pin",
+      "title": "Where we are",
+      "text": "{location}. Pickup is free and curbside; we confirm the time with you.",
+      "url": "#visit",
+      "linkLabel": "Address, hours and directions"
+    }
   ],
   "checklist": {
     "title": "Planning a custom order?",

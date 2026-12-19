@@ -25,6 +25,27 @@ const iconCard = (c, level = "h3") =>
     c.url && h("p", {}, h("a", { href: c.url, rel: c.external ? "noopener" : false }, c.linkLabel || c.url))
   );
 
+/* ── Location, hours and directions (data/visit.json) ──────── */
+async function visit() {
+  const d = await getJSON("/data/visit.json");
+  const q = encodeURIComponent(d.mapQuery);
+  return h("section", { class: "gm-section gm-section--tint", id: "visit", "aria-labelledby": "visit-title" },
+    h("div", { class: "gm-container gm-visit" },
+      h("div", { class: "gm-visit__main" },
+        h("h2", { class: "gm-h2", id: "visit-title" }, d.title),
+        h("p", { class: "gm-section__intro" }, d.intro),
+        h("div", { class: "gm-visit__block" },
+          h("span", { class: "gm-iconcard__icon" }, icon("pin")),
+          h("address", { class: "gm-visit__address" }, d.address.flatMap((l, i) => (i ? [h("br"), l] : [l])))),
+        h("h3", { class: "gm-h-small" }, d.hoursTitle),
+        h("dl", { class: "gm-hours" }, d.hours.map((x) => h("div", {}, h("dt", {}, x.day), h("dd", {}, x.time)))),
+        d.hoursNote && h("p", { class: "gm-note" }, d.hoursNote)),
+      h("div", { class: "gm-visit__card" },
+        h("span", { class: "gm-iconcard__icon" }, icon("truck")),
+        h("h3", {}, d.directionsTitle),
+        h("p", { class: "gm-actions" }, d.directions.map((x, i) => h("a", { class: i ? "gm-btn gm-btn--ghost" : "gm-btn", href: x.url.replaceAll("{query}", q), rel: "noopener" }, x.label))))));
+}
+
 /* ── About ─────────────────────────────────────────────────── */
 export async function about() {
   const [cat, d] = await Promise.all([loadCatalog(), getJSON("/data/about.json")]);
@@ -56,6 +77,7 @@ export async function about() {
     section("",
       head(d.values.title, null, "values-title"),
       h("ul", { class: "gm-iconcards" }, d.values.items.map((c) => iconCard(c)))),
+    await visit(),
     section("gm-band",
       h("div", { class: "gm-band__inner" }, h("div", {}, h("h2", { class: "gm-h2" }, d.cta.title), h("p", {}, d.cta.text)), h("p", { class: "gm-actions" }, btn(d.cta.primary, "gm-btn gm-btn--light"), btn(d.cta.secondary, "gm-btn gm-btn--ghost-light"))))
   );
@@ -102,7 +124,8 @@ export async function contact() {
     section("gm-section--tint",
       h("div", { class: "gm-split" },
         h("div", {}, h("h2", { class: "gm-h2" }, d.checklist.title), h("p", { class: "gm-section__intro" }, d.checklist.intro)),
-        h("ul", { class: "gm-checklist" }, d.checklist.items.map((t) => h("li", {}, t)))))
+        h("ul", { class: "gm-checklist" }, d.checklist.items.map((t) => h("li", {}, t))))),
+    await visit()
   );
 }
 

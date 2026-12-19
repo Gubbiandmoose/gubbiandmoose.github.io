@@ -1,0 +1,54 @@
+{
+  "_help": "Location, hours and directions. Shown on the About and Contact pages. Address and hours supplied by the owner on 2026-12-19. Edit them here.",
+  "title": "Location and hours",
+  "intro": "Pickup is free and curbside. We confirm the time with you after you order.",
+  "address": [
+    "Gubbi and Moose",
+    "80 Sandcastle Dr",
+    "Ottawa, Ontario K2H 9E7"
+  ],
+  "mapQuery": "80 Sandcastle Dr, Ottawa, Ontario K2H 9E7",
+  "hoursTitle": "Hours",
+  "hours": [
+    {
+      "day": "Monday",
+      "time": "6:00 pm to 9:00 pm"
+    },
+    {
+      "day": "Tuesday",
+      "time": "6:00 pm to 9:00 pm"
+    },
+    {
+      "day": "Wednesday",
+      "time": "Closed"
+    },
+    {
+      "day": "Thursday",
+      "time": "6:00 pm to 9:00 pm"
+    },
+    {
+      "day": "Friday",
+      "time": "6:00 pm to 9:00 pm"
+    },
+    {
+      "day": "Saturday",
+      "time": "9:00 am to 5:00 pm"
+    },
+    {
+      "day": "Sunday",
+      "time": "9:00 am to 5:00 pm"
+    }
+  ],
+  "hoursNote": "Outside these hours, email us and we will find a time that works.",
+  "directionsTitle": "Getting here",
+  "directions": [
+    {
+      "label": "Open in Google Maps",
+      "url": "https://www.google.com/maps/search/?api=1&query={query}"
+    },
+    {
+      "label": "Open in Apple Maps",
+      "url": "https://maps.apple.com/?q={query}"
+    }
+  ]
+}

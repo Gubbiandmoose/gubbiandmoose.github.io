@@ -7,7 +7,7 @@ const bare = (u) => u.replace(/index\.html$/, "").replace(/\.html$/, "");
 const here = () => bare(location.pathname);
 /* Current page, or a parent section (product pages sit inside Shop). */
 const isCurrent = (url) => {
-  if (/^https?:/.test(url)) return false;
+  if (/^https?:/.test(url) || url.includes("#")) return false;
   const u = bare(url.split(/[?#]/)[0]);
   return u === "/" ? here() === "/" : here() === u || (u === "/shop/all" && here().startsWith("/products/"));
 };

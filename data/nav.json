@@ -100,6 +100,12 @@
               "icon": "leaf"
             },
             {
+              "label": "Location and hours",
+              "url": "/about/our-story.html#visit",
+              "desc": "Pickup address, hours and directions",
+              "icon": "pin"
+            },
+            {
               "label": "Custom orders and favours",
               "url": "/collections/custom-favours.html",
               "desc": "Your colours, your words",
