@@ -3,7 +3,7 @@
     {
       "id": "candles",
       "label": "Candles",
-      "url": "/candles/",
+      "url": "/candles.html",
       "blurb": "Hand-poured, hand-rolled and hand-dipped candles: beeswax tapers, sculpted blooms, gift sets.",
       "intro": "Every candle is made by hand in Ottawa, in small batches. Wax types are listed on each product page, with supplier documents on the ingredients page.",
       "cover": "marbled-beeswax-taper-candle-pair"
@@ -11,7 +11,7 @@
     {
       "id": "home-fragrance",
       "label": "Home Fragrance",
-      "url": "/home-fragrance/",
+      "url": "/home-fragrance.html",
       "blurb": "Flame-free reed diffusers for the home and refillable diffusers for the car.",
       "intro": "Reed diffusers for a steady, flame-free scent at home, and compact refillable diffusers for the car.",
       "cover": "refillable-car-diffusers"
@@ -19,7 +19,7 @@
     {
       "id": "home-decor",
       "label": "Home Decor",
-      "url": "/home-decor/",
+      "url": "/home-decor.html",
       "blurb": "Trays, bowls, pots and holders, shaped by hand in soft colours and marble effects.",
       "intro": "Small, useful pieces for shelves, coffee tables and bedside tables: trinket trays, incense holders, candle holders and mini bowls.",
       "cover": "cloud-tray"
@@ -29,7 +29,7 @@
     {
       "id": "gifts-under-20",
       "label": "Gifts under $20",
-      "url": "/collections/gifts-under-20/",
+      "url": "/collections/gifts-under-20.html",
       "blurb": "Small, thoughtful pieces that are easy to wrap.",
       "intro": "Small gifts that still feel personal: single candles, mini bowls, car diffusers and incense holders.",
       "active": true,
@@ -38,7 +38,7 @@
     {
       "id": "gift-sets",
       "label": "Gift sets",
-      "url": "/collections/gift-sets/",
+      "url": "/collections/gift-sets.html",
       "blurb": "Sets and boxes, ready to give.",
       "intro": "Candles and decor that come as sets, so there is less to choose and nothing to assemble.",
       "active": true,
@@ -47,7 +47,7 @@
     {
       "id": "custom-favours",
       "label": "Custom & party favours",
-      "url": "/collections/custom-favours/",
+      "url": "/collections/custom-favours.html",
       "blurb": "Colours, writing and scents made to order.",
       "intro": "Weddings, baby showers, housewarmings. Many pieces can be made in your colours or with your words. Tell us what you have in mind before you order.",
       "active": true,
@@ -56,7 +56,7 @@
     {
       "id": "launch-sale",
       "label": "Launch sale",
-      "url": "/collections/launch-sale/",
+      "url": "/collections/launch-sale.html",
       "blurb": "From the original Square site. Currently hidden until the owner confirms it is still running.",
       "intro": "",
       "active": false

@@ -72,9 +72,11 @@
 
   --md-sys-shadow-color: 19 42 31;
   --md-sys-image-dim: 1;
-  /* The original logo file has an opaque white background. Light: multiply it away on cream. Dark: seat it on a cream plate. */
+  /* The original logo file has an opaque white background. Light: multiply it away on cream. Dark: multiply it onto a cream badge with a gold ring so the white vanishes and the logo reads as a deliberate seal. */
   --md-sys-logo-blend: multiply;
   --md-sys-logo-plate: transparent;
+  --md-sys-logo-ring: transparent;
+  --md-sys-logo-pad: 0;
 }
 
 /* Dark: user preference unless the page pins a theme */
@@ -110,8 +112,10 @@
 
     --md-sys-shadow-color: 0 0 0;
     --md-sys-image-dim: 0.92;
-    --md-sys-logo-blend: normal;
-    --md-sys-logo-plate: #fbf8f2;
+    --md-sys-logo-blend: multiply;
+    --md-sys-logo-plate: #f2ede3;
+    --md-sys-logo-ring: #c9ae74;
+    --md-sys-logo-pad: 0.3rem 0.6rem;
   }
 }
 :root[data-theme="dark"] {
@@ -140,8 +144,10 @@
   --md-sys-color-scrim: rgb(0 0 0 / 0.6);
   --md-sys-shadow-color: 0 0 0;
   --md-sys-image-dim: 0.92;
-  --md-sys-logo-blend: normal;
-  --md-sys-logo-plate: #fbf8f2;
+  --md-sys-logo-blend: multiply;
+  --md-sys-logo-plate: #f2ede3;
+  --md-sys-logo-ring: #c9ae74;
+  --md-sys-logo-pad: 0.3rem 0.6rem;
 }
 
 /* ─── LAYER 2: brand aliases ────────────────────────────────── */
@@ -169,6 +175,8 @@
   --gm-scrim: var(--md-sys-color-scrim);
   --gm-logo-blend: var(--md-sys-logo-blend);
   --gm-logo-plate: var(--md-sys-logo-plate);
+  --gm-logo-ring: var(--md-sys-logo-ring);
+  --gm-logo-pad: var(--md-sys-logo-pad);
   --gm-image-dim: var(--md-sys-image-dim);
 
   /* Logo palette: constants, same in both modes */

@@ -3,8 +3,14 @@
    data/site.json. Pages only provide empty mount points. */
 import { h, getJSON } from "./core.js";
 
-const here = () => location.pathname.replace(/index\.html$/, "");
-const isCurrent = (url) => !/^https?:/.test(url) && (url === "/" ? here() === "/" : here().startsWith(url));
+const bare = (u) => u.replace(/index\.html$/, "").replace(/\.html$/, "");
+const here = () => bare(location.pathname);
+/* Current page, or a parent section (a product page sits inside Shop). */
+const isCurrent = (url) => {
+  if (/^https?:/.test(url)) return false;
+  const u = bare(url.split(/[?#]/)[0]);
+  return u === "/" ? here() === "/" : here() === u || (u === "/products" && here().startsWith("/products/"));
+};
 
 /* Expand {from: "categories"|"collections"} groups using the taxonomy. */
 function expand(group, taxonomy) {
@@ -13,6 +19,10 @@ function expand(group, taxonomy) {
   }
   if (group.from === "collections") {
     return taxonomy.collections.filter((c) => c.active).map((c) => ({ label: c.label, url: c.url, desc: c.blurb }));
+  }
+  if (group.from?.startsWith("tags:")) {
+    const g = group.from.slice(5);
+    return taxonomy.tags.filter((t) => t.group === g).map((t) => ({ label: t.label, url: `/products.html?tags=${t.id}` }));
   }
   return group.items || [];
 }
@@ -72,13 +82,14 @@ function renderHeader(mount, nav, taxonomy) {
       const cols = h("div", { class: "gm-nav__cols" });
       item.groups.forEach((g) => {
         cols.append(
-          h("div", { class: "gm-nav__group" },
+          h("div", { class: `gm-nav__group${g.from?.startsWith("tags:") ? " gm-nav__group--tags" : ""}` },
             h("p", { class: "gm-nav__heading" }, g.heading),
-            h("ul", {}, expand(g, taxonomy).map((it) => h("li", {}, h("a", { href: it.url, class: "gm-nav__sub", "aria-current": isCurrent(it.url) ? "page" : false }, h("span", { class: "gm-nav__sub-label" }, it.label), it.desc && h("span", { class: "gm-nav__sub-desc" }, it.desc)))))
+            h("ul", {}, expand(g, taxonomy).map((it) => h("li", {}, h("a", { href: it.url, class: "gm-nav__sub", "aria-current": isCurrent(it.url) ? "page" : false, rel: it.external ? "noopener" : false }, h("span", { class: "gm-nav__sub-label" }, it.label), it.desc && h("span", { class: "gm-nav__sub-desc" }, it.desc)))))
           )
         );
       });
-      panel.append(cols, item.viewAll && h("a", { href: item.viewAll.url, class: "gm-nav__all" }, item.viewAll.label + " →"));
+      panel.append(cols);
+      if (item.viewAll) panel.append(h("a", { href: item.viewAll.url, class: "gm-nav__all" }, item.viewAll.label + " →"));
       li.append(btn, panel);
     }
     list.append(li);
@@ -86,11 +97,12 @@ function renderHeader(mount, nav, taxonomy) {
 
   const toggle = h("button", { type: "button", class: "gm-iconbtn gm-menu-btn", "aria-expanded": "false", "aria-controls": "gm-nav", "aria-label": "Menu" }, h("span", { class: "gm-burger", "aria-hidden": "true" }));
   const themeBtn = h("button", { type: "button", class: "gm-iconbtn gm-theme-btn", "aria-label": "Switch colour theme", "aria-pressed": "false" }, h("span", { class: "gm-theme-icon", "aria-hidden": "true" }));
+  const search = h("a", { href: nav.search.url, class: "gm-iconbtn gm-search-btn", "aria-label": nav.search.label, "aria-current": isCurrent(nav.search.url) ? "page" : false }, h("span", { class: "gm-search-icon", "aria-hidden": "true" }));
   const cart = h("a", { href: nav.cta.url, class: "gm-btn gm-btn--small gm-nav__cart", rel: "noopener" }, nav.cta.label);
 
   const navEl = h("nav", { class: "gm-nav", id: "gm-nav", "aria-label": "Main" }, list);
   mount.replaceChildren(
-    h("div", { class: "gm-header__inner gm-container" }, logo(nav.brand), navEl, h("div", { class: "gm-header__tools" }, themeBtn, cart, toggle))
+    h("div", { class: "gm-header__inner gm-container" }, logo(nav.brand), navEl, h("div", { class: "gm-header__tools" }, search, themeBtn, cart, toggle))
   );
 
   /* Disclosure behaviour */

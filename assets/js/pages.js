@@ -14,7 +14,7 @@ export async function home() {
     const p = bySlug[slug];
     if (!p) return;
     photos.append(
-      h("a", { class: `gm-arch gm-arch--${i + 1}`, href: `/products/${slug}/` },
+      h("a", { class: `gm-arch gm-arch--${i + 1}`, href: `/products/${slug}.html` },
         h("img", { src: p.images[0].src, alt: p.images[0].alt, width: 900, height: 900, loading: i === 0 ? "eager" : "lazy", decoding: "async", fetchpriority: i === 0 ? "high" : "auto" }),
         h("span", { class: "gm-arch__cap" }, p.name)
       )
@@ -198,6 +198,14 @@ export async function product() {
     : "You will choose pickup or delivery on the next page. Square handles the cart and payment.";
   $("#p-custom").hidden = !p.tags.includes("customizable");
 
+  // Mobile: keep the buy button on screen until the real one is visible
+  const bar = h("aside", { class: "gm-stickybuy", hidden: true, "aria-label": "Quick buy" },
+    h("div", { class: "gm-stickybuy__info" }, h("strong", {}, p.name), h("span", {}, priceLabel(p))),
+    h("a", { class: "gm-btn", href: p.square.url, rel: "noopener" }, p.status === "available" ? "Check out" : "View on Square")
+  );
+  document.body.append(bar);
+  new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; }).observe(buy);
+
   // Description
   const desc = $("#p-desc");
   p.description.forEach((t) => desc.append(h("p", {}, t)));
@@ -211,7 +219,7 @@ export async function product() {
     $("#p-ingredients-list").append(
       ...list.map((i) =>
         h("li", { class: "gm-mat" },
-          h("div", {}, h("h3", { class: "gm-mat__name" }, h("a", { href: `/ingredients/#${i.id}` }, i.name)), h("p", { class: "gm-mat__what" }, i.what)),
+          h("div", {}, h("h3", { class: "gm-mat__name" }, h("a", { href: `/ingredients.html#${i.id}` }, i.name)), h("p", { class: "gm-mat__what" }, i.what)),
           h("ul", { class: "gm-docs" }, i.documents.length ? i.documents.map(docChip) : h("li", { class: "gm-doc gm-doc--none" }, "No document expected for this material"))
         )
       )
@@ -221,7 +229,7 @@ export async function product() {
 
   // Tags
   const tagsEl = $("#p-tags");
-  p.tags.forEach((t) => { const tag = cat.tagById[t]; if (tag) tagsEl.append(h("li", {}, h("a", { class: "gm-pill", href: `/products/?tags=${t}` }, tag.label))); });
+  p.tags.forEach((t) => { const tag = cat.tagById[t]; if (tag) tagsEl.append(h("li", {}, h("a", { class: "gm-pill", href: `/products.html?tags=${t}` }, tag.label))); });
   (p.collections || []).forEach((c) => { const col = cat.colById[c]; if (col?.active) tagsEl.append(h("li", {}, h("a", { class: "gm-pill gm-pill--solid", href: col.url }, col.label))); });
 
   // Related
@@ -264,9 +272,75 @@ export async function ingredients() {
           ),
           h("h3", { class: "gm-h-small" }, "Supplier documents"),
           h("ul", { class: "gm-docs" }, i.documents.length ? i.documents.map(docChip) : h("li", { class: "gm-doc gm-doc--none" }, "No document expected for this material")),
-          used.length > 0 && [h("h3", { class: "gm-h-small" }, "Products that use it"), h("ul", { class: "gm-inline" }, used.map((p) => h("li", {}, h("a", { href: `/products/${p.slug}/` }, p.name))))]
+          used.length > 0 && [h("h3", { class: "gm-h-small" }, "Products that use it"), h("ul", { class: "gm-inline" }, used.map((p) => h("li", {}, h("a", { href: `/products/${p.slug}.html` }, p.name))))]
         )
       )
     );
   });
+}
+
+/* ── Search ────────────────────────────────────────────────── */
+export async function search() {
+  const [cat, { pages }] = await Promise.all([loadCatalog(), getJSON("/data/pages.json")]);
+  const input = $("#q"), out = $("#search-results"), status = $("#search-status");
+  const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  const docs = cat.products.map((p) => {
+    const tags = p.tags.map((t) => cat.tagById[t]?.label || "").join(" ");
+    const cols = (p.collections || []).map((c) => cat.colById[c]?.label || "").join(" ");
+    const mats = (p.ingredients || []).map((i) => cat.ingById[i]?.name || "").join(" ");
+    return { kind: "product", p, title: norm(p.name), strong: norm(`${tags} ${cat.catById[p.category]?.label} ${cols}`), weak: norm(`${p.summary} ${p.description.join(" ")} ${mats}`) };
+  });
+  const pageDocs = pages.map((g) => ({ kind: "page", g, title: norm(g.title), strong: "", weak: norm(g.text) }));
+
+  function run(q) {
+    const words = norm(q).split(/[^a-z0-9$]+/).filter(Boolean);
+    if (!words.length) return [];
+    return [...docs, ...pageDocs]
+      .map((d) => {
+        let score = 0;
+        for (const w of words) {
+          const s = d.title.includes(w) ? 6 : d.strong.includes(w) ? 3 : d.weak.includes(w) ? 1 : 0;
+          if (!s) return [0, d];
+          score += s;
+        }
+        return [score, d];
+      })
+      .filter(([s]) => s > 0)
+      .sort((a, b) => b[0] - a[0])
+      .map(([, d]) => d);
+  }
+
+  function render() {
+    const q = input.value.trim();
+    const url = new URL(location.href);
+    q ? url.searchParams.set("q", q) : url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+    if (!q) { status.textContent = ""; out.replaceChildren(suggest()); return; }
+    const hits = run(q);
+    const prods = hits.filter((d) => d.kind === "product").map((d) => d.p);
+    const pgs = hits.filter((d) => d.kind === "page").map((d) => d.g);
+    const parts = [prods.length && `${prods.length} product${prods.length === 1 ? "" : "s"}`, pgs.length && `${pgs.length} page${pgs.length === 1 ? "" : "s"}`].filter(Boolean);
+    status.textContent = hits.length ? `${parts.join(" and ")} for “${q}”` : `Nothing found for “${q}”`;
+    if (!hits.length) { out.replaceChildren(h("div", { class: "gm-empty" }, h("p", {}, "Try a simpler word such as candle, beeswax, floral or gift, or browse by category."), suggest())); return; }
+    out.replaceChildren(
+      prods.length > 0 && h("ul", { class: "gm-grid" }, prods.map((p) => h("li", {}, productCard(cat, p, undefined, "h2")))),
+      pgs.length > 0 && h("div", {}, h("h2", { class: "gm-h-small" }, "Pages"), h("ul", { class: "gm-linklist" }, pgs.map((g) => h("li", {}, h("a", { href: g.url }, g.title), h("span", {}, ` ${g.text.split(". ")[0]}.`)))))
+    );
+  }
+
+  function suggest() {
+    const term = (label, url) => h("li", {}, h("a", { class: "gm-pill", href: url }, label));
+    return h("div", { class: "gm-suggest" },
+      h("h2", { class: "gm-h-small" }, "Popular searches"),
+      h("ul", { class: "gm-pills" }, ["beeswax", "floral", "gift", "diffuser", "tray", "wedding"].map((w) => h("li", {}, h("button", { type: "button", class: "gm-pill", onclick: () => { input.value = w; render(); input.focus(); } }, w)))),
+      h("h2", { class: "gm-h-small" }, "Or browse"),
+      h("ul", { class: "gm-pills" }, [...cat.taxonomy.categories, ...cat.taxonomy.collections.filter((c) => c.active)].map((c) => term(c.label, c.url)))
+    );
+  }
+
+  input.value = new URLSearchParams(location.search).get("q") || "";
+  input.addEventListener("input", render);
+  $("#search-form").addEventListener("submit", (e) => { e.preventDefault(); render(); });
+  render();
+  if (!input.value) input.focus({ preventScroll: true });
 }

@@ -3,11 +3,24 @@
     "kicker": "Handmade in Ottawa",
     "title": "Candles and gifts, made slowly by hand.",
     "text": "Beeswax tapers, floral candle bouquets, reed diffusers and small decor pieces. Everything is made at home in small batches, so no two are exactly alike.",
-    "primary": { "label": "Shop everything", "url": "/products/" },
-    "secondary": { "label": "Gifts under $20", "url": "/collections/gifts-under-20/" },
-    "photos": ["firefly-glow-candle-holder", "peony-candle-bouquet", "reed-diffusers"]
+    "primary": {
+      "label": "Shop everything",
+      "url": "/products.html"
+    },
+    "secondary": {
+      "label": "Gifts under $20",
+      "url": "/collections/gifts-under-20.html"
+    },
+    "photos": [
+      "firefly-glow-candle-holder",
+      "peony-candle-bouquet",
+      "reed-diffusers"
+    ]
   },
-  "categories": { "title": "Shop by category", "text": "Three ways in. Each one has its own page, and every product can also be found by material, scent and occasion." },
+  "categories": {
+    "title": "Shop by category",
+    "text": "Three ways in. Each one has its own page, and every product can also be found by material, scent and occasion."
+  },
   "story": {
     "kicker": "Ingredients in the open",
     "title": "Know what is in it.",
@@ -15,12 +28,38 @@
       "Every product page lists the materials it is made from. The ingredients page gathers supplier documents, such as safety data sheets, so you can read them yourself.",
       "Supplier documents describe a raw material as it arrives. They are not certification of the finished product, and we will always say which is which."
     ],
-    "link": { "label": "See materials and documents", "url": "/ingredients/" }
+    "link": {
+      "label": "See materials and documents",
+      "url": "/ingredients.html"
+    }
   },
   "custom": {
     "title": "Making something for a wedding, shower or housewarming?",
     "text": "Many pieces can be made in your colours, with your words on the packaging. Tell us what you have in mind before you order.",
-    "link": { "label": "Ask about custom orders", "url": "/contact/" },
-    "secondary": { "label": "Custom and party favours", "url": "/collections/custom-favours/" }
+    "link": {
+      "label": "Ask about custom orders",
+      "url": "/contact.html"
+    },
+    "secondary": {
+      "label": "Custom and party favours",
+      "url": "/collections/custom-favours.html"
+    }
+  },
+  "steps": {
+    "title": "How ordering works",
+    "items": [
+      {
+        "title": "Choose a piece",
+        "text": "Browse by category, scent or occasion, or use search."
+      },
+      {
+        "title": "Pick pickup, delivery or shipping",
+        "text": "Local pickup in Ottawa is free. Other options and prices show at checkout."
+      },
+      {
+        "title": "Pay securely with Square",
+        "text": "Cards, Apple Pay, Google Pay and Interac are accepted."
+      }
+    ]
   }
 }

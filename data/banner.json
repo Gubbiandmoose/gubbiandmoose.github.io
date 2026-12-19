@@ -7,7 +7,7 @@
       "start": "2026-11-01",
       "end": "2027-01-05",
       "message": "Beeswax gift boxes are here for the season.",
-      "link": { "label": "See the gift box", "url": "/products/beeswax-gift-box/" }
+      "link": { "label": "See the gift box", "url": "/products/beeswax-gift-box.html" }
     },
     {
       "id": "local-pickup",
@@ -15,7 +15,7 @@
       "start": "",
       "end": "",
       "message": "Free local pickup in Ottawa.",
-      "link": { "label": "How it works", "url": "/faqs/" }
+      "link": { "label": "How it works", "url": "/faqs.html" }
     },
     {
       "id": "discount-code-example",
@@ -24,7 +24,7 @@
       "end": "",
       "message": "Use code YOURCODE at checkout for a little off.",
       "code": "YOURCODE",
-      "link": { "label": "Shop now", "url": "/products/" },
+      "link": { "label": "Shop now", "url": "/products.html" },
       "note": "Example only. Codes must first exist in Square. This site only displays them."
     }
   ]

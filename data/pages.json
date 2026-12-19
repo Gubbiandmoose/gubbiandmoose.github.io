@@ -1,0 +1,10 @@
+{
+  "note": "Pages that appear in site search besides products. Add a line when you add a page.",
+  "pages": [
+    { "title": "About", "url": "/about.html", "text": "Our story. Handmade at home in Ottawa by a small team. Concrete blend decor, soy wax and beeswax candles." },
+    { "title": "Ingredients and documents", "url": "/ingredients.html", "text": "What each piece is made from. Beeswax, soy wax, concrete blend, fragrance oils, supplier documents, safety data sheets." },
+    { "title": "FAQs", "url": "/faqs.html", "text": "Cleaning, care, water resistance, heat, breakage, customising, candle and incense holders, pickup." },
+    { "title": "Returns", "url": "/returns.html", "text": "Returns within 14 days. Unused, original packaging. Damaged items. Custom orders are final sale." },
+    { "title": "Contact", "url": "/contact.html", "text": "Email and Instagram. Custom orders, party favours, wedding favours, wholesale." }
+  ]
+}

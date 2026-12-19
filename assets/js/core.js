@@ -106,7 +106,7 @@ export function productCard(cat, p, blurb, level = "h3") {
       "div",
       { class: "gm-card__body" },
       h("p", { class: "gm-card__meta" }, blurb || category?.label || ""),
-      h(level, { class: "gm-card__title" }, h("a", { href: `/products/${p.slug}/` }, p.name)),
+      h(level, { class: "gm-card__title" }, h("a", { href: `/products/${p.slug}.html` }, p.name)),
       h("p", { class: "gm-card__price" }, priceLabel(p))
     )
   );

@@ -1,57 +1,205 @@
 {
   "v": "20261219",
-  "brand": { "name": "Gubbi & Moose", "url": "/" },
+  "brand": {
+    "name": "Gubbi & Moose",
+    "url": "/"
+  },
   "items": [
     {
       "id": "shop",
       "label": "Shop",
-      "url": "/products/",
+      "url": "/products.html",
       "groups": [
-        { "heading": "Shop by category", "from": "categories" },
-        { "heading": "Collections", "from": "collections" }
+        {
+          "heading": "Shop by category",
+          "from": "categories"
+        },
+        {
+          "heading": "Collections",
+          "from": "collections"
+        }
       ],
-      "viewAll": { "label": "See everything", "url": "/products/" }
+      "viewAll": {
+        "label": "See everything",
+        "url": "/products.html"
+      }
     },
-    { "id": "ingredients", "label": "Ingredients", "url": "/ingredients/" },
-    { "id": "about", "label": "About", "url": "/about/" },
+    {
+      "id": "gifts",
+      "label": "Gifts",
+      "url": "/collections/gifts-under-20.html",
+      "groups": [
+        {
+          "heading": "Gift ideas",
+          "items": [
+            {
+              "label": "Gifts under $20",
+              "url": "/collections/gifts-under-20.html",
+              "desc": "Small pieces that wrap well"
+            },
+            {
+              "label": "Sets and boxes",
+              "url": "/collections/gift-sets.html",
+              "desc": "Ready to give, nothing to assemble"
+            },
+            {
+              "label": "Custom and party favours",
+              "url": "/collections/custom-favours.html",
+              "desc": "Your colours, your words"
+            }
+          ]
+        },
+        {
+          "heading": "By occasion",
+          "from": "tags:occasion"
+        }
+      ],
+      "viewAll": {
+        "label": "All gifting pieces",
+        "url": "/products.html?tags=gift"
+      }
+    },
+    {
+      "id": "explore",
+      "label": "Scents & materials",
+      "url": "/products.html",
+      "groups": [
+        {
+          "heading": "Shop by scent",
+          "from": "tags:scent"
+        },
+        {
+          "heading": "Shop by material",
+          "from": "tags:material"
+        }
+      ],
+      "viewAll": {
+        "label": "Browse all filters",
+        "url": "/products.html"
+      }
+    },
+    {
+      "id": "ingredients",
+      "label": "Ingredients",
+      "url": "/ingredients.html"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "url": "/about.html",
+      "groups": [
+        {
+          "heading": "About",
+          "items": [
+            {
+              "label": "Our story",
+              "url": "/about.html",
+              "desc": "Two people, one home studio in Ottawa"
+            },
+            {
+              "label": "Ingredients and documents",
+              "url": "/ingredients.html",
+              "desc": "What is in each piece"
+            },
+            {
+              "label": "Instagram",
+              "url": "https://www.instagram.com/gubbiandmoose/",
+              "desc": "New pieces and works in progress",
+              "external": true
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "help",
       "label": "Help",
-      "url": "/faqs/",
+      "url": "/faqs.html",
       "groups": [
         {
           "heading": "Help",
           "items": [
-            { "label": "FAQs", "url": "/faqs/", "desc": "Care, heat, food contact and customising" },
-            { "label": "Returns", "url": "/returns/", "desc": "14 days, unused and in original packaging" },
-            { "label": "Contact", "url": "/contact/", "desc": "Custom orders, party favours, wholesale" }
+            {
+              "label": "FAQs",
+              "url": "/faqs.html",
+              "desc": "Care, heat, food contact and customising"
+            },
+            {
+              "label": "Returns",
+              "url": "/returns.html",
+              "desc": "14 days, unused and in original packaging"
+            },
+            {
+              "label": "Contact",
+              "url": "/contact.html",
+              "desc": "Custom orders, party favours, wholesale"
+            }
           ]
         }
       ]
     }
   ],
-  "cta": { "label": "Cart", "url": "https://gubbiandmoose.square.site/s/cart", "external": true },
+  "cta": {
+    "label": "Cart",
+    "url": "https://gubbiandmoose.square.site/s/cart",
+    "external": true
+  },
   "footer": {
     "columns": [
-      { "heading": "Shop", "from": "categories", "extra": [{ "label": "All products", "url": "/products/" }] },
-      { "heading": "Collections", "from": "collections" },
+      {
+        "heading": "Shop",
+        "from": "categories",
+        "extra": [
+          {
+            "label": "All products",
+            "url": "/products.html"
+          }
+        ]
+      },
+      {
+        "heading": "Collections",
+        "from": "collections"
+      },
       {
         "heading": "Learn",
         "items": [
-          { "label": "Ingredients and documents", "url": "/ingredients/" },
-          { "label": "About", "url": "/about/" },
-          { "label": "FAQs", "url": "/faqs/" }
+          {
+            "label": "Ingredients and documents",
+            "url": "/ingredients.html"
+          },
+          {
+            "label": "About",
+            "url": "/about.html"
+          },
+          {
+            "label": "FAQs",
+            "url": "/faqs.html"
+          }
         ]
       },
       {
         "heading": "Help",
         "items": [
-          { "label": "Returns", "url": "/returns/" },
-          { "label": "Contact", "url": "/contact/" },
-          { "label": "Instagram", "url": "https://www.instagram.com/gubbiandmoose/", "external": true }
+          {
+            "label": "Returns",
+            "url": "/returns.html"
+          },
+          {
+            "label": "Contact",
+            "url": "/contact.html"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/gubbiandmoose/",
+            "external": true
+          }
         ]
       }
     ],
     "legal": "Every piece is handmade, so colours and finishes vary slightly from the photos."
+  },
+  "search": {
+    "label": "Search",
+    "url": "/search.html"
   }
 }

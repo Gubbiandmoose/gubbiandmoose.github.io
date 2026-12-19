@@ -1,7 +1,7 @@
 import { mountShell } from "./shell.js";
-import { home, catalog, product, ingredients } from "./pages.js";
+import { home, catalog, product, ingredients, search } from "./pages.js";
 
-const pages = { home, catalog, product, ingredients };
+const pages = { home, catalog, product, ingredients, search };
 
 mountShell().catch((e) => console.error("shell", e));
 const run = pages[document.body.dataset.page];
