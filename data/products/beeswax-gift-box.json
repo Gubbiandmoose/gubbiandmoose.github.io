@@ -1,0 +1,71 @@
+{
+  "slug": "beeswax-gift-box",
+  "name": "Beeswax Gift Box",
+  "status": "available",
+  "category": "candles",
+  "collections": [
+    "gift-sets"
+  ],
+  "tags": [
+    "gift-set",
+    "tin-candle",
+    "sculpted-candle",
+    "beeswax",
+    "scent-fruity",
+    "scent-herbal",
+    "scent-spiced",
+    "scent-honey",
+    "festive",
+    "gift"
+  ],
+  "price": {
+    "from": 38,
+    "to": 38,
+    "currency": "CAD"
+  },
+  "summary": "Four tin candles and a tree-shaped beeswax candle in a linen-textured, gift-ready box.",
+  "description": [
+    "Celebrate the season with a handcrafted beeswax candle gift set. Four 2.5 oz candle tins, each with its own handmade design and fragrance, sit beside a Christmas tree-shaped sculpture candle with a natural honey scent."
+  ],
+  "details": [
+    "Four 2.5 oz candle tins, each with a unique handmade design",
+    "One tree-shaped sculpture candle, natural honey scent",
+    "Fragrances: Black Currant, Rosemary Sage, Orange Clove, Spiced Orchard",
+    "Packed in a linen-textured box, ready to give"
+  ],
+  "images": [
+    {
+      "src": "/assets/img/products/beeswax-gift-box/1.jpg",
+      "thumb": "/assets/img/products/beeswax-gift-box/1-480.jpg",
+      "alt": "Open gift box showing four tin candles with handmade wax toppings and a tree-shaped candle"
+    },
+    {
+      "src": "/assets/img/products/beeswax-gift-box/2.jpg",
+      "thumb": "/assets/img/products/beeswax-gift-box/2-480.jpg",
+      "alt": "Gift box with labelled tins: Orange Clove, Spiced Orchard, Rosemary Sage, Black Currant"
+    },
+    {
+      "src": "/assets/img/products/beeswax-gift-box/3.jpg",
+      "thumb": "/assets/img/products/beeswax-gift-box/3-480.jpg",
+      "alt": "Beeswax gift box, view 3"
+    },
+    {
+      "src": "/assets/img/products/beeswax-gift-box/4.jpg",
+      "thumb": "/assets/img/products/beeswax-gift-box/4-480.jpg",
+      "alt": "Beeswax gift box, view 4"
+    }
+  ],
+  "ingredients": [
+    "beeswax",
+    "fragrance-oils"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/beeswax-gift-box/EWHQ4JKSRLYYBIGTFM4ON5CT",
+    "product_id": "EWHQ4JKSRLYYBIGTFM4ON5CT"
+  },
+  "seo": {
+    "title": "Beeswax Gift Box | Gubbi & Moose",
+    "description": "Four tin candles and a tree-shaped beeswax candle in a linen-textured, gift-ready box."
+  },
+  "updated": "2026-12-19"
+}

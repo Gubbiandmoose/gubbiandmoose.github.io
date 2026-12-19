@@ -1,0 +1,60 @@
+{
+  "slug": "floating-daisies-set-of-5-candles",
+  "name": "Floating Daisies, Set of 5",
+  "status": "available",
+  "category": "candles",
+  "collections": [
+    "gifts-under-20",
+    "gift-sets",
+    "custom-favours"
+  ],
+  "tags": [
+    "floating-candle",
+    "gift-set",
+    "wedding-favour",
+    "party-favour",
+    "customizable",
+    "scent-floral"
+  ],
+  "price": {
+    "from": 15,
+    "to": 15,
+    "currency": "CAD"
+  },
+  "summary": "Five floating daisy candles in colours you choose, with custom packaging text on request.",
+  "description": [
+    "Add a touch of elegance to your special event or your everyday rituals with these floating daisies. Featuring a soothing aroma and customizable colors, they are perfect as decor, wedding favors, party gifts, or festive return presents. These stylish and versatile candles are designed to complement any occasion effortlessly.",
+    "Size: 2-2.5\" x 1.5\"",
+    "Add custom colour and text (greetings, names, etc.) on packaging in the description."
+  ],
+  "details": [],
+  "images": [
+    {
+      "src": "/assets/img/products/floating-daisies-set-of-5-candles/1.jpg",
+      "thumb": "/assets/img/products/floating-daisies-set-of-5-candles/1-480.jpg",
+      "alt": "Floating Daisies (Set of 5 Candles), photo 1"
+    },
+    {
+      "src": "/assets/img/products/floating-daisies-set-of-5-candles/2.jpg",
+      "thumb": "/assets/img/products/floating-daisies-set-of-5-candles/2-480.jpg",
+      "alt": "Floating Daisies (Set of 5 Candles), photo 2"
+    },
+    {
+      "src": "/assets/img/products/floating-daisies-set-of-5-candles/3.jpg",
+      "thumb": "/assets/img/products/floating-daisies-set-of-5-candles/3-480.jpg",
+      "alt": "Floating Daisies (Set of 5 Candles), photo 3"
+    }
+  ],
+  "ingredients": [
+    "fragrance-oils"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/floating-daisies-set-of-5-candles-/LCJCICLJZ3HOP7RSAV3252EB",
+    "product_id": "LCJCICLJZ3HOP7RSAV3252EB"
+  },
+  "seo": {
+    "title": "Floating Daisies (Set of 5 Candles) | Gubbi & Moose",
+    "description": "Five floating daisy candles in colours you choose, with custom packaging text on request."
+  },
+  "updated": "2026-12-19"
+}

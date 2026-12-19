@@ -1,0 +1,31 @@
+{
+  "_help": "The first banner with active=true whose dates include today is shown. Leave start/end empty for no date limit. Set active to false to hide a banner without deleting it.",
+  "banners": [
+    {
+      "id": "beeswax-gift-boxes",
+      "active": true,
+      "start": "2026-11-01",
+      "end": "2027-01-05",
+      "message": "Beeswax gift boxes are here for the season.",
+      "link": { "label": "See the gift box", "url": "/products/beeswax-gift-box/" }
+    },
+    {
+      "id": "local-pickup",
+      "active": true,
+      "start": "",
+      "end": "",
+      "message": "Free local pickup in Ottawa.",
+      "link": { "label": "How it works", "url": "/faqs/" }
+    },
+    {
+      "id": "discount-code-example",
+      "active": false,
+      "start": "",
+      "end": "",
+      "message": "Use code YOURCODE at checkout for a little off.",
+      "code": "YOURCODE",
+      "link": { "label": "Shop now", "url": "/products/" },
+      "note": "Example only. Codes must first exist in Square. This site only displays them."
+    }
+  ]
+}

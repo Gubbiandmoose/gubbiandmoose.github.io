@@ -1,0 +1,75 @@
+{
+  "slug": "cloud-tray",
+  "name": "Cloud Tray",
+  "status": "available",
+  "category": "home-decor",
+  "collections": [
+    "launch-sale",
+    "custom-favours"
+  ],
+  "tags": [
+    "tray",
+    "concrete-blend",
+    "customizable"
+  ],
+  "price": {
+    "from": 27,
+    "to": 27,
+    "currency": "CAD"
+  },
+  "summary": "A cloud-shaped display tray in off-white, caramel, black or a custom marble effect.",
+  "description": [
+    "The Cloud Tray combines versatile design with a durable, easy-to-clean surface, making it both stylish and practical. Available in customizable marble shades, it effortlessly complements a variety of interiors while adding a touch of elegance to any space."
+  ],
+  "details": [],
+  "options": {
+    "label": "Colour",
+    "choices": [
+      {
+        "name": "Caramel Crunch",
+        "price": 27
+      },
+      {
+        "name": "Regular off-white",
+        "price": 27
+      },
+      {
+        "name": "Obsidian black",
+        "price": 27
+      },
+      {
+        "name": "Custom marble effect (request below)",
+        "price": 33
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/cloud-tray/1.jpg",
+      "thumb": "/assets/img/products/cloud-tray/1-480.jpg",
+      "alt": "Cloud Tray, photo 1"
+    },
+    {
+      "src": "/assets/img/products/cloud-tray/2.jpg",
+      "thumb": "/assets/img/products/cloud-tray/2-480.jpg",
+      "alt": "Cloud Tray, photo 2"
+    },
+    {
+      "src": "/assets/img/products/cloud-tray/3.jpg",
+      "thumb": "/assets/img/products/cloud-tray/3-480.jpg",
+      "alt": "Cloud Tray, photo 3"
+    }
+  ],
+  "ingredients": [
+    "concrete-blend"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/cloud-tray/DFS3ITVQQWEJBGWCAFMCTRLW",
+    "product_id": "DFS3ITVQQWEJBGWCAFMCTRLW"
+  },
+  "seo": {
+    "title": "Cloud Tray | Gubbi & Moose",
+    "description": "A cloud-shaped display tray in off-white, caramel, black or a custom marble effect."
+  },
+  "updated": "2026-12-19"
+}

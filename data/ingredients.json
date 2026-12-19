@@ -1,0 +1,122 @@
+{
+  "_help": "One entry per material. To add a document, set its url and change status from 'placeholder' to 'current'. Link to a PDF in /assets/docs/ or to the supplier's own page.",
+  "notice": "Supplier documents describe a raw material as supplied. They are not certification of a finished product.",
+  "suppliers": [
+    { "id": "lark-supply", "name": "Lark Supply", "url": "https://larksupply.com/" },
+    { "id": "pioneer-spirit", "name": "Pioneer Spirit", "url": "https://pioneerspirit.com/" }
+  ],
+  "documentTypes": {
+    "SDS": "Safety Data Sheet",
+    "IFRA": "IFRA certificate",
+    "EU": "EU safety or compliance document",
+    "OTHER": "Other document"
+  },
+  "ingredients": [
+    {
+      "id": "beeswax",
+      "name": "Beeswax",
+      "kind": "Wax",
+      "what": "A natural wax from honeybees. Gives candles a warm honey scent and a golden colour.",
+      "usedIn": "Taper candles, Curlies and the beeswax gift box.",
+      "source": "Locally sourced, as stated on the Curlies product page.",
+      "supplier": null,
+      "documents": [
+        { "type": "SDS", "title": "Beeswax Safety Data Sheet", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null }
+      ]
+    },
+    {
+      "id": "soy-wax",
+      "name": "Soy wax",
+      "kind": "Wax",
+      "what": "A plant-based wax made from soybeans, used for the egg candles and the floral candle bouquets.",
+      "usedIn": "Eggs and Nest set, floral candle bouquet.",
+      "source": "To be confirmed.",
+      "supplier": null,
+      "documents": [
+        { "type": "SDS", "title": "Soy wax Safety Data Sheet", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null }
+      ]
+    },
+    {
+      "id": "soy-coconut-blend",
+      "name": "Soy and coconut wax blend",
+      "kind": "Wax",
+      "what": "A blend of soy and coconut waxes used for the flower-shaped candles in the vase bouquet.",
+      "usedIn": "Vase with floral candle bouquet.",
+      "source": "To be confirmed.",
+      "supplier": null,
+      "documents": [
+        { "type": "SDS", "title": "Wax blend Safety Data Sheet", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null }
+      ]
+    },
+    {
+      "id": "coconut-paraffin-blend",
+      "name": "Coconut-paraffin wax blend",
+      "kind": "Wax",
+      "what": "A blend of coconut wax and paraffin used for the Modaka (Momo) candles.",
+      "usedIn": "Modaka (Momo) candles.",
+      "source": "To be confirmed.",
+      "supplier": null,
+      "documents": [
+        { "type": "SDS", "title": "Wax blend Safety Data Sheet", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null }
+      ]
+    },
+    {
+      "id": "cotton-wick",
+      "name": "Cotton wick",
+      "kind": "Wick",
+      "what": "The cotton wick in the beeswax candles.",
+      "usedIn": "Taper candles and Curlies.",
+      "source": "To be confirmed.",
+      "supplier": null,
+      "documents": []
+    },
+    {
+      "id": "fragrance-oils",
+      "name": "Fragrance oils",
+      "kind": "Fragrance",
+      "what": "Scent for candles and diffusers. Several scents are offered, and some candles come fragrance-free.",
+      "usedIn": "Scented candles, reed diffusers, car diffusers.",
+      "source": "To be confirmed.",
+      "supplier": null,
+      "documents": [
+        { "type": "SDS", "title": "Fragrance oil Safety Data Sheets", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null },
+        { "type": "IFRA", "title": "IFRA certificates", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null }
+      ]
+    },
+    {
+      "id": "diffuser-base",
+      "name": "Diffuser base",
+      "kind": "Liquid",
+      "what": "The liquid that carries the fragrance oil in reed and car diffusers.",
+      "usedIn": "Reed diffusers, car diffusers.",
+      "source": "To be confirmed.",
+      "supplier": null,
+      "documents": [
+        { "type": "SDS", "title": "Diffuser base Safety Data Sheet", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null }
+      ]
+    },
+    {
+      "id": "concrete-blend",
+      "name": "Concrete blend",
+      "kind": "Casting material",
+      "what": "A blend of concrete and plant-derived monomers, as described on the original About page. Used for trays, bowls, pots, holders and vases.",
+      "usedIn": "Trays, bowls, pots, incense holders and the vase.",
+      "source": "Made in-house from the maker's own blend.",
+      "supplier": null,
+      "documents": [
+        { "type": "SDS", "title": "Casting material Safety Data Sheet", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null },
+        { "type": "OTHER", "title": "Surface coating documentation", "status": "placeholder", "url": null, "supplier": null, "version": null, "updated": null }
+      ]
+    },
+    {
+      "id": "glass",
+      "name": "Glass",
+      "kind": "Vessel",
+      "what": "The glass layers of the Firefly candle holders.",
+      "usedIn": "Firefly Glow candle holders.",
+      "source": "To be confirmed.",
+      "supplier": null,
+      "documents": []
+    }
+  ]
+}

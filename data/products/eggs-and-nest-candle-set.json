@@ -1,0 +1,60 @@
+{
+  "slug": "eggs-and-nest-candle-set",
+  "name": "Eggs and Nest Candle Set",
+  "status": "available",
+  "category": "candles",
+  "collections": [
+    "gift-sets",
+    "custom-favours"
+  ],
+  "tags": [
+    "sculpted-candle",
+    "gift-set",
+    "soy-wax",
+    "fragrance-free-option",
+    "customizable"
+  ],
+  "price": {
+    "from": 20,
+    "to": 20,
+    "currency": "CAD"
+  },
+  "summary": "A crate of three egg-shaped candles and a mini nest bowl. Churro-scented or fragrance-free.",
+  "description": [
+    "Bring charm to your space with the Eggs and Nest Candle Set, featuring a cozy crate with three egg-shaped candles and a mini-nest bowl. Choose from delightful churro-scented candles or fragrance-free options to suit your preference. Perfect as dining area decor, a fun decorating activity, or simply as unique candles for everyday use.",
+    "Add in your customization requests, if any, while ordering below and we will reach out you to discuss further."
+  ],
+  "details": [],
+  "instructions": [
+    "Trim wick to 1/4\" before lighting. Keep candle free of any foreign materials including matches and wick trimmings. Only burn candle on a level, fire-resistant surface (the nest bowl is safe to light them in). Do not burn candle for more than four hours at a time. Stop use when only 1/4\" of wax remains.",
+    "Don’t forget these the following:",
+    "Burn within sight.",
+    "Keep away from flammables.",
+    "Keep away from children and pets."
+  ],
+  "images": [
+    {
+      "src": "/assets/img/products/eggs-and-nest-candle-set/1.jpg",
+      "thumb": "/assets/img/products/eggs-and-nest-candle-set/1-480.jpg",
+      "alt": "Eggs and Nest Candle Set, photo 1"
+    },
+    {
+      "src": "/assets/img/products/eggs-and-nest-candle-set/2.jpg",
+      "thumb": "/assets/img/products/eggs-and-nest-candle-set/2-480.jpg",
+      "alt": "Eggs and Nest Candle Set, photo 2"
+    }
+  ],
+  "ingredients": [
+    "soy-wax",
+    "fragrance-oils"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/eggs-and-nest-candle-set/LTKNV2SJECRG576KHCZQSTSF",
+    "product_id": "LTKNV2SJECRG576KHCZQSTSF"
+  },
+  "seo": {
+    "title": "Eggs and Nest Candle Set | Gubbi & Moose",
+    "description": "A crate of three egg-shaped candles and a mini nest bowl. Churro-scented or fragrance-free."
+  },
+  "updated": "2026-12-19"
+}

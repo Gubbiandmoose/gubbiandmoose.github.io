@@ -1,0 +1,57 @@
+{
+  "v": "20261219",
+  "brand": { "name": "Gubbi & Moose", "url": "/" },
+  "items": [
+    {
+      "id": "shop",
+      "label": "Shop",
+      "url": "/products/",
+      "groups": [
+        { "heading": "Shop by category", "from": "categories" },
+        { "heading": "Collections", "from": "collections" }
+      ],
+      "viewAll": { "label": "See everything", "url": "/products/" }
+    },
+    { "id": "ingredients", "label": "Ingredients", "url": "/ingredients/" },
+    { "id": "about", "label": "About", "url": "/about/" },
+    {
+      "id": "help",
+      "label": "Help",
+      "url": "/faqs/",
+      "groups": [
+        {
+          "heading": "Help",
+          "items": [
+            { "label": "FAQs", "url": "/faqs/", "desc": "Care, heat, food contact and customising" },
+            { "label": "Returns", "url": "/returns/", "desc": "14 days, unused and in original packaging" },
+            { "label": "Contact", "url": "/contact/", "desc": "Custom orders, party favours, wholesale" }
+          ]
+        }
+      ]
+    }
+  ],
+  "cta": { "label": "Cart", "url": "https://gubbiandmoose.square.site/s/cart", "external": true },
+  "footer": {
+    "columns": [
+      { "heading": "Shop", "from": "categories", "extra": [{ "label": "All products", "url": "/products/" }] },
+      { "heading": "Collections", "from": "collections" },
+      {
+        "heading": "Learn",
+        "items": [
+          { "label": "Ingredients and documents", "url": "/ingredients/" },
+          { "label": "About", "url": "/about/" },
+          { "label": "FAQs", "url": "/faqs/" }
+        ]
+      },
+      {
+        "heading": "Help",
+        "items": [
+          { "label": "Returns", "url": "/returns/" },
+          { "label": "Contact", "url": "/contact/" },
+          { "label": "Instagram", "url": "https://www.instagram.com/gubbiandmoose/", "external": true }
+        ]
+      }
+    ],
+    "legal": "Every piece is handmade, so colours and finishes vary slightly from the photos."
+  }
+}

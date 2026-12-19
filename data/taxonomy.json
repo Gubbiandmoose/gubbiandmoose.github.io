@@ -1,0 +1,279 @@
+{
+  "categories": [
+    {
+      "id": "candles",
+      "label": "Candles",
+      "url": "/candles/",
+      "blurb": "Hand-poured, hand-rolled and hand-dipped candles: beeswax tapers, sculpted blooms, gift sets.",
+      "intro": "Every candle is made by hand in Ottawa, in small batches. Wax types are listed on each product page, with supplier documents on the ingredients page.",
+      "cover": "marbled-beeswax-taper-candle-pair"
+    },
+    {
+      "id": "home-fragrance",
+      "label": "Home Fragrance",
+      "url": "/home-fragrance/",
+      "blurb": "Flame-free reed diffusers for the home and refillable diffusers for the car.",
+      "intro": "Reed diffusers for a steady, flame-free scent at home, and compact refillable diffusers for the car.",
+      "cover": "refillable-car-diffusers"
+    },
+    {
+      "id": "home-decor",
+      "label": "Home Decor",
+      "url": "/home-decor/",
+      "blurb": "Trays, bowls, pots and holders, shaped by hand in soft colours and marble effects.",
+      "intro": "Small, useful pieces for shelves, coffee tables and bedside tables: trinket trays, incense holders, candle holders and mini bowls.",
+      "cover": "cloud-tray"
+    }
+  ],
+  "collections": [
+    {
+      "id": "gifts-under-20",
+      "label": "Gifts under $20",
+      "url": "/collections/gifts-under-20/",
+      "blurb": "Small, thoughtful pieces that are easy to wrap.",
+      "intro": "Small gifts that still feel personal: single candles, mini bowls, car diffusers and incense holders.",
+      "active": true,
+      "cover": "celestial-pot-mini"
+    },
+    {
+      "id": "gift-sets",
+      "label": "Gift sets",
+      "url": "/collections/gift-sets/",
+      "blurb": "Sets and boxes, ready to give.",
+      "intro": "Candles and decor that come as sets, so there is less to choose and nothing to assemble.",
+      "active": true,
+      "cover": "floating-daisies-set-of-5-candles"
+    },
+    {
+      "id": "custom-favours",
+      "label": "Custom & party favours",
+      "url": "/collections/custom-favours/",
+      "blurb": "Colours, writing and scents made to order.",
+      "intro": "Weddings, baby showers, housewarmings. Many pieces can be made in your colours or with your words. Tell us what you have in mind before you order.",
+      "active": true,
+      "cover": "bubble-tray-coaster"
+    },
+    {
+      "id": "launch-sale",
+      "label": "Launch sale",
+      "url": "/collections/launch-sale/",
+      "blurb": "From the original Square site. Currently hidden until the owner confirms it is still running.",
+      "intro": "",
+      "active": false
+    }
+  ],
+  "tag_groups": [
+    {
+      "id": "type",
+      "label": "Type"
+    },
+    {
+      "id": "material",
+      "label": "Material"
+    },
+    {
+      "id": "scent",
+      "label": "Scent family"
+    },
+    {
+      "id": "occasion",
+      "label": "Occasion"
+    },
+    {
+      "id": "feature",
+      "label": "Good to know"
+    }
+  ],
+  "tags": [
+    {
+      "id": "taper-candle",
+      "label": "Taper candles",
+      "group": "type"
+    },
+    {
+      "id": "sculpted-candle",
+      "label": "Sculpted candles",
+      "group": "type"
+    },
+    {
+      "id": "floating-candle",
+      "label": "Floating candles",
+      "group": "type"
+    },
+    {
+      "id": "tin-candle",
+      "label": "Tin candles",
+      "group": "type"
+    },
+    {
+      "id": "candle-bouquet",
+      "label": "Candle bouquets",
+      "group": "type"
+    },
+    {
+      "id": "gift-set",
+      "label": "Sets & boxes",
+      "group": "type"
+    },
+    {
+      "id": "reed-diffuser",
+      "label": "Reed diffusers",
+      "group": "type"
+    },
+    {
+      "id": "car-diffuser",
+      "label": "Car diffusers",
+      "group": "type"
+    },
+    {
+      "id": "tray",
+      "label": "Trays & coasters",
+      "group": "type"
+    },
+    {
+      "id": "bowl-pot",
+      "label": "Bowls & pots",
+      "group": "type"
+    },
+    {
+      "id": "incense-holder",
+      "label": "Incense holders",
+      "group": "type"
+    },
+    {
+      "id": "candle-holder",
+      "label": "Candle holders",
+      "group": "type"
+    },
+    {
+      "id": "beeswax",
+      "label": "Beeswax",
+      "group": "material"
+    },
+    {
+      "id": "soy-wax",
+      "label": "Soy wax",
+      "group": "material"
+    },
+    {
+      "id": "coconut-paraffin-blend",
+      "label": "Coconut-paraffin wax blend",
+      "group": "material"
+    },
+    {
+      "id": "concrete-blend",
+      "label": "Concrete blend",
+      "group": "material"
+    },
+    {
+      "id": "glass",
+      "label": "Glass",
+      "group": "material"
+    },
+    {
+      "id": "needle-felted",
+      "label": "Needle-felted",
+      "group": "material"
+    },
+    {
+      "id": "scent-citrus",
+      "label": "Citrus",
+      "group": "scent"
+    },
+    {
+      "id": "scent-floral",
+      "label": "Floral",
+      "group": "scent"
+    },
+    {
+      "id": "scent-woody",
+      "label": "Woody",
+      "group": "scent"
+    },
+    {
+      "id": "scent-earthy",
+      "label": "Earthy",
+      "group": "scent"
+    },
+    {
+      "id": "scent-spiced",
+      "label": "Spiced",
+      "group": "scent"
+    },
+    {
+      "id": "scent-fruity",
+      "label": "Fruity",
+      "group": "scent"
+    },
+    {
+      "id": "scent-herbal",
+      "label": "Herbal",
+      "group": "scent"
+    },
+    {
+      "id": "scent-honey",
+      "label": "Honey",
+      "group": "scent"
+    },
+    {
+      "id": "scent-vanilla",
+      "label": "Vanilla",
+      "group": "scent"
+    },
+    {
+      "id": "gift",
+      "label": "Gifting",
+      "group": "occasion"
+    },
+    {
+      "id": "festive",
+      "label": "Festive",
+      "group": "occasion"
+    },
+    {
+      "id": "wedding-favour",
+      "label": "Wedding favours",
+      "group": "occasion"
+    },
+    {
+      "id": "party-favour",
+      "label": "Party favours",
+      "group": "occasion"
+    },
+    {
+      "id": "dinner-table",
+      "label": "Dinner table",
+      "group": "occasion"
+    },
+    {
+      "id": "customizable",
+      "label": "Can be customised",
+      "group": "feature"
+    },
+    {
+      "id": "flame-free",
+      "label": "Flame-free",
+      "group": "feature"
+    },
+    {
+      "id": "refillable",
+      "label": "Refillable",
+      "group": "feature"
+    },
+    {
+      "id": "hand-rolled",
+      "label": "Hand-rolled or dipped",
+      "group": "feature"
+    },
+    {
+      "id": "fragrance-free-option",
+      "label": "Fragrance-free option",
+      "group": "feature"
+    },
+    {
+      "id": "heat-resistant",
+      "label": "Heat resistant",
+      "group": "feature"
+    }
+  ]
+}

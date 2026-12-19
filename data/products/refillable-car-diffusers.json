@@ -1,0 +1,98 @@
+{
+  "slug": "refillable-car-diffusers",
+  "name": "Refillable Car Diffusers",
+  "status": "available",
+  "category": "home-fragrance",
+  "collections": [
+    "gifts-under-20"
+  ],
+  "tags": [
+    "car-diffuser",
+    "refillable",
+    "gift",
+    "scent-citrus",
+    "scent-earthy",
+    "scent-floral",
+    "scent-woody",
+    "scent-spiced"
+  ],
+  "price": {
+    "from": 10,
+    "to": 10,
+    "currency": "CAD"
+  },
+  "summary": "A compact 8 ml glass diffuser with a wooden cap. Hang it from the mirror or clip it to the vent.",
+  "description": [
+    "Bring a little everyday luxury to your drives. ✨",
+    "Our compact, glass car diffusers are thoughtfully designed to add a touch of understated elegance to your car while filling your space with a beautiful fragrance.",
+    "Featuring a minimalist square glass bottle, a natural wooden cap, and a cotton hanging cord or optional vent clips?, each diffuser is a small detail that makes every journey feel a little more special."
+  ],
+  "details": [
+    "Compact 8 ml bottle — perfect for your car",
+    "Minimalist design — complements your car’s interior",
+    "Easy to hang — designed to hang from your rearview mirror or clip to your vent",
+    "Refillable — enjoy your favourite fragrance again and again (refill options to be updated on the website soon)"
+  ],
+  "options": {
+    "label": "Scent",
+    "choices": [
+      {
+        "name": "Summer Breeze",
+        "price": 10
+      },
+      {
+        "name": "Zesty Mornings",
+        "price": 10
+      },
+      {
+        "name": "Himalayan Mist",
+        "price": 10
+      },
+      {
+        "name": "Midnight Bloom",
+        "price": 10
+      },
+      {
+        "name": "Sacred Incense",
+        "price": 10
+      },
+      {
+        "name": "Spiced Orchard",
+        "price": 10
+      }
+    ]
+  },
+  "instructions": [
+    "Pull out the inner sealing lid of the diffuser bottle",
+    "Screw in the wooden cap and flip the bottle for a few seconds till the wooden lid soaks in some fragrance oil",
+    "Put the sealing lid back to have an extra layer of protection incase of accidents",
+    "The wooden lid will start diffusing the aroma in an hour",
+    "Repeat the steps to refresh as per your preference",
+    "The 8ml bottle is made to last upto three months or more depending on usage"
+  ],
+  "images": [
+    {
+      "src": "/assets/img/products/refillable-car-diffusers/1.jpg",
+      "thumb": "/assets/img/products/refillable-car-diffusers/1-480.jpg",
+      "alt": "Refillable Car Diffusers, photo 1"
+    },
+    {
+      "src": "/assets/img/products/refillable-car-diffusers/2.jpg",
+      "thumb": "/assets/img/products/refillable-car-diffusers/2-480.jpg",
+      "alt": "Refillable Car Diffusers, photo 2"
+    }
+  ],
+  "ingredients": [
+    "fragrance-oils",
+    "diffuser-base"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/refillable-car-diffusers/6UUMIEDOX6KUFKCNNZNFMT2L",
+    "product_id": "6UUMIEDOX6KUFKCNNZNFMT2L"
+  },
+  "seo": {
+    "title": "Refillable Car Diffusers | Gubbi & Moose",
+    "description": "A compact 8 ml glass diffuser with a wooden cap. Hang it from the mirror or clip it to the vent."
+  },
+  "updated": "2026-12-19"
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "hexagonal-mini-bowl",
+  "name": "Hexagonal Mini-Bowl",
+  "status": "available",
+  "category": "home-decor",
+  "collections": [
+    "gifts-under-20"
+  ],
+  "tags": [
+    "bowl-pot",
+    "concrete-blend",
+    "customizable"
+  ],
+  "price": {
+    "from": 13,
+    "to": 15,
+    "currency": "CAD"
+  },
+  "summary": "A small hexagonal bowl for trinkets and small things.",
+  "description": [
+    "The Hexagonal Mini-Bowl combines aesthetic design with practical functionality. Its water-resistant finish and customizable color options make it versatile for various uses, from serving snacks to holding small trinkets. Affordable and stylish, this mini-bowl is a perfect addition to any space."
+  ],
+  "details": [],
+  "options": {
+    "label": "Colour",
+    "choices": [
+      {
+        "name": "Regular Off-White",
+        "price": 13
+      },
+      {
+        "name": "Dark Grey",
+        "price": 13
+      },
+      {
+        "name": "Double Colour/Marble Effect Request",
+        "price": 15
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/hexagonal-mini-bowl/1.jpg",
+      "thumb": "/assets/img/products/hexagonal-mini-bowl/1-480.jpg",
+      "alt": "Hexagonal Mini-Bowl, photo 1"
+    },
+    {
+      "src": "/assets/img/products/hexagonal-mini-bowl/2.jpg",
+      "thumb": "/assets/img/products/hexagonal-mini-bowl/2-480.jpg",
+      "alt": "Hexagonal Mini-Bowl, photo 2"
+    },
+    {
+      "src": "/assets/img/products/hexagonal-mini-bowl/3.jpg",
+      "thumb": "/assets/img/products/hexagonal-mini-bowl/3-480.jpg",
+      "alt": "Hexagonal Mini-Bowl, photo 3"
+    }
+  ],
+  "ingredients": [
+    "concrete-blend"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/hexagonal-mini-bowl/RO5GCXQNT4D6W4SLLWBUAB5A",
+    "product_id": "RO5GCXQNT4D6W4SLLWBUAB5A"
+  },
+  "seo": {
+    "title": "Hexagonal Mini-Bowl | Gubbi & Moose",
+    "description": "A small hexagonal bowl for trinkets and small things."
+  },
+  "updated": "2026-12-19"
+}

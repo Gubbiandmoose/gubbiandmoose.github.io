@@ -1,0 +1,51 @@
+{
+  "slug": "beeswax-curlies-pair",
+  "name": "Beeswax Curlies pair",
+  "status": "available",
+  "category": "candles",
+  "collections": [
+    "gifts-under-20"
+  ],
+  "tags": [
+    "taper-candle",
+    "beeswax",
+    "hand-rolled",
+    "scent-honey"
+  ],
+  "price": {
+    "from": 10,
+    "to": 10,
+    "currency": "CAD"
+  },
+  "summary": "Two hand-dipped curly beeswax candles with a natural honey scent. Burn time up to 2 hours each.",
+  "description": [
+    "This hand-dipped set comes with two fun, curly beeswax candles that has a burn time of upto 2 hrs each. Whether you want to wind down, make art or create your own ritual, these candles will be your best friend and you won't need your phone to distract you! These have a natural sweet honey scent and gives our a warm golden glow. They are designed to be dripless in a draft-free environment.",
+    "Ingredients: Locally sourced beeswax and cotton wick"
+  ],
+  "details": [],
+  "images": [
+    {
+      "src": "/assets/img/products/beeswax-curlies-pair/2.jpg",
+      "thumb": "/assets/img/products/beeswax-curlies-pair/2-480.jpg",
+      "alt": "Two hand-dipped curly beeswax candles"
+    },
+    {
+      "src": "/assets/img/products/beeswax-curlies-pair/1.jpg",
+      "thumb": "/assets/img/products/beeswax-curlies-pair/1-480.jpg",
+      "alt": "Hand holding curly beeswax candles at a market stall"
+    }
+  ],
+  "ingredients": [
+    "beeswax",
+    "cotton-wick"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/beeswax-curlies-pair/RURZXOE2VC5II2QL4PQL3XV4",
+    "product_id": "RURZXOE2VC5II2QL4PQL3XV4"
+  },
+  "seo": {
+    "title": "Beeswax CURLIES pair | Gubbi & Moose",
+    "description": "Two hand-dipped curly beeswax candles with a natural honey scent. Burn time up to 2 hours each."
+  },
+  "updated": "2026-12-19"
+}

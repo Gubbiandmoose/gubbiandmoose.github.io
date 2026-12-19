@@ -1,0 +1,93 @@
+{
+  "slug": "firefly-glow-candle-holder",
+  "name": "Firefly Glow Candle Holder",
+  "status": "available",
+  "category": "home-decor",
+  "also_in": [
+    "candles"
+  ],
+  "collections": [
+    "custom-favours"
+  ],
+  "tags": [
+    "candle-holder",
+    "glass",
+    "needle-felted",
+    "customizable"
+  ],
+  "price": {
+    "from": 25,
+    "to": 25,
+    "currency": "CAD"
+  },
+  "summary": "A glass candle holder with a needle-felted landscape between two layers of glass. Many designs.",
+  "description": [
+    "These cozy cottagecore Firefly Candle Holders are perfect for your tea-lights/other candles or LED lights. Although many other designs are available, this particular sheep design (Image 1) is close to my heart since this is the first one I made in this collection!",
+    "These candle holders are made of candle safe jars with a needle felted landscape design inserted between two glass layers. Inside diameter: 2.8 in Height: 3.94 in.",
+    "Please select the design of your choice before checking out. For custom designs, please send me an email at gubbiclay@gmail.com or send a message on my Instagram page (gubbiandmoose.studio). Please head over to my Instagram to see videos and other designs."
+  ],
+  "details": [],
+  "options": {
+    "label": "Design",
+    "choices": [
+      {
+        "name": "Classic Sheep Design",
+        "price": 25
+      },
+      {
+        "name": "Dried Flowers Abstract Art",
+        "price": 25
+      },
+      {
+        "name": "Marine Life - Humpback Whale",
+        "price": 25
+      },
+      {
+        "name": "Marine Life - Spotted Eagle Ray",
+        "price": 25
+      },
+      {
+        "name": "Wildflowers - No Embroidery",
+        "price": 25
+      },
+      {
+        "name": "Mama Swan and her Babies",
+        "price": 25
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/firefly-glow-candle-holder/1.jpg",
+      "thumb": "/assets/img/products/firefly-glow-candle-holder/1-480.jpg",
+      "alt": "Firefly Glow Candle Holder, photo 1"
+    },
+    {
+      "src": "/assets/img/products/firefly-glow-candle-holder/2.jpg",
+      "thumb": "/assets/img/products/firefly-glow-candle-holder/2-480.jpg",
+      "alt": "Firefly Glow Candle Holder, photo 2"
+    },
+    {
+      "src": "/assets/img/products/firefly-glow-candle-holder/3.jpg",
+      "thumb": "/assets/img/products/firefly-glow-candle-holder/3-480.jpg",
+      "alt": "Firefly Glow Candle Holder, photo 3"
+    },
+    {
+      "src": "/assets/img/products/firefly-glow-candle-holder/4.jpg",
+      "thumb": "/assets/img/products/firefly-glow-candle-holder/4-480.jpg",
+      "alt": "Firefly Glow Candle Holder, photo 4"
+    }
+  ],
+  "ingredients": [
+    "glass"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/firefly-glow-candle-holder/RPBBMXMGGB66WXFJA6UYCASL",
+    "product_id": "RPBBMXMGGB66WXFJA6UYCASL"
+  },
+  "seo": {
+    "title": "Firefly Glow Candle Holder | Gubbi & Moose",
+    "description": "A glass candle holder with a needle-felted landscape between two layers of glass. Many designs."
+  },
+  "updated": "2026-12-19"
+}

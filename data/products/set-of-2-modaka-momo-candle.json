@@ -1,0 +1,72 @@
+{
+  "slug": "set-of-2-modaka-momo-candle",
+  "name": "Set of 2 Modaka (Momo) Candles",
+  "status": "available",
+  "category": "candles",
+  "collections": [
+    "gifts-under-20",
+    "gift-sets",
+    "custom-favours",
+    "launch-sale"
+  ],
+  "tags": [
+    "sculpted-candle",
+    "coconut-paraffin-blend",
+    "scent-woody",
+    "party-favour",
+    "gift"
+  ],
+  "price": {
+    "from": 9,
+    "to": 15.99,
+    "currency": "CAD"
+  },
+  "summary": "A set of two modaka (momo) candles with a sandalwood scent. Also sold singly.",
+  "description": [
+    "Enhance your space with this handcrafted set of 2 Modaka (momo) candles, featuring a soothing sandalwood scent. Made from a premium coconut-paraffin wax blend, these candles emit a calming aroma, creating a serene and divine atmosphere. Perfect as party favors or return gifts, they are a thoughtful and elegant choice for any occasion. H: 2.7\". Buy a single candle for $10"
+  ],
+  "details": [],
+  "options": {
+    "label": "Option",
+    "choices": [
+      {
+        "name": "2-pack",
+        "price": 15.99
+      },
+      {
+        "name": "Single candle",
+        "price": 9
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/set-of-2-modaka-momo-candle/1.jpg",
+      "thumb": "/assets/img/products/set-of-2-modaka-momo-candle/1-480.jpg",
+      "alt": "Set of 2 Modaka (momo) candle, photo 1"
+    },
+    {
+      "src": "/assets/img/products/set-of-2-modaka-momo-candle/2.jpg",
+      "thumb": "/assets/img/products/set-of-2-modaka-momo-candle/2-480.jpg",
+      "alt": "Set of 2 Modaka (momo) candle, photo 2"
+    },
+    {
+      "src": "/assets/img/products/set-of-2-modaka-momo-candle/3.jpg",
+      "thumb": "/assets/img/products/set-of-2-modaka-momo-candle/3-480.jpg",
+      "alt": "Set of 2 Modaka (momo) candle, photo 3"
+    }
+  ],
+  "ingredients": [
+    "coconut-paraffin-blend",
+    "fragrance-oils"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/set-of-2-modaka-momo-candle/H2WOOEAAP6JR3MQYWRCMUD6P",
+    "product_id": "H2WOOEAAP6JR3MQYWRCMUD6P"
+  },
+  "seo": {
+    "title": "Set of 2 Modaka (momo) candle | Gubbi & Moose",
+    "description": "A set of two modaka (momo) candles with a sandalwood scent. Also sold singly."
+  },
+  "updated": "2026-12-19"
+}

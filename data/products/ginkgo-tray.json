@@ -1,0 +1,71 @@
+{
+  "slug": "ginkgo-tray",
+  "name": "Ginkgo Tray",
+  "status": "available",
+  "category": "home-decor",
+  "collections": [
+    "launch-sale",
+    "custom-favours"
+  ],
+  "tags": [
+    "tray",
+    "concrete-blend",
+    "customizable"
+  ],
+  "price": {
+    "from": 27,
+    "to": 27,
+    "currency": "CAD"
+  },
+  "summary": "A tray inspired by the fan-shaped ginkgo leaf, with a high-gloss finish.",
+  "description": [
+    "Bring a touch of nature indoors with the Ginkgo Tray, inspired by the elegant fan-shaped leaves of the ginkgo tree. This earthy and stylish tray is perfect for elevating your living room decor while serving as a functional piece for holding small items. Its unique design makes it a standout addition to any modern or classic space. Choose from two color variations."
+  ],
+  "details": [],
+  "options": {
+    "label": "Colour",
+    "choices": [
+      {
+        "name": "Regular off-white",
+        "price": 27
+      },
+      {
+        "name": "Grey Marble",
+        "price": 27
+      },
+      {
+        "name": "Other Marble Effect (Request below)",
+        "price": 30
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/ginkgo-tray/1.jpg",
+      "thumb": "/assets/img/products/ginkgo-tray/1-480.jpg",
+      "alt": "Ginkgo Tray, photo 1"
+    },
+    {
+      "src": "/assets/img/products/ginkgo-tray/2.jpg",
+      "thumb": "/assets/img/products/ginkgo-tray/2-480.jpg",
+      "alt": "Ginkgo Tray, photo 2"
+    },
+    {
+      "src": "/assets/img/products/ginkgo-tray/3.jpg",
+      "thumb": "/assets/img/products/ginkgo-tray/3-480.jpg",
+      "alt": "Ginkgo Tray, photo 3"
+    }
+  ],
+  "ingredients": [
+    "concrete-blend"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/ginkgo-tray/5EFQHA2DWDFNOAPUK7MY4YUZ",
+    "product_id": "5EFQHA2DWDFNOAPUK7MY4YUZ"
+  },
+  "seo": {
+    "title": "Ginkgo Tray | Gubbi & Moose",
+    "description": "A tray inspired by the fan-shaped ginkgo leaf, with a high-gloss finish."
+  },
+  "updated": "2026-12-19"
+}

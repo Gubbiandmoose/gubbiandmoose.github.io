@@ -1,0 +1,71 @@
+{
+  "slug": "spiral-incense-stick-holder",
+  "name": "Spiral Incense Stick Holder",
+  "status": "available",
+  "category": "home-decor",
+  "collections": [
+    "gifts-under-20"
+  ],
+  "tags": [
+    "incense-holder",
+    "concrete-blend",
+    "heat-resistant",
+    "customizable"
+  ],
+  "price": {
+    "from": 12,
+    "to": 15,
+    "currency": "CAD"
+  },
+  "summary": "A spiral holder for incense sticks, in off-white, dark grey or a marble effect.",
+  "description": [
+    "Create a serene atmosphere with this spiral incense stick holder, featuring a calming design that complements any space. Crafted from heat-resistant materials, it ensures safe and reliable use during your relaxation sessions. Available in customizable colors, it lets you match your decor effortlessly while enhancing your mindful moments."
+  ],
+  "details": [],
+  "options": {
+    "label": "Colour",
+    "choices": [
+      {
+        "name": "Regular Off-White",
+        "price": 12
+      },
+      {
+        "name": "Dark Grey",
+        "price": 12
+      },
+      {
+        "name": "Other marble effect (request below)",
+        "price": 15
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/spiral-incense-stick-holder/1.jpg",
+      "thumb": "/assets/img/products/spiral-incense-stick-holder/1-480.jpg",
+      "alt": "Spiral Incense Stick Holder, photo 1"
+    },
+    {
+      "src": "/assets/img/products/spiral-incense-stick-holder/2.jpg",
+      "thumb": "/assets/img/products/spiral-incense-stick-holder/2-480.jpg",
+      "alt": "Spiral Incense Stick Holder, photo 2"
+    },
+    {
+      "src": "/assets/img/products/spiral-incense-stick-holder/3.jpg",
+      "thumb": "/assets/img/products/spiral-incense-stick-holder/3-480.jpg",
+      "alt": "Spiral Incense Stick Holder, photo 3"
+    }
+  ],
+  "ingredients": [
+    "concrete-blend"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/spiral-incense-stick-holder/JON7DV6XT4D5NYKFKN2O2IWX",
+    "product_id": "JON7DV6XT4D5NYKFKN2O2IWX"
+  },
+  "seo": {
+    "title": "Spiral Incense Stick Holder | Gubbi & Moose",
+    "description": "A spiral holder for incense sticks, in off-white, dark grey or a marble effect."
+  },
+  "updated": "2026-12-19"
+}

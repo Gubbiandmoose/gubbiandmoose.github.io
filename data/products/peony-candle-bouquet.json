@@ -1,0 +1,109 @@
+{
+  "slug": "peony-candle-bouquet",
+  "name": "Peony Candle Bouquet",
+  "status": "available",
+  "category": "candles",
+  "collections": [],
+  "tags": [
+    "candle-bouquet",
+    "sculpted-candle",
+    "customizable",
+    "scent-floral",
+    "scent-woody",
+    "scent-vanilla",
+    "gift"
+  ],
+  "price": {
+    "from": 22,
+    "to": 22,
+    "currency": "CAD"
+  },
+  "summary": "Three large peony-shaped candles on a wooden stem. Choose a colour and a scent.",
+  "description": [
+    "Brighten any space with this stunning bouquet of peonies (pssst..candles), featuring vibrant colors and fragrant blooms. Perfect for gifting or adding a touch of elegance to your home decor, these flowers offer long-lasting beauty that complements any setting.",
+    "The boquet contains 3 large flowers attached to a wooden stem. Please twist and remove the stalk before lighting the candles. Each candle burns between 3 to 5 hrs depending on individual usage."
+  ],
+  "details": [],
+  "options": {
+    "label": "Option",
+    "choices": [
+      {
+        "name": "Blush Pink, Soft Florals",
+        "price": 22
+      },
+      {
+        "name": "Blush Pink, Midnight Woods",
+        "price": 22
+      },
+      {
+        "name": "Blush Pink, Whimsical Vanilla",
+        "price": 22
+      },
+      {
+        "name": "Peachy Orange, Soft Florals",
+        "price": 22
+      },
+      {
+        "name": "Peachy Orange, Midnight Woods",
+        "price": 22
+      },
+      {
+        "name": "Peachy Orange, Whimsical Vanilla",
+        "price": 22
+      },
+      {
+        "name": "Ice Blue, Soft Florals",
+        "price": 22
+      },
+      {
+        "name": "Ice Blue, Midnight Woods",
+        "price": 22
+      },
+      {
+        "name": "Ice Blue, Whimsical Vanilla",
+        "price": 22
+      },
+      {
+        "name": "Surprise Me, Soft Florals",
+        "price": 22
+      },
+      {
+        "name": "Surprise Me, Midnight Woods",
+        "price": 22
+      },
+      {
+        "name": "Surprise Me, Whimsical Vanilla",
+        "price": 22
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/peony-candle-bouquet/1.jpg",
+      "thumb": "/assets/img/products/peony-candle-bouquet/1-480.jpg",
+      "alt": "Boquet - Peonies, photo 1"
+    },
+    {
+      "src": "/assets/img/products/peony-candle-bouquet/2.jpg",
+      "thumb": "/assets/img/products/peony-candle-bouquet/2-480.jpg",
+      "alt": "Boquet - Peonies, photo 2"
+    },
+    {
+      "src": "/assets/img/products/peony-candle-bouquet/3.jpg",
+      "thumb": "/assets/img/products/peony-candle-bouquet/3-480.jpg",
+      "alt": "Boquet - Peonies, photo 3"
+    }
+  ],
+  "ingredients": [
+    "fragrance-oils"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/boquet-peonies/PXGTDZBSJWBEVU542DKK2OYC",
+    "product_id": "PXGTDZBSJWBEVU542DKK2OYC"
+  },
+  "seo": {
+    "title": "Boquet - Peonies | Gubbi & Moose",
+    "description": "Three large peony-shaped candles on a wooden stem. Choose a colour and a scent."
+  },
+  "updated": "2026-12-19"
+}

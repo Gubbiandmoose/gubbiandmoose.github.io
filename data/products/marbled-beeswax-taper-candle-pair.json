@@ -1,0 +1,77 @@
+{
+  "slug": "marbled-beeswax-taper-candle-pair",
+  "name": "Marbled Beeswax Taper Candle Pair",
+  "status": "available",
+  "category": "candles",
+  "collections": [
+    "gifts-under-20"
+  ],
+  "tags": [
+    "taper-candle",
+    "beeswax",
+    "hand-rolled",
+    "scent-honey",
+    "festive",
+    "dinner-table"
+  ],
+  "price": {
+    "from": 14,
+    "to": 15,
+    "currency": "CAD"
+  },
+  "summary": "A pair of hand-rolled beeswax tapers with marbled swirls, about 6.5 inches long.",
+  "description": [
+    "Hand-rolled with care, these marbled beeswax taper candles feature beautiful, natural-looking swirls that make every candle uniquely its own. Their rich colours and organic patterns bring warmth, character, and an artisanal touch to your table, mantel, or festive décor.",
+    "Measuring 6.5 inches long, they’re perfect for creating a cosy atmosphere, elevating a dinner table, or adding a thoughtful handmade touch to your seasonal celebrations.",
+    "Hand-rolled beeswax with cotton wick",
+    "They are sold in pairs",
+    "Beautiful marbled patterns and swirls",
+    "Approximately 6.5 inches long",
+    "Natural honey scent (selected fragrance can be added upon request)",
+    "Each candle has its own unique pattern and handmade imperfections",
+    "Please refer to my instagram page for other images and videos"
+  ],
+  "details": [],
+  "options": {
+    "label": "Option",
+    "choices": [
+      {
+        "name": "Deep red with burgundy swirls",
+        "price": 15
+      },
+      {
+        "name": "Sage green with dark green swirls",
+        "price": 15
+      },
+      {
+        "name": "Natural Yellow and honey swirls",
+        "price": 14
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/marbled-beeswax-taper-candle-pair/1.jpg",
+      "thumb": "/assets/img/products/marbled-beeswax-taper-candle-pair/1-480.jpg",
+      "alt": "Marbled Beeswax Taper Candle Pair, photo 1"
+    },
+    {
+      "src": "/assets/img/products/marbled-beeswax-taper-candle-pair/2.jpg",
+      "thumb": "/assets/img/products/marbled-beeswax-taper-candle-pair/2-480.jpg",
+      "alt": "Marbled Beeswax Taper Candle Pair, photo 2"
+    }
+  ],
+  "ingredients": [
+    "beeswax",
+    "cotton-wick"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/marbled-beeswax-taper-candle-pair/RSNRX3NWWS3P2RADNANV7TSL",
+    "product_id": "RSNRX3NWWS3P2RADNANV7TSL"
+  },
+  "seo": {
+    "title": "Marbled Beeswax Taper Candle Pair | Gubbi & Moose",
+    "description": "A pair of hand-rolled beeswax tapers with marbled swirls, about 6.5 inches long."
+  },
+  "updated": "2026-12-19"
+}

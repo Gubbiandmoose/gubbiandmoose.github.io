@@ -1,0 +1,26 @@
+{
+  "name": "Gubbi & Moose",
+  "legalName": "Gubbi and Moose Studio",
+  "tagline": "Handmade candles and gifts, made at home in Ottawa",
+  "baseUrl": "https://gubbiandmoose.com",
+  "locale": "en-CA",
+  "currency": "CAD",
+  "contact": {
+    "email": "gubbiclay@gmail.com",
+    "instagram": "gubbiandmoose",
+    "instagramUrl": "https://www.instagram.com/gubbiandmoose/",
+    "location": "Ottawa, Ontario"
+  },
+  "square": {
+    "storeUrl": "https://gubbiandmoose.square.site",
+    "cartUrl": "https://gubbiandmoose.square.site/s/cart",
+    "shopUrl": "https://gubbiandmoose.square.site/s/shop",
+    "note": "Square keeps the cart and checkout. Product pages on this site link to the matching Square product page, where the buyer picks an option, chooses pickup or delivery, and pays."
+  },
+  "promises": [
+    { "title": "Made by hand in Ottawa", "text": "Poured, rolled and shaped at home in small batches." },
+    { "title": "Free local pickup", "text": "Pick up in Ottawa at no charge. Shipping and local delivery are also available." },
+    { "title": "Ingredients in the open", "text": "Materials are listed on every product, with supplier documents on the ingredients page." },
+    { "title": "Secure checkout by Square", "text": "Cards, Apple Pay, Google Pay and Interac are accepted at Square checkout." }
+  ]
+}

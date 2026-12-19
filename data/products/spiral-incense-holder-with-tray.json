@@ -1,0 +1,70 @@
+{
+  "slug": "spiral-incense-holder-with-tray",
+  "name": "Spiral Incense Holder with Tray",
+  "status": "available",
+  "category": "home-decor",
+  "collections": [],
+  "tags": [
+    "incense-holder",
+    "tray",
+    "concrete-blend",
+    "heat-resistant",
+    "customizable"
+  ],
+  "price": {
+    "from": 25,
+    "to": 37,
+    "currency": "CAD"
+  },
+  "summary": "A spiral incense holder with a matching tray. Add a mini bowl or pot to complete the set.",
+  "description": [
+    "The Spiral Incense Holder with Tray combines aesthetic appeal with a calming design, perfect for enhancing your aromatic experience. Crafted with heat-resistant materials, it ensures safe use while being easy to maintain—just wipe clean. Available in customizable colors, it effortlessly complements any space, adding both functionality and style to your environment. Add on a mini bowl (+$7) or a mini pot (+$12) to complete the look!"
+  ],
+  "details": [],
+  "options": {
+    "label": "Set",
+    "choices": [
+      {
+        "name": "Regular - grey incense spiral and off-white tray",
+        "price": 25
+      },
+      {
+        "name": "Add surprise color hexagonal mini bowl",
+        "price": 32
+      },
+      {
+        "name": "Add surprise colour round pot with lid",
+        "price": 37
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/spiral-incense-holder-with-tray/1.jpg",
+      "thumb": "/assets/img/products/spiral-incense-holder-with-tray/1-480.jpg",
+      "alt": "Spiral Incense Holder with Tray, photo 1"
+    },
+    {
+      "src": "/assets/img/products/spiral-incense-holder-with-tray/2.jpg",
+      "thumb": "/assets/img/products/spiral-incense-holder-with-tray/2-480.jpg",
+      "alt": "Spiral Incense Holder with Tray, photo 2"
+    },
+    {
+      "src": "/assets/img/products/spiral-incense-holder-with-tray/3.jpg",
+      "thumb": "/assets/img/products/spiral-incense-holder-with-tray/3-480.jpg",
+      "alt": "Spiral Incense Holder with Tray, photo 3"
+    }
+  ],
+  "ingredients": [
+    "concrete-blend"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/spiral-incense-holder-with-tray/PIU56N4PGDW6YA7PZWEG2JRX",
+    "product_id": "PIU56N4PGDW6YA7PZWEG2JRX"
+  },
+  "seo": {
+    "title": "Spiral Incense Holder with Tray | Gubbi & Moose",
+    "description": "A spiral incense holder with a matching tray. Add a mini bowl or pot to complete the set."
+  },
+  "updated": "2026-12-19"
+}

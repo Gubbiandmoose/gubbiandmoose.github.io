@@ -1,0 +1,87 @@
+{
+  "slug": "reed-diffusers",
+  "name": "Reed Diffusers",
+  "status": "available",
+  "category": "home-fragrance",
+  "collections": [
+    "launch-sale"
+  ],
+  "tags": [
+    "reed-diffuser",
+    "flame-free",
+    "scent-citrus",
+    "scent-woody",
+    "scent-floral",
+    "scent-earthy",
+    "gift"
+  ],
+  "price": {
+    "from": 29,
+    "to": 29,
+    "currency": "CAD"
+  },
+  "summary": "A 100 ml reed diffuser for steady, flame-free fragrance in a small or medium room. Five scents.",
+  "description": [
+    "A thoughtfully designed fragrance collection that brings warmth and comfort wherever you are. The 100 ml reed diffuser gives a continuous, flame-free fragrance for your home."
+  ],
+  "details": [
+    "100 ml diffuser bottle with a plastic stopper",
+    "10 fibre reed sticks",
+    "Best in a small to medium room, up to 10 reeds depending on how strong you like it"
+  ],
+  "options": {
+    "label": "Scent",
+    "choices": [
+      {
+        "name": "Zesty Mornings",
+        "note": "Lemon and Cedarwood",
+        "price": 29
+      },
+      {
+        "name": "Chamomile Meringue",
+        "note": "Chamomile",
+        "price": 29
+      },
+      {
+        "name": "Himalayan Mist",
+        "note": "Moss, Cantaloupe",
+        "price": 29
+      },
+      {
+        "name": "Sacred Incense",
+        "note": "Sandalwood, Dark Musk",
+        "price": 29
+      },
+      {
+        "name": "Midnight Bloom",
+        "note": "Jasmine",
+        "price": 29
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/reed-diffusers/1.jpg",
+      "thumb": "/assets/img/products/reed-diffusers/1-480.jpg",
+      "alt": "Three amber glass reed diffuser bottles with black reeds and Gubbi and Moose Studio labels"
+    },
+    {
+      "src": "/assets/img/products/reed-diffusers/2.jpg",
+      "thumb": "/assets/img/products/reed-diffusers/2-480.jpg",
+      "alt": "Reed diffusers, view 2"
+    }
+  ],
+  "ingredients": [
+    "fragrance-oils",
+    "diffuser-base"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/reed-diffusers/2NIBME4ABRHKWHHRLBS2UDAL",
+    "product_id": "2NIBME4ABRHKWHHRLBS2UDAL"
+  },
+  "seo": {
+    "title": "Reed Diffusers | Gubbi & Moose",
+    "description": "A 100 ml reed diffuser for steady, flame-free fragrance in a small or medium room. Five scents."
+  },
+  "updated": "2026-12-19"
+}

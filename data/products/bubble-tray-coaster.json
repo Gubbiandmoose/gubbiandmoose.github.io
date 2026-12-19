@@ -1,0 +1,68 @@
+{
+  "slug": "bubble-tray-coaster",
+  "name": "Bubble Tray / Coaster",
+  "status": "available",
+  "category": "home-decor",
+  "collections": [
+    "launch-sale",
+    "custom-favours"
+  ],
+  "tags": [
+    "tray",
+    "concrete-blend",
+    "heat-resistant",
+    "customizable"
+  ],
+  "price": {
+    "from": 27,
+    "to": 27,
+    "currency": "CAD"
+  },
+  "summary": "A bubble-edged tray that works as a trinket dish or a coaster. Custom writing available.",
+  "description": [
+    "This Bubble Tray/Coaster combines a dreamy design with practicality, making it perfect for a variety of uses. The low-gloss finish and stylish color options add a modern touch to any setting. Whether used as a trinket tray for your jewellery or as a coaster for your mugs, it is a functional and elegant addition to your space. Message me for customized writings or designs on these tray. The product can be as unique as you are!"
+  ],
+  "details": [],
+  "options": {
+    "label": "Colour",
+    "choices": [
+      {
+        "name": "Mountain Dreams (Off-White)",
+        "price": 27
+      },
+      {
+        "name": "Grey Marble",
+        "price": 27
+      }
+    ]
+  },
+  "images": [
+    {
+      "src": "/assets/img/products/bubble-tray-coaster/1.jpg",
+      "thumb": "/assets/img/products/bubble-tray-coaster/1-480.jpg",
+      "alt": "Bubble Tray/Coaster, photo 1"
+    },
+    {
+      "src": "/assets/img/products/bubble-tray-coaster/2.jpg",
+      "thumb": "/assets/img/products/bubble-tray-coaster/2-480.jpg",
+      "alt": "Bubble Tray/Coaster, photo 2"
+    },
+    {
+      "src": "/assets/img/products/bubble-tray-coaster/3.jpg",
+      "thumb": "/assets/img/products/bubble-tray-coaster/3-480.jpg",
+      "alt": "Bubble Tray/Coaster, photo 3"
+    }
+  ],
+  "ingredients": [
+    "concrete-blend"
+  ],
+  "square": {
+    "url": "https://gubbiandmoose.square.site/product/bubble-tray-coaster/7XKO5ZI3JQIQODLKC4VZAIHJ",
+    "product_id": "7XKO5ZI3JQIQODLKC4VZAIHJ"
+  },
+  "seo": {
+    "title": "Bubble Tray/Coaster | Gubbi & Moose",
+    "description": "A bubble-edged tray that works as a trinket dish or a coaster. Custom writing available."
+  },
+  "updated": "2026-12-19"
+}
