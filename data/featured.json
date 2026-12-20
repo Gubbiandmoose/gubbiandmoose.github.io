@@ -5,21 +5,49 @@
       "title": "Made by hand this season",
       "intro": "A few favourites from the studio. Each one is a little different from the photo.",
       "products": [
-        { "slug": "beeswax-gift-box", "blurb": "Seasonal gift set" },
-        { "slug": "firefly-glow-candle-holder" },
-        { "slug": "reed-diffusers" },
-        { "slug": "floating-daisies-set-of-5-candles" },
-        { "slug": "peony-candle-bouquet" },
-        { "slug": "marbled-beeswax-taper-candle-pair" }
+        {
+          "slug": "beeswax-gift-box",
+          "blurb": "Seasonal gift set"
+        },
+        {
+          "slug": "firefly-glow-candle-holder"
+        },
+        {
+          "slug": "floating-daisies-set-of-5-candles"
+        },
+        {
+          "slug": "reed-diffusers"
+        },
+        {
+          "slug": "eggs-and-nest-candle-set"
+        },
+        {
+          "slug": "peony-candle-bouquet"
+        },
+        {
+          "slug": "vase-with-floral-candle-bouquet"
+        },
+        {
+          "slug": "marbled-beeswax-taper-candle-pair"
+        },
+        {
+          "slug": "ginkgo-tray"
+        }
       ]
     },
     "gifts": {
       "title": "Easy to gift",
       "intro": "",
       "products": [
-        { "slug": "refillable-car-diffusers" },
-        { "slug": "beeswax-curlies-pair" },
-        { "slug": "celestial-pot-mini" }
+        {
+          "slug": "refillable-car-diffusers"
+        },
+        {
+          "slug": "beeswax-curlies-pair"
+        },
+        {
+          "slug": "celestial-pot-mini"
+        }
       ]
     }
   }

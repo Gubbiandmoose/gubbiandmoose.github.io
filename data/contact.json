@@ -1,7 +1,7 @@
 {
   "_help": "Contact page. {email}, {instagram}, {instagramUrl} and {location} are filled from site.json.",
   "title": "Contact",
-  "lead": "Reach out if you have an idea, a custom order in mind, or want to talk wholesale.",
+  "lead": "Reach out to me if you have an idea or want to discuss wholesale prices! Psssst, I have tons of party favour ideas!!",
   "primary": {
     "label": "Email us",
     "url": "mailto:{email}?subject=Custom%20order%20enquiry"

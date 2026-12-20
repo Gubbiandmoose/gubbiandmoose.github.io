@@ -465,3 +465,13 @@ button.gm-pill { background: transparent; font-family: inherit; cursor: pointer;
 .gm-visit__card h3 { font-family: var(--gm-font-display); font-weight: 400; font-size: var(--gm-step-2); }
 .gm-visit__card .gm-actions { margin-top: 0; }
 @media (min-width: 48rem) { .gm-visit { grid-template-columns: 1.2fr 1fr; gap: var(--gm-space-8); } }
+
+/* Portrait photo in the About head, and empty eyebrows */
+.gm-eyebrow:empty { display: none; }
+@media (min-width: 48rem) {
+  .gm-pagehead__art--portrait { width: 22rem; max-width: 100%; }
+  .gm-pagehead__art--portrait img { aspect-ratio: 3 / 4; object-position: 50% 30%; }
+}
+.gm-pagehead__art--portrait { display: block; width: min(100%, 15rem); }
+.gm-pagehead__art--portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: var(--gm-radius-arch); box-shadow: var(--gm-shadow-1); }
+@media (min-width: 48rem) { .gm-pagehead__art--portrait { width: 22rem; max-width: 100%; } }

@@ -8,6 +8,7 @@ const actions = (primary, secondary) => h("p", { class: "gm-actions" }, primary 
 
 /* Put the page title, lead and buttons from the JSON into the static header. */
 function fillHead(d) {
+  if (d.kicker) $("#page-kicker").textContent = d.kicker;
   if (d.title) $("#page-title").textContent = d.title;
   if (d.lead) $("#page-lead").textContent = d.lead;
   const act = $("#page-actions");
@@ -53,7 +54,12 @@ export async function about() {
   const bySlug = Object.fromEntries(cat.products.map((p) => [p.slug, p]));
 
   const art = $("#page-art");
-  d.hero.photos.forEach((slug, i) => {
+  if (d.hero.photo) {
+    art.classList.remove("gm-pagehead__art--arches");
+    art.classList.add("gm-pagehead__art--portrait");
+    art.append(h("img", { src: d.hero.photo.src, alt: d.hero.photo.alt, width: 800, height: 1067, loading: "eager", decoding: "async", fetchpriority: "high" }));
+  }
+  (d.hero.photos || []).forEach((slug, i) => {
     const p = bySlug[slug];
     if (p) art.append(h("a", { class: `gm-arch gm-arch--${i + 1}`, href: `/products/${slug}.html` }, h("img", { src: p.images[0].src, alt: p.images[0].alt, width: 600, height: 900, loading: i ? "lazy" : "eager" }), h("span", { class: "gm-arch__cap" }, p.name)));
   });
