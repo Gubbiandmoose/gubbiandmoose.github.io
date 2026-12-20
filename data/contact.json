@@ -11,6 +11,23 @@
     "url": "{instagramUrl}",
     "external": true
   },
+  "form": {
+    "_help": "Leave endpoint empty to hide the form. endpoint is the Google Form formResponse URL (the pre-filled link with /viewform replaced by /formResponse). Each field's entry is the entry.NNNN id from the pre-filled link. recaptchaSiteKey is the public reCAPTCHA v3 site key; leave empty to skip it.",
+    "title": "Send us a message",
+    "intro": "Tell us about your idea and we will reply by email.",
+    "endpoint": "https://docs.google.com/forms/d/e/1FAIpQLSeg9JxNuURLB8Bt9ZG5jDavUeDJJD9mr43pogJgFf28jaKang/formResponse",
+    "recaptchaSiteKey": "6LfWYUwuAAAAAM3-tkOdrZJzItx1QDf092zCqyAL",
+    "recaptchaTokenEntry": "",
+    "submitLabel": "Send message",
+    "successTitle": "Thank you",
+    "successText": "Your message is in. We will reply as soon as we can.",
+    "fields": [
+      { "name": "name", "label": "Your name", "type": "text", "entry": "entry.703002991", "required": true, "autocomplete": "name", "maxLength": 100 },
+      { "name": "email", "label": "Your email", "type": "email", "entry": "entry.1798013742", "required": true, "autocomplete": "email", "maxLength": 200 },
+      { "name": "topic", "label": "What is it about?", "type": "select", "entry": "entry.883638554", "required": true, "options": ["Custom order", "Party favours", "Wholesale", "An order I placed", "Something else"] },
+      { "name": "message", "label": "Message", "type": "textarea", "entry": "entry.1415954614", "required": true, "maxLength": 2000, "hint": "If it is for an event, include the date and how many pieces." }
+    ]
+  },
   "cards": [
     {
       "icon": "mail",

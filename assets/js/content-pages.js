@@ -1,5 +1,6 @@
 /* Content pages (About, FAQs, Contact, Returns). Text lives in data/*.json so it can be edited without code. */
 import { h, getJSON, loadCatalog, icon, photoFor, countTag, inCategory } from "./core.js";
+import { contactForm } from "./form.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -124,9 +125,11 @@ export async function contact() {
   const sub = (s) => s == null ? s : s.replaceAll("{email}", site.contact.email).replaceAll("{instagram}", `@${site.contact.instagram}`).replaceAll("{instagramUrl}", site.contact.instagramUrl).replaceAll("{location}", site.contact.location);
   fillHead({ ...d, primary: d.primary && { ...d.primary, url: sub(d.primary.url) }, secondary: d.secondary && { ...d.secondary, url: sub(d.secondary.url) } });
   const root = $("#page-root");
+  const form = d.form && contactForm(d.form, sub(d.primary.url));
   root.append(
     section("gm-section--tight",
       h("ul", { class: "gm-iconcards" }, d.cards.map((c) => iconCard({ ...c, text: sub(c.text), url: sub(c.url), linkLabel: sub(c.linkLabel) }, "h2")))),
+    form && section("", form),
     section("gm-section--tint",
       h("div", { class: "gm-split" },
         h("div", {}, h("h2", { class: "gm-h2" }, d.checklist.title), h("p", { class: "gm-section__intro" }, d.checklist.intro)),
