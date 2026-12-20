@@ -1,0 +1,74 @@
+{
+  "_help": "Terms of use page. {email}, {location} and {name} are filled from site.json. Update the date in 'updated' whenever the text changes.",
+  "title": "Terms of use",
+  "lead": "The simple ground rules for using this website.",
+  "updated": "Last updated: 20 December 2026",
+  "sections": [
+    {
+      "id": "using",
+      "title": "Using this site",
+      "paragraphs": [
+        "By using gubbiandmoose.com you agree to these terms. If you do not agree, please do not use the site.",
+        "The site is for browsing our handmade products and getting in touch with us. Please use it lawfully, and do not try to disrupt it or misuse the contact form."
+      ]
+    },
+    {
+      "id": "products",
+      "title": "Products and prices",
+      "paragraphs": [
+        "Every piece is handmade, so colours, finishes and sizes vary slightly from the photos. Prices are in Canadian dollars.",
+        "We take care to keep this site accurate, but a price, photo or description may sometimes be out of date or wrong. The price shown at Square checkout is the one that applies, and we may correct errors."
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "Orders and checkout",
+      "paragraphs": [
+        "You place orders on our Square checkout. When you click through you leave this site, and Square's own terms and privacy notice apply. We may decline or cancel an order, for example if an item is not available."
+      ]
+    },
+    {
+      "id": "returns",
+      "title": "Returns and custom orders",
+      "paragraphs": [
+        "Returns, damaged items and custom orders follow our [Returns page](/help/returns.html)."
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "Ingredient and supplier information",
+      "paragraphs": [
+        "The materials and supplier documents on our [Ingredients page](/about/ingredients.html) are information we hold about what goes into our pieces. Supplier documents describe the supplier's materials. They are not a certification of the finished product."
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Our content",
+      "paragraphs": [
+        "The photos, text, logo and designs on this site belong to {name} unless stated otherwise. Please ask before you copy or reuse them."
+      ]
+    },
+    {
+      "id": "links",
+      "title": "Links to other sites",
+      "paragraphs": [
+        "This site links to other sites, such as Square and Instagram. We do not control them and are not responsible for their content or practices."
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your information",
+      "paragraphs": [
+        "How we handle personal information, including analytics and cookies, is described in our [Privacy policy](/help/privacy.html)."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes and governing law",
+      "paragraphs": [
+        "We may change these terms by updating this page. The date at the top shows when they last changed. These terms are governed by the laws of Ontario and the federal laws of Canada that apply there.",
+        "Questions? Email [{email}](mailto:{email})."
+      ]
+    }
+  ]
+}

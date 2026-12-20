@@ -1,0 +1,116 @@
+{
+  "_help": "Privacy policy page. {email}, {location} and {name} are filled from site.json. Sections can have paragraphs, items (bullets), a table, an optout control, and after (paragraphs shown last). Update the date in 'updated' whenever the text changes.",
+  "title": "Privacy policy",
+  "lead": "What we collect, why, who helps us handle it, and the choices you have.",
+  "updated": "Last updated: 20 December 2026",
+  "sections": [
+    {
+      "id": "who",
+      "title": "Who we are",
+      "paragraphs": [
+        "{name} (\"Gubbi & Moose\", \"we\") is a small studio making handmade candles and gifts in {location}. This policy explains what personal information we collect through gubbiandmoose.com, why we collect it, who helps us handle it, and the choices you have.",
+        "Questions about this policy? Email [{email}](mailto:{email})."
+      ]
+    },
+    {
+      "id": "collect",
+      "title": "What we collect and why",
+      "items": [
+        "Contact form: your name, email address, the topic you choose and your message. We use these to reply to you. Each message is saved to a Google Sheet that we control.",
+        "Email and Instagram: if you email us or message us on Instagram, we receive what you send and your address or account name, and use it to reply.",
+        "Orders: you place orders on our Square checkout (gubbiandmoose.square.site), not on this site. Square collects your name, contact details, delivery address and payment details to process the order, and shares the order with us so we can make, pack and deliver it or hand it over for pickup. Card details are handled by Square.",
+        "How you use the site: we use Microsoft Clarity to see how visitors use our pages. See Analytics and cookies below.",
+        "Technical data: our website host and network provider process basic technical data, such as your IP address and browser type, to deliver the site and keep it secure.",
+        "On your device: the site remembers your light or dark theme choice, and your analytics choice, in your browser. This stays on your device."
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics and cookies",
+      "paragraphs": [
+        "We use Microsoft Clarity, a free analytics tool from Microsoft, on every page of this site. It helps us see which pages people read, where they get stuck, and what to improve.",
+        "Clarity records how you use the site: the pages you view, clicks and taps, scrolling, mouse movement, your device, browser, screen size and language, the website you came from, and your approximate location based on your IP address. It also makes session recordings (replays of a visit) and heatmaps that combine many visits. Words you search for appear in the page address, which Clarity records.",
+        "We also send Clarity a few labelled events, such as viewing a product, clicking through to Square checkout, using search or filters, opening an FAQ, and sending the contact form, so we can see what works. These events do not include your name, email address or message.",
+        "Text typed into form fields is masked by Clarity, and we also mask the whole contact form, so what you write there does not appear in recordings.",
+        "Clarity sets cookies in your browser to recognise repeat visits and join the pages of one visit into a single recording. Microsoft handles this data under its own terms: see the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement) and [Clarity cookies](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies).",
+        "Under Microsoft's default Consent Mode, Clarity does not set cookies for visitors in the European Economic Area, the United Kingdom and Switzerland unless a consent signal is given. This site does not give one, so for those visitors Clarity records each page view separately, without cookies."
+      ],
+      "table": {
+        "caption": "Cookies and browser storage used on this site",
+        "head": ["Name", "Set by", "What it is for"],
+        "rows": [
+          ["_clck", "Microsoft Clarity (first-party)", "Keeps a Clarity user ID and preferences so repeat visits can be linked."],
+          ["_clsk", "Microsoft Clarity (first-party)", "Joins the pages you view in one visit into a single session recording."],
+          ["CLID, MUID, ANONCHK, MR, SM", "Microsoft (third-party)", "Identify the browser to Microsoft and keep its Microsoft cookies in step. Microsoft says MUID is used for advertising, site analytics and operational purposes. See [Microsoft's cookie list](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-cookies)."],
+          ["Google reCAPTCHA", "Google", "Loads only when you start the contact form, to check that a person is sending it. Google may set its own cookies. See [Google's privacy policy](https://policies.google.com/privacy)."],
+          ["gm-theme, gm-analytics", "This site (browser storage)", "Remember your light or dark choice and, if you use the button below, your analytics choice. These stay on your device and are not sent to us."]
+        ]
+      },
+      "optout": {
+        "offLabel": "Turn off analytics on this browser",
+        "onLabel": "Turn analytics back on",
+        "onNote": "Analytics is on for this browser.",
+        "offNote": "Analytics is off for this browser. It stays off until you turn it back on. If you clear your browser data you will need to do this again.",
+        "gpcNote": "Your browser sends a Global Privacy Control signal, so analytics is already off for you."
+      },
+      "after": [
+        "We also respect the Global Privacy Control signal: if your browser sends it, we do not load Clarity. You can also block cookies in your browser settings, in which case Clarity sets none."
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": "Who else handles your information",
+      "items": [
+        "Square: checkout, payments and order records. Square's own notice applies: [Square privacy notice](https://squareup.com/ca/en/legal/general/privacy).",
+        "Google: Forms and Sheets store contact messages, and reCAPTCHA checks the contact form. See [Google's privacy policy](https://policies.google.com/privacy).",
+        "Microsoft: Clarity analytics, described above.",
+        "GitHub, which hosts this website, and Cloudflare, which provides domain and network services. They may process technical data such as IP addresses.",
+        "Instagram, if you follow our link or message us there. Instagram's own policies apply."
+      ],
+      "after": [
+        "We do not sell your personal information."
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where information is handled",
+      "paragraphs": [
+        "Many of these providers store and process information outside Canada, including in the United States, so it may be subject to the laws of those places."
+      ]
+    },
+    {
+      "id": "keep",
+      "title": "How long we keep it",
+      "paragraphs": [
+        "We keep contact messages and order records only as long as we need them to answer you, deliver your order and keep ordinary business and tax records. Microsoft keeps analytics data for the periods set in Clarity."
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your choices and rights",
+      "items": [
+        "Ask to see the personal information we hold about you.",
+        "Ask us to correct it, or to delete it, subject to records we have to keep.",
+        "Withdraw your consent to us using it, where it is based on your consent.",
+        "Turn off analytics with the button in the Analytics and cookies section."
+      ],
+      "after": [
+        "To make a request, email [{email}](mailto:{email}). If you are not happy with our response, you can contact the [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca/)."
+      ]
+    },
+    {
+      "id": "children",
+      "title": "Children",
+      "paragraphs": [
+        "This site is meant for adults. We do not knowingly collect personal information from children."
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "paragraphs": [
+        "We may update this policy as the site or the tools we use change. The date at the top shows when it last changed."
+      ]
+    }
+  ]
+}

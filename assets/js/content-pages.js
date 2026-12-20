@@ -1,6 +1,7 @@
 /* Content pages (About, FAQs, Contact, Returns). Text lives in data/*.json so it can be edited without code. */
 import { h, getJSON, loadCatalog, icon, photoFor, countTag, inCategory } from "./core.js";
 import { contactForm } from "./form.js";
+import { isOptedOut, setOptOut, gpcOn } from "./analytics.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -150,3 +151,52 @@ export async function returns() {
       h("div", { class: "gm-prose gm-returns__more" }, h("h2", { class: "gm-h2" }, d.more.title), h("ul", {}, d.more.items.map((t) => h("li", {}, ...linkify(sub(t)))))))
   );
 }
+
+/* ── Privacy and Terms ─────────────────────────────────────────
+   Sections come from data/privacy.json and data/terms.json.
+   A section can have paragraphs, items (bullets), a table, or an analytics opt-out control. */
+function legalTable(t) {
+  return h("div", { class: "gm-tablewrap" }, h("table", { class: "gm-table" },
+    h("caption", { class: "gm-visually-hidden" }, t.caption),
+    h("thead", {}, h("tr", {}, t.head.map((c) => h("th", { scope: "col" }, c)))),
+    h("tbody", {}, t.rows.map((r) => h("tr", {}, r.map((c, i) => (i ? h("td", {}, ...linkify(c)) : h("th", { scope: "row" }, c))))))));
+}
+
+function optOutControl(o) {
+  const btn = h("button", { type: "button", class: "gm-btn gm-btn--ghost" });
+  const note = h("p", { class: "gm-note", role: "status", "aria-live": "polite" });
+  const paint = () => {
+    const off = isOptedOut();
+    btn.textContent = off ? o.onLabel : o.offLabel;
+    btn.setAttribute("aria-pressed", String(off));
+    note.textContent = off ? o.offNote : gpcOn() ? o.gpcNote : o.onNote;
+  };
+  btn.addEventListener("click", () => { setOptOut(!isOptedOut()); paint(); });
+  paint();
+  return h("div", { class: "gm-optout" }, btn, note);
+}
+
+const legalPage = (file) => async () => {
+  const [site, d] = await Promise.all([getJSON("/data/site.json"), getJSON(file)]);
+  const sub = (t) => t.replaceAll("{email}", site.contact.email).replaceAll("{location}", site.contact.location).replaceAll("{name}", site.legalName);
+  fillHead({ ...d, primary: null, secondary: null });
+  const text = (t) => h("p", {}, ...linkify(sub(t)));
+  $("#page-root").append(
+    section("gm-section--tight",
+      h("div", { class: "gm-legal" },
+        h("nav", { class: "gm-legal__toc", "aria-label": "On this page" },
+          h("h2", { class: "gm-h-small" }, "On this page"),
+          h("ul", { class: "gm-pills" }, d.sections.map((s) => h("li", {}, h("a", { class: "gm-pill", href: `#${s.id}` }, s.title))))),
+        h("div", { class: "gm-prose" },
+          h("p", { class: "gm-note" }, d.updated),
+          d.sections.flatMap((s) => [
+            h("h2", { class: "gm-h2", id: s.id }, s.title),
+            ...(s.paragraphs || []).map(text),
+            s.items && h("ul", {}, s.items.map((t) => h("li", {}, ...linkify(sub(t))))),
+            s.table && legalTable(s.table),
+            s.optout && optOutControl(s.optout),
+            ...(s.after || []).map(text)
+          ])))));
+};
+export const privacy = legalPage("/data/privacy.json");
+export const terms = legalPage("/data/terms.json");

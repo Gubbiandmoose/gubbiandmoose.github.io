@@ -1,5 +1,6 @@
 /* Contact form. Posts to a Google Form (or a Worker in front of it). All settings live in data/contact.json. */
 import { h } from "./core.js";
+import { track } from "./analytics.js";
 
 const MIN_FILL_MS = 3000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -65,12 +66,15 @@ export function contactForm(cfg, mailto) {
   const trap = h("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
   const trapWrap = h("div", { class: "gm-form__trap", "aria-hidden": "true" }, trap);
 
-  const form = h("form", { class: "gm-form", novalidate: true, "aria-labelledby": "form-title" }, trapWrap, rows,
+  /* data-clarity-mask hides everything typed here from Clarity recordings, whatever the dashboard masking mode is. */
+  const form = h("form", { class: "gm-form", novalidate: true, "aria-labelledby": "form-title", "data-clarity-mask": "true" }, trapWrap, rows,
     h("div", { class: "gm-form__foot" }, submit, status),
+    cfg.privacyNote && h("p", { class: "gm-form__legal" }, cfg.privacyNote, " ", h("a", { href: cfg.privacyUrl }, cfg.privacyLabel)),
     recaptchaSiteKey && h("p", { class: "gm-form__legal" }, "Protected by reCAPTCHA. The Google ",
       h("a", { href: "https://policies.google.com/privacy", rel: "noopener" }, "Privacy Policy"), " and ",
       h("a", { href: "https://policies.google.com/terms", rel: "noopener" }, "Terms of Service"), " apply."));
 
+  form.addEventListener("focusin", () => track("contact_form_start"), { once: true });
   if (recaptchaSiteKey) form.addEventListener("focusin", () => loadRecaptcha(recaptchaSiteKey).catch(() => {}), { once: true });
 
   form.addEventListener("submit", async (e) => {
@@ -78,6 +82,7 @@ export function contactForm(cfg, mailto) {
     const bad = fields.filter((f) => show(f));
     if (bad.length) {
       status.textContent = `Please fix ${bad.length === 1 ? "one field" : `${bad.length} fields`} and try again.`;
+      track("contact_form_invalid");
       inputs.get(bad[0]).control.focus();
       return;
     }
@@ -97,8 +102,10 @@ export function contactForm(cfg, mailto) {
       }
       /* Google Forms sends no CORS headers, so the reply is opaque. A resolved request means it was accepted. */
       await fetch(endpoint, { method: "POST", mode: "no-cors", body });
+      track("contact_form_submit", { form_topic: inputs.get(fields.find((f) => f.name === "topic"))?.control.value });
       done();
     } catch {
+      track("contact_form_error");
       submit.disabled = false;
       status.replaceChildren("We could not send that. Please try again, or ", h("a", { href: mailto }, "email us"), " instead.");
     }

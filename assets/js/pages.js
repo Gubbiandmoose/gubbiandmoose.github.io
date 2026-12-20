@@ -1,5 +1,6 @@
 /* Page renderers. Each reads its mount points and the data files only. */
 import { h, getJSON, loadCatalog, productCard, priceLabel, related, inCategory, inCollection, setMeta, statusLabel, money, icon, photoFor } from "./core.js";
+import { track, trackSearch } from "./analytics.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -188,6 +189,7 @@ export async function product() {
   setMeta({ title: p.seo?.title || `${p.name} | Gubbi & Moose`, description: p.seo?.description || p.summary });
 
   const category = cat.catById[p.category];
+  track("view_product", { product: p.slug, product_category: p.category });
   $("#crumbs").replaceChildren(
     h("li", {}, h("a", { href: "/" }, "Home")),
     h("li", {}, h("a", { href: category.url }, category.label)),
@@ -354,7 +356,8 @@ export async function search() {
     const hits = run(q);
     const prods = hits.filter((d) => d.kind === "product").map((d) => d.p);
     const pgs = hits.filter((d) => d.kind === "page").map((d) => d.g);
-    const parts = [prods.length && `${prods.length} product${prods.length === 1 ? "" : "s"}`, pgs.length && `${pgs.length} page${pgs.length === 1 ? "" : "s"}`].filter(Boolean);
+    trackSearch(hits.length);
+    const parts = [prods.length &&`${prods.length} product${prods.length === 1 ? "" : "s"}`, pgs.length && `${pgs.length} page${pgs.length === 1 ? "" : "s"}`].filter(Boolean);
     status.textContent = hits.length ? `${parts.join(" and ")} for “${q}”` : `Nothing found for “${q}”`;
     if (!hits.length) { out.replaceChildren(h("div", { class: "gm-empty" }, h("p", {}, "Try a simpler word such as candle, beeswax, floral or gift, or browse by category."), suggest())); return; }
     out.replaceChildren(

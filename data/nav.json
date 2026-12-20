@@ -204,6 +204,14 @@
             "url": "/help/contact.html"
           },
           {
+            "label": "Privacy policy",
+            "url": "/help/privacy.html"
+          },
+          {
+            "label": "Terms of use",
+            "url": "/help/terms.html"
+          },
+          {
             "label": "Instagram",
             "url": "https://www.instagram.com/gubbiandmoose/",
             "external": true

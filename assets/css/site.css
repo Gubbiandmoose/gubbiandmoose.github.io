@@ -415,6 +415,16 @@ html.gm-menu-open .gm-nav { display: block; }
 .gm-iconbtn[aria-current="page"] { background: var(--gm-accent-soft); }
 .gm-searchform { display: flex; gap: var(--gm-space-3); margin-top: var(--gm-space-5); max-width: 36rem; }
 .gm-input { flex: 1; min-width: 0; min-height: 3rem; padding: 0.6rem 1rem; border: 1.5px solid var(--gm-border-strong); border-radius: var(--gm-radius-md, 12px); background: var(--gm-surface); color: var(--gm-text); font: inherit; }
+/* Privacy and terms */
+.gm-legal { display: grid; gap: var(--gm-space-6); max-width: 52rem; }
+.gm-legal__toc .gm-pills { margin-top: var(--gm-space-3); }
+.gm-legal .gm-prose h2 { margin-top: var(--gm-space-7); }
+.gm-tablewrap { overflow-x: auto; margin-block: var(--gm-space-4); }
+.gm-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: var(--gm-step--1); }
+.gm-table th, .gm-table td { text-align: left; vertical-align: top; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--gm-border-strong); }
+.gm-table thead th { background: var(--gm-accent-soft); color: var(--gm-on-accent-soft); }
+.gm-optout { display: grid; gap: var(--gm-space-3); justify-items: start; margin-block: var(--gm-space-4); }
+
 /* Contact form */
 .gm-formwrap { max-width: 40rem; }
 .gm-form { display: grid; gap: var(--gm-space-5); margin-top: var(--gm-space-5); }

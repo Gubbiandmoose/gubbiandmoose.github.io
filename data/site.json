@@ -11,6 +11,10 @@
     "instagramUrl": "https://www.instagram.com/gubbiandmoose/",
     "location": "Ottawa, Ontario"
   },
+  "analytics": {
+    "_help": "Microsoft Clarity project id. The page generator puts the Clarity tag in the head of every page. Leave empty to remove it.",
+    "clarityId": "zvx5cd0xnn"
+  },
   "square": {
     "storeUrl": "https://gubbiandmoose.square.site",
     "cartUrl": "https://gubbiandmoose.square.site/s/cart",
