@@ -26,19 +26,23 @@
     "choices": [
       {
         "name": "Regular Off-White Set",
-        "price": 15
+        "price": 15,
+        "variationId": "U3UJO4GN77RATKBOR6BMZKK2"
       },
       {
         "name": "Off-White Pot and Grey Lid",
-        "price": 15
+        "price": 15,
+        "variationId": "H5LXVWI6MAFMJCVE4MLYBFVV"
       },
       {
         "name": "Grey Pot with Off-White Lid",
-        "price": 15
+        "price": 15,
+        "variationId": "Z6KLPGBCKU6D6RBKFXID2DLB"
       },
       {
         "name": "Marble effect request (describe below)",
-        "price": 17
+        "price": 17,
+        "variationId": "OWYXYWGLLFUJOMUTOHS5MCNK"
       }
     ]
   },

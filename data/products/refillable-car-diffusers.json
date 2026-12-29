@@ -38,27 +38,33 @@
     "choices": [
       {
         "name": "Summer Breeze",
-        "price": 10
+        "price": 10,
+        "variationId": "UM2AAPCR2P6J7JECX36XDCUO"
       },
       {
         "name": "Zesty Mornings",
-        "price": 10
+        "price": 10,
+        "variationId": "6VCO7N7G6MIQDBXAVJMOUMZ7"
       },
       {
         "name": "Himalayan Mist",
-        "price": 10
+        "price": 10,
+        "variationId": "W22JWCNWMZYRBKIBRE7V6T56"
       },
       {
         "name": "Midnight Bloom",
-        "price": 10
+        "price": 10,
+        "variationId": "Z57VERX6SWL55IHL4F6KAV7E"
       },
       {
         "name": "Sacred Incense",
-        "price": 10
+        "price": 10,
+        "variationId": "EMASYBYGHFT2OEJOXFE5BMTU"
       },
       {
         "name": "Spiced Orchard",
-        "price": 10
+        "price": 10,
+        "variationId": "4MZLFGLB45JGPX537HAHK7QH"
       }
     ]
   },

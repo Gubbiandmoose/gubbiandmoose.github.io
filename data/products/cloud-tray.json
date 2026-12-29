@@ -13,8 +13,8 @@
     "customizable"
   ],
   "price": {
-    "from": 27,
-    "to": 27,
+    "from": 30,
+    "to": 30,
     "currency": "CAD"
   },
   "summary": "A cloud-shaped display tray in off-white, caramel, black or a custom marble effect.",
@@ -27,19 +27,23 @@
     "choices": [
       {
         "name": "Caramel Crunch",
-        "price": 27
+        "price": 30,
+        "variationId": "BVVDWF2CZXTUWSCMZFL2NZVH"
       },
       {
         "name": "Regular off-white",
-        "price": 27
+        "price": 30,
+        "variationId": "QTJRXO2UF7JBR2SP3U3XYKRS"
       },
       {
         "name": "Obsidian black",
-        "price": 27
+        "price": 30,
+        "variationId": "SBW2LKJ6GBJBIRSTXNB5OL7X"
       },
       {
         "name": "Custom marble effect (request below)",
-        "price": 33
+        "price": 33,
+        "variationId": "7UGZYKPIOK432JIRJSUQ6CI5"
       }
     ]
   },

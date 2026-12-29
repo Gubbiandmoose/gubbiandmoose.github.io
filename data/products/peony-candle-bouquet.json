@@ -29,51 +29,63 @@
     "choices": [
       {
         "name": "Blush Pink, Soft Florals",
-        "price": 22
+        "price": 22,
+        "variationId": "2NCIBG4LHNM33QV424LW4K46"
       },
       {
         "name": "Blush Pink, Midnight Woods",
-        "price": 22
+        "price": 22,
+        "variationId": "LHDE25VCXLIQXSQM6UALLC7X"
       },
       {
         "name": "Blush Pink, Whimsical Vanilla",
-        "price": 22
+        "price": 22,
+        "variationId": "K4W3FKROSVKIEBANL7JFO566"
       },
       {
         "name": "Peachy Orange, Soft Florals",
-        "price": 22
+        "price": 22,
+        "variationId": "22GCBJ6ES5JQG62DHOTFPPUZ"
       },
       {
         "name": "Peachy Orange, Midnight Woods",
-        "price": 22
+        "price": 22,
+        "variationId": "5WWIYH2GKLR522OSG7EHDQUN"
       },
       {
         "name": "Peachy Orange, Whimsical Vanilla",
-        "price": 22
+        "price": 22,
+        "variationId": "SFIFIYOMEFSKUPMQ6MWXY6WD"
       },
       {
         "name": "Ice Blue, Soft Florals",
-        "price": 22
+        "price": 22,
+        "variationId": "ZVXJXMJSAQ32QWZIZKKEGC6U"
       },
       {
         "name": "Ice Blue, Midnight Woods",
-        "price": 22
+        "price": 22,
+        "variationId": "JMWJVB3LOTNJHMNKSNALQBA6"
       },
       {
         "name": "Ice Blue, Whimsical Vanilla",
-        "price": 22
+        "price": 22,
+        "variationId": "7TWULGZC4I5ZOZ65FINJXS4A"
       },
       {
         "name": "Surprise Me, Soft Florals",
-        "price": 22
+        "price": 22,
+        "variationId": "NXN7RJQXM3A7EJ6O2T7QGB2H"
       },
       {
         "name": "Surprise Me, Midnight Woods",
-        "price": 22
+        "price": 22,
+        "variationId": "XVCUBEHQUDCBVW6K5KGZ4DBT"
       },
       {
         "name": "Surprise Me, Whimsical Vanilla",
-        "price": 22
+        "price": 22,
+        "variationId": "AN2SKS5RHKTJ57YBHGVB2EYA"
       }
     ]
   },
@@ -99,7 +111,8 @@
   ],
   "square": {
     "url": "https://gubbiandmoose.square.site/product/boquet-peonies/PXGTDZBSJWBEVU542DKK2OYC",
-    "product_id": "PXGTDZBSJWBEVU542DKK2OYC"
+    "product_id": "PXGTDZBSJWBEVU542DKK2OYC",
+    "itemName": "Boquet - Peonies"
   },
   "seo": {
     "title": "Boquet - Peonies | Gubbi & Moose",

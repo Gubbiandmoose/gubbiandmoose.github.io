@@ -1,6 +1,7 @@
 /* Page renderers. Each reads its mount points and the data files only. */
 import { h, getJSON, loadCatalog, productCard, priceLabel, related, inCategory, inCollection, setMeta, statusLabel, money, icon, photoFor } from "./core.js";
 import { track, trackSearch } from "./analytics.js";
+import { cartAvailable, buyBox } from "./cart.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -235,13 +236,26 @@ export async function product() {
     : "You will choose pickup or delivery on the next page. Square handles the cart and payment.";
   $("#p-custom").hidden = !p.tags.includes("customizable");
 
+  // On-site cart: when switched on and this product is mapped to Square, adding replaces the Square link
+  let watch = buy;
+  let stickyBtn = h("a", { class: "gm-btn", href: p.square.url, rel: "noopener" }, p.status === "available" ? "Check out" : "View on Square");
+  if (await cartAvailable(p)) {
+    const box = await buyBox(p);
+    opts.hidden = true;
+    buy.hidden = true;
+    $("#p-buy-note").textContent = "Pickup or delivery is chosen in your cart. Square takes the payment securely.";
+    buy.before(box.root);
+    watch = box.button;
+    stickyBtn = h("button", { type: "button", class: "gm-btn", onclick: box.add }, "Add to cart");
+  }
+
   // Mobile: keep the buy button on screen until the real one is visible
   const bar = h("aside", { class: "gm-stickybuy", hidden: true, "aria-label": "Quick buy" },
     h("div", { class: "gm-stickybuy__info" }, h("strong", {}, p.name), h("span", {}, priceLabel(p))),
-    h("a", { class: "gm-btn", href: p.square.url, rel: "noopener" }, p.status === "available" ? "Check out" : "View on Square")
+    stickyBtn
   );
   document.body.append(bar);
-  new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; }).observe(buy);
+  new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; }).observe(watch);
 
   // Description
   const desc = $("#p-desc");

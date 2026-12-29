@@ -14,8 +14,8 @@
     "customizable"
   ],
   "price": {
-    "from": 27,
-    "to": 27,
+    "from": 30,
+    "to": 30,
     "currency": "CAD"
   },
   "summary": "A bubble-edged tray that works as a trinket dish or a coaster. Custom writing available.",
@@ -28,11 +28,13 @@
     "choices": [
       {
         "name": "Mountain Dreams (Off-White)",
-        "price": 27
+        "price": 30,
+        "variationId": "67TV4PQCPD4R5DJPNZ6JJKDQ"
       },
       {
         "name": "Grey Marble",
-        "price": 27
+        "price": 30,
+        "variationId": "YCAV4IFRVPDYFC4OCWNETJN2"
       }
     ]
   },

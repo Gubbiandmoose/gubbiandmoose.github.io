@@ -26,15 +26,18 @@
     "choices": [
       {
         "name": "Regular - grey incense spiral and off-white tray",
-        "price": 25
+        "price": 25,
+        "variationId": "4TEYKWW54MHASECLFOFTUPR5"
       },
       {
         "name": "Add surprise color hexagonal mini bowl",
-        "price": 32
+        "price": 32,
+        "variationId": "FYCJNDL5IQ6SPDQHCLGROQJR"
       },
       {
         "name": "Add surprise colour round pot with lid",
-        "price": 37
+        "price": 37,
+        "variationId": "PNDP7NWQX23JGEZVG6S2MMGR"
       }
     ]
   },

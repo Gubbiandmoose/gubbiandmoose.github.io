@@ -18,7 +18,7 @@
   ],
   "price": {
     "from": 9,
-    "to": 15.99,
+    "to": 17.99,
     "currency": "CAD"
   },
   "summary": "A set of two modaka (momo) candles with a sandalwood scent. Also sold singly.",
@@ -31,11 +31,13 @@
     "choices": [
       {
         "name": "2-pack",
-        "price": 15.99
+        "price": 17.99,
+        "variationId": "IRRQMYM3N7ND4ER6MVUXD7QW"
       },
       {
         "name": "Single candle",
-        "price": 9
+        "price": 9,
+        "variationId": "KCATEGCJNA3XDLNSOJYYYH3T"
       }
     ]
   },
@@ -62,7 +64,8 @@
   ],
   "square": {
     "url": "https://gubbiandmoose.square.site/product/set-of-2-modaka-momo-candle/H2WOOEAAP6JR3MQYWRCMUD6P",
-    "product_id": "H2WOOEAAP6JR3MQYWRCMUD6P"
+    "product_id": "H2WOOEAAP6JR3MQYWRCMUD6P",
+    "itemName": "Set of 2 Modaka (momo) candle"
   },
   "seo": {
     "title": "Set of 2 Modaka (momo) candle | Gubbi & Moose",

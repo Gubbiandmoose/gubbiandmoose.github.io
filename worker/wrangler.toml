@@ -1,0 +1,19 @@
+name = "gm-checkout"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# LIVE Square. For sandbox testing, put the sandbox values in a local worker/.dev.vars (gitignored), which override these:
+#   SQUARE_API_BASE=https://connect.squareupsandbox.com/v2
+#   SQUARE_LOCATION_ID=<sandbox location id>
+#   ALLOWED_ORIGINS=http://localhost:8080
+SQUARE_API_BASE = "https://connect.squareup.com/v2"
+# Square Developer Console > your app > Locations (Production). Not a secret.
+SQUARE_LOCATION_ID = "LZ6JTTJAFGVP6"
+# Flat delivery fee in cents (1200 = $12.00 CAD). Pickup is free. Set 0 for no fee.
+SHIPPING_FEE_CENTS = "1200"
+SHIPPING_FEE_NAME = "Shipping"
+# The browser origins allowed to call this Worker (comma separated, no trailing slash)
+ALLOWED_ORIGINS = "https://gubbiandmoose.com,https://www.gubbiandmoose.com"
+
+# The access token is a secret, not a var:  npx wrangler secret put SQUARE_ACCESS_TOKEN

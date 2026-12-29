@@ -37,15 +37,18 @@
     "choices": [
       {
         "name": "Deep red with burgundy swirls",
-        "price": 15
+        "price": 15,
+        "variationId": "PEAQRBTXR6ESGGSFF2JNUQGL"
       },
       {
         "name": "Sage green with dark green swirls",
-        "price": 15
+        "price": 15,
+        "variationId": "KWVVHFT43D6RFNXKUCDZNLZA"
       },
       {
         "name": "Natural Yellow and honey swirls",
-        "price": 14
+        "price": 14,
+        "variationId": "COACX6KB4SV7AWMPQ5XTGQPQ"
       }
     ]
   },

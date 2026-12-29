@@ -35,27 +35,32 @@
       {
         "name": "Zesty Mornings",
         "note": "Lemon and Cedarwood",
-        "price": 29
+        "price": 29,
+        "variationId": "HYZE272C2RGSZE6TQGC7K3RA"
       },
       {
         "name": "Chamomile Meringue",
         "note": "Chamomile",
-        "price": 29
+        "price": 29,
+        "variationId": "7R5KNYOXGH3YQFBGHHI4EJ5P"
       },
       {
         "name": "Himalayan Mist",
         "note": "Moss, Cantaloupe",
-        "price": 29
+        "price": 29,
+        "variationId": "RB3TQGIE4NGKQXP4GOTASIKJ"
       },
       {
         "name": "Sacred Incense",
         "note": "Sandalwood, Dark Musk",
-        "price": 29
+        "price": 29,
+        "variationId": "W7XNRHER6D6FSSOQ2GG6DXVY"
       },
       {
         "name": "Midnight Bloom",
         "note": "Jasmine",
-        "price": 29
+        "price": 29,
+        "variationId": "HJ4JUBIEYLFHMTSBSYBYUBDA"
       }
     ]
   },

@@ -1,0 +1,22 @@
+{
+  "_help": "On-site cart settings. Leave checkoutEndpoint empty to keep sending buyers to Square (nothing else changes). Set it to the address of the checkout Worker (see worker/README.md) to turn the cart on. A product can only be added to the cart once its Square variation id is filled in (done by the sync script, see worker/README.md); until then its page keeps the Square link.",
+  "checkoutEndpoint": "",
+  "maxPerLine": 20,
+  "fulfilment": {
+    "_help": "What the buyer picks on the cart page. Pickup is free and curbside (see visit.json). The Square payment page then asks for the delivery address. The $12 fee is set in worker/wrangler.toml (SHIPPING_FEE_CENTS); keep this note in step with it.",
+    "pickup": { "label": "Free pickup in Ottawa", "note": "Curbside at the address on the Location and hours section. We confirm a time by email." },
+    "delivery": { "label": "Delivery", "note": "Flat $12 delivery. You enter your address on the Square payment page." }
+  },
+  "messages": {
+    "empty": "Your cart is empty.",
+    "added": "Added to your cart.",
+    "checkoutFailed": "We could not start checkout. Please try again, or email us and we will help.",
+    "couponLabel": "Discount code",
+    "couponApply": "Apply",
+    "couponApplied": "Code {code} applied.",
+    "couponInvalid": "That code is not valid.",
+    "couponExpired": "That code has expired.",
+    "couponNotApplicable": "That code does not apply to anything in your cart.",
+    "priceNote": "Final prices, tax and delivery are confirmed on the secure Square payment page."
+  }
+}

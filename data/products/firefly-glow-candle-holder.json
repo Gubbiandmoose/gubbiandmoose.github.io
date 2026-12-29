@@ -32,27 +32,33 @@
     "choices": [
       {
         "name": "Classic Sheep Design",
-        "price": 25
+        "price": 25,
+        "variationId": "XOHIOJ4RYP7NA4JW2W3VM3SQ"
       },
       {
         "name": "Dried Flowers Abstract Art",
-        "price": 25
+        "price": 25,
+        "variationId": "QOYXFE3OP55HKSZYVJ574ARC"
       },
       {
         "name": "Marine Life - Humpback Whale",
-        "price": 25
+        "price": 25,
+        "variationId": "5TX7X5IUNWIZX7TTR7QD74VT"
       },
       {
         "name": "Marine Life - Spotted Eagle Ray",
-        "price": 25
+        "price": 25,
+        "variationId": "U3ZVDZ4L6JZ5GRJASJOIHUPN"
       },
       {
         "name": "Wildflowers - No Embroidery",
-        "price": 25
+        "price": 25,
+        "variationId": "7FT4KV6JGWL3SKATMACSU6L3"
       },
       {
         "name": "Mama Swan and her Babies",
-        "price": 25
+        "price": 25,
+        "variationId": "OZMT7RVCCIN5TJYBQCPBEKT4"
       }
     ]
   },

@@ -2,6 +2,7 @@
    Everything comes from data/nav.json, data/banner.json, data/taxonomy.json and
    data/site.json. Pages only provide empty mount points. */
 import { h, getJSON, loadCatalog, icon, photoFor, countTag } from "./core.js";
+import { wireHeaderCart } from "./cart.js";
 
 const bare = (u) => u.replace(/index\.html$/, "").replace(/\.html$/, "");
 const here = () => bare(location.pathname);
@@ -126,6 +127,8 @@ function renderHeader(mount, nav, cat) {
   const themeBtn = h("button", { type: "button", class: "gm-iconbtn gm-theme-btn", "aria-label": "Switch colour theme", "aria-pressed": "false" }, h("span", { class: "gm-theme-icon", "aria-hidden": "true" }));
   const search = h("a", { href: nav.search.url, class: "gm-iconbtn gm-search-btn", "aria-label": nav.search.label, "aria-current": isCurrent(nav.search.url) ? "page" : false }, h("span", { class: "gm-search-icon", "aria-hidden": "true" }));
   const cart = h("a", { href: nav.cta.url, class: "gm-btn gm-btn--small gm-nav__cart", rel: "noopener" }, nav.cta.label);
+
+  wireHeaderCart(cart).catch((e) => console.warn("cart", e));
 
   const navEl = h("nav", { class: "gm-nav", id: "gm-nav", "aria-label": "Main" }, list);
   mount.replaceChildren(

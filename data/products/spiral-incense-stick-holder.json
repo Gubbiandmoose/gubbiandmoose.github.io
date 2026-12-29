@@ -27,15 +27,18 @@
     "choices": [
       {
         "name": "Regular Off-White",
-        "price": 12
+        "price": 12,
+        "variationId": "KN3QSZILYWHPWJSTIDJE6KFD"
       },
       {
         "name": "Dark Grey",
-        "price": 12
+        "price": 12,
+        "variationId": "7OZU4TADD5RLZUHBI7SZGHRZ"
       },
       {
         "name": "Other marble effect (request below)",
-        "price": 15
+        "price": 15,
+        "variationId": "PQ746XRHLQ2RZ34PNCOINYA2"
       }
     ]
   },

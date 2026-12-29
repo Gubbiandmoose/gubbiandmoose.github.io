@@ -13,8 +13,8 @@
     "customizable"
   ],
   "price": {
-    "from": 27,
-    "to": 27,
+    "from": 30,
+    "to": 30,
     "currency": "CAD"
   },
   "summary": "A tray inspired by the fan-shaped ginkgo leaf, with a high-gloss finish.",
@@ -27,15 +27,18 @@
     "choices": [
       {
         "name": "Regular off-white",
-        "price": 27
+        "price": 30,
+        "variationId": "GALLXBEW4SCB64OYR7XVN74Y"
       },
       {
         "name": "Grey Marble",
-        "price": 27
+        "price": 30,
+        "variationId": "PC2XW6DAK5OUHDNOMTBJVPPZ"
       },
       {
         "name": "Other Marble Effect (Request below)",
-        "price": 30
+        "price": 30,
+        "variationId": "LJ5ETTE5D2JEPWBSLKYCFZLV"
       }
     ]
   },
