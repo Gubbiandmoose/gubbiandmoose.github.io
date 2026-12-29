@@ -14,6 +14,9 @@ const json = (body, status, headers) =>
 
 export default {
   async fetch(req, env) {
+    // One path only, so a rate-limit rule on that path covers every way in
+    if (new URL(req.url).pathname !== (env.CHECKOUT_PATH || "/api/checkout")) return json({ error: "not_found" }, 404);
+
     const origin = req.headers.get("origin") || "";
     const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (!allowed.includes(origin)) return json({ error: "forbidden" }, 403);

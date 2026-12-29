@@ -24,7 +24,7 @@ Until `checkoutEndpoint` in `data/shop.json` is set, the site is unchanged: prod
 
 ## Deployed (2026-12-29)
 
-The Worker runs at `https://checkout.gubbiandmoose.com` (a custom domain on the same Cloudflare account, set in `wrangler.toml`), with `SQUARE_ACCESS_TOKEN` stored as a Cloudflare secret. To change it:
+The Worker runs at `https://checkout.gubbiandmoose.com/api/checkout` and refuses every other path (a custom domain on the same Cloudflare account, set in `wrangler.toml`), with `SQUARE_ACCESS_TOKEN` stored as a Cloudflare secret. To change it:
 
 - Code or settings: edit here, then `npx wrangler deploy` (in PowerShell: `npx.cmd wrangler deploy`).
 - New token: `npx wrangler secret put SQUARE_ACCESS_TOKEN`.
@@ -77,7 +77,7 @@ A discount in Square is a coupon. The code a buyer types in the cart is the **na
 ## Before switching on for real
 
 - Privacy and terms were updated for the cart (2026-12-29). They describe the cart as live, so publish them together with the cart.
-- Add a Cloudflare rate-limiting rule on the Worker route (for example 20 requests per minute per IP). The Worker validates input, but it should not be free to hammer.
+- Add a Cloudflare rate-limiting rule (dashboard > the domain > Security > WAF > Rate limiting rules): when URI Path equals `/api/checkout`, count requests per IP, limit about 20 per 10 seconds, action Block. The free plan allows one rule and a 10 second period. The Worker only answers on that path, so the rule covers every way in.
 - Keep `ALLOWED_ORIGINS` limited to the real site and local testing.
 - Remove `localhost` and the `github.io` origin from `ALLOWED_ORIGINS` when the domain is final.
 
