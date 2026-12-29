@@ -62,7 +62,7 @@ export default {
 
     // Preview: what the code takes off, so the cart can show it before the buyer leaves the site
     if (body.preview) {
-      const r = await square(`${api}/orders/calculate`, { order }, headers);
+      const r = await square(`${api}/orders/calculate`, { order }, headers, true);
       if (!r.ok) return json({ error: "checkout_unavailable" }, 502, cors);
       return json({ discount: r.data.order?.total_discount_money?.amount || 0, label: coupon?.label || cart.code || "" }, 200, cors);
     }
@@ -90,19 +90,37 @@ export default {
 };
 
 async function squareGet(url, headers) {
-  try {
+  return withRetry(async () => {
     const res = await fetch(url, { headers });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) console.error("square error", res.status, JSON.stringify(data.errors || data));
-    return { ok: res.ok, data };
-  } catch (e) {
-    console.error("square unreachable", e);
-    return { ok: false, data: {} };
+    return { res, data: await res.json().catch(() => ({})) };
+  });
+}
+
+/* Reads are safe to repeat: one more try when the network fails or Square answers 429 or 5xx. */
+async function withRetry(call) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const { res, data } = await call();
+      if ((res.status === 429 || res.status >= 500) && attempt === 0) { await new Promise((r) => setTimeout(r, 300)); continue; }
+      if (!res.ok) console.error("square error", res.status, JSON.stringify(data.errors || data));
+      return { ok: res.ok, data };
+    } catch (e) {
+      if (attempt === 0) { await new Promise((r) => setTimeout(r, 300)); continue; }
+      console.error("square unreachable", e);
+      return { ok: false, data: {} };
+    }
   }
 }
 
-/* One call to Square. Square's reason goes to the Worker log only, never to the browser. */
-async function square(url, payload, headers) {
+/* One call to Square. Square's reason goes to the Worker log only, never to the browser.
+   Pass retry for calls that only read (calculate, batch-retrieve); creating a payment link is never repeated. */
+async function square(url, payload, headers, retry = false) {
+  if (retry) {
+    return withRetry(async () => {
+      const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
+      return { res, data: await res.json().catch(() => ({})) };
+    });
+  }
   try {
     const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
     const data = await res.json().catch(() => ({}));
@@ -124,7 +142,7 @@ async function loadDiscounts(api, headers) {
   let cursor = "";
   for (let page = 0; page < 10; page++) {
     const r = await squareGet(`${api}/catalog/list?types=DISCOUNT,PRICING_RULE,PRODUCT_SET${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`, headers);
-    if (!r.ok) return null;
+    if (!r.ok) return discountCache?.data || null; // Square is briefly unavailable: use the last good list if there is one
     objects.push(...(r.data.objects || []).filter((o) => !o.is_deleted));
     cursor = r.data.cursor;
     if (!cursor) break;
@@ -154,7 +172,7 @@ async function findCoupon(cart, api, headers) {
     if (set && !set.all_products) {
       const ids = set.product_ids_any || [];
       // The set lists items or variations; a cart line is a variation, so look up the item it belongs to
-      const r = await square(`${api}/catalog/batch-retrieve`, { object_ids: eligible }, headers);
+      const r = await square(`${api}/catalog/batch-retrieve`, { object_ids: eligible }, headers, true);
       if (!r.ok) return { error: "checkout_unavailable" };
       const itemOf = Object.fromEntries((r.data.objects || []).map((o) => [o.id, o.item_variation_data?.item_id]));
       eligible = eligible.filter((v) => ids.includes(v) || ids.includes(itemOf[v]));

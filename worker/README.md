@@ -22,6 +22,15 @@ Until `checkoutEndpoint` in `data/shop.json` is set, the site is unchanged: prod
    Products match by name. Options (scents) match by variation name. Anything it cannot match is listed, nothing is guessed. Prices are compared, never copied.
 5. **Turn it on.** Put the Worker address in `data/shop.json` as `checkoutEndpoint`. A product gets "Add to cart" only once its variation id is filled in.
 
+## Deployed (2026-12-29)
+
+The Worker runs at `https://checkout.gubbiandmoose.com` (a custom domain on the same Cloudflare account, set in `wrangler.toml`), with `SQUARE_ACCESS_TOKEN` stored as a Cloudflare secret. To change it:
+
+- Code or settings: edit here, then `npx wrangler deploy` (in PowerShell: `npx.cmd wrangler deploy`).
+- New token: `npx wrangler secret put SQUARE_ACCESS_TOKEN`.
+- Live log while testing: `npx wrangler tail`.
+- Reads from Square are retried once, and the discount list is cached for a minute and reused if Square briefly fails.
+
 ## Test in the sandbox first
 
 `wrangler.toml` holds the LIVE settings. Local testing uses the sandbox through `worker/.dev.vars` (gitignored), which overrides them: `SQUARE_ACCESS_TOKEN` (sandbox token), `SQUARE_LOCATION_ID` (sandbox location), `SQUARE_API_BASE=https://connect.squareupsandbox.com/v2` and `ALLOWED_ORIGINS=http://localhost:8080`.

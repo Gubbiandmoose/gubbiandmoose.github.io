@@ -2,6 +2,10 @@ name = "gm-checkout"
 main = "index.js"
 compatibility_date = "2025-01-01"
 
+# Served on the shop domain (its DNS is on this Cloudflare account), not on workers.dev
+workers_dev = false
+routes = [{ pattern = "checkout.gubbiandmoose.com", custom_domain = true }]
+
 [vars]
 # LIVE Square. For sandbox testing, put the sandbox values in a local worker/.dev.vars (gitignored), which override these:
 #   SQUARE_API_BASE=https://connect.squareupsandbox.com/v2
