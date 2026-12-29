@@ -73,6 +73,8 @@ async function listItems() {
       report.linked++;
     } else {
       report.review.push(`${slug}: Square has ${vars.length} variations but the site product has no options`);
+      if (p.square) delete p.square.variationId;
+      if (write) fs.writeFileSync(file, JSON.stringify(p, null, 2) + "\n");
       continue;
     }
     if (write) fs.writeFileSync(file, JSON.stringify(p, null, 2) + "\n");
