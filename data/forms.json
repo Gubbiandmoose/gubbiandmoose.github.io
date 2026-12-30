@@ -242,7 +242,8 @@
           "label": "Yes, email me when new pieces launch. I can say stop at any time.",
           "type": "checkbox",
           "required": true,
-          "sheetLabel": "Consent to launch emails"
+          "sheetLabel": "Consent to launch emails",
+          "shortLabel": "the consent box"
         }
       ],
       "anchor": "launch-updates"

@@ -434,7 +434,7 @@ html.gm-menu-open .gm-nav { display: block; }
 .gm-form__hint { margin: 0; color: var(--gm-text-muted); font-size: var(--gm-step--1); }
 .gm-form textarea.gm-input { resize: vertical; min-height: 8rem; }
 .gm-form .gm-input[aria-invalid="true"] { border-color: var(--gm-error); }
-.gm-form__error { margin: 0; color: var(--gm-error); font-size: var(--gm-step--1); }
+.gm-form__error { margin: 0; color: var(--gm-error); font-size: var(--gm-step--1); font-weight: 600; }
 .gm-form__error:empty { display: none; }
 .gm-form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gm-space-4); }
 .gm-form__status { margin: 0; }

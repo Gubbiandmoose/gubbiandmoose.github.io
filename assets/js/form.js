@@ -43,6 +43,7 @@ export function contactForm(cfg, mailto, extra = {}) {
   if (!endpoint) return null;
 
   const uid = String(cfg.id || "form").replace(/[^A-Za-z0-9-]/g, "");
+  const log = (...a) => console.info(`[form ${uid}]`, ...a); // a trail in the browser console, so what the form did is never a mystery
   const evt = uid.replace(/-/g, "_") + "_form";
   let started = 0; // when the person first touched the form (not when the page loaded)
   const status = h("p", { class: "gm-form__status", role: "status", "aria-live": "polite" });
@@ -65,7 +66,7 @@ export function contactForm(cfg, mailto, extra = {}) {
     control.addEventListener("blur", () => show(f));
     if (f.type === "checkbox") {
       return h("div", { class: "gm-form__row gm-form__row--check" },
-        h("label", { for: id }, control, " ", f.label), f.hint && h("p", { class: "gm-form__hint" }, f.hint), err);
+        h("label", { for: id }, control, " ", f.label, f.required && h("span", { class: "gm-form__req" }, " (required)")), f.hint && h("p", { class: "gm-form__hint" }, f.hint), err);
     }
     return h("div", { class: "gm-form__row" },
       h("label", { for: id }, f.label, f.required ? h("span", { class: "gm-form__req" }, " (required)") : h("span", { class: "gm-form__opt" }, " (optional)")),
@@ -106,9 +107,11 @@ export function contactForm(cfg, mailto, extra = {}) {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    log("submit pressed");
     const bad = visible.filter((f) => show(f));
     if (bad.length) {
-      status.textContent = `Please fix ${bad.length === 1 ? "one field" : `${bad.length} fields`} and try again.`;
+      status.textContent = `Not sent yet. Please check: ${bad.map((f) => f.shortLabel || f.label).join(", ")}.`;
+      log("not sent, needs attention:", bad.map((f) => f.name).join(", "));
       track(`${evt}_invalid`);
       inputs.get(bad[0]).control.focus();
       return;
@@ -118,6 +121,7 @@ export function contactForm(cfg, mailto, extra = {}) {
 
     submit.disabled = true;
     status.textContent = "Sending…";
+    log("checks passed, sending");
     /* A bot submits instantly. Never drop a real person for being quick (or for autofill): take the time a person
        would have taken, then send. */
     const wait = MIN_FILL_MS - (Date.now() - (started || Date.now()));
@@ -145,9 +149,11 @@ export function contactForm(cfg, mailto, extra = {}) {
       }
       /* Google Forms sends no CORS headers, so the reply is opaque. A resolved request means it was accepted. */
       await fetch(endpoint, { method: "POST", mode: "no-cors", body });
+      log("request sent to Google (the browser hides Google's reply)");
       track(`${evt}_submit`, { form_topic: fields.find((f) => f.name === "topic") ? valueOf(fields.find((f) => f.name === "topic")) : uid });
       done();
-    } catch {
+    } catch (err) {
+      log("sending failed:", err && err.message ? err.message : err);
       track(`${evt}_error`);
       submit.disabled = false;
       status.replaceChildren("We could not send that. Please try again, or ", h("a", { href: mailto }, "email us"), " instead.");
