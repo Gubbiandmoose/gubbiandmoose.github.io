@@ -28,6 +28,9 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci
+      - name: Check the Google Form offers every topic (warning only)
+        run: node scripts/check-form.js
+        continue-on-error: true
       - name: Check the content, build the pages and build the search index
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
