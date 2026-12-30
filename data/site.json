@@ -3,6 +3,7 @@
   "legalName": "Gubbi and Moose Studio",
   "tagline": "Handmade candles and gifts, made at home in Ottawa",
   "baseUrl": "https://gubbiandmoose.com",
+  "indexing": false,
   "locale": "en-CA",
   "currency": "CAD",
   "contact": {

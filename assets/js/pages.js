@@ -343,6 +343,41 @@ export async function search() {
   });
   const pageDocs = pages.map((g) => ({ kind: "page", g, title: norm(g.title), strong: "", weak: norm(g.text) }));
 
+  // Pagefind index (built by scripts/search-index.mjs). If it is missing, the built-in matcher below answers instead.
+  let pf = null;
+  try { pf = await import("/pagefind/pagefind.js"); await pf.init(); } catch (e) { pf = null; }
+  const bySlug = Object.fromEntries(cat.products.map((p) => [p.slug, p]));
+
+  // Pagefind returns an excerpt with <mark> around the matches. Build it from text nodes, never innerHTML.
+  const plain = (html) => new DOMParser().parseFromString(`<body>${html}`, "text/html").body.textContent;
+  function highlighted(excerpt, title = "") {
+    const nodes = [];
+    let inMark = false;
+    // The snippet often starts with the result's own title, which is already shown above it
+    let drop = plain(String(excerpt).replace(/<\/?mark>/g, "")).startsWith(title) ? title.length : 0;
+    for (const part of String(excerpt).split(/(<\/?mark>)/)) {
+      if (part === "<mark>") { inMark = true; continue; }
+      if (part === "</mark>") { inMark = false; continue; }
+      let t = plain(part);
+      if (drop) { const cut = Math.min(drop, t.length); t = t.slice(cut); drop -= cut; }
+      if (!nodes.length) t = t.replace(/^[.\s]+/, "");
+      if (t) nodes.push(inMark ? h("mark", {}, t) : t);
+    }
+    return nodes;
+  }
+
+  async function viaPagefind(q) {
+    const found = await pf.debouncedSearch(q, {}, 120);
+    if (!found) return null; // a newer search replaced this one
+    const data = await Promise.all(found.results.slice(0, 40).map((r) => r.data()));
+    const prods = [], pgs = [];
+    for (const d of data) {
+      if (d.meta.type === "product" && bySlug[d.meta.slug]) prods.push(bySlug[d.meta.slug]);
+      else pgs.push({ title: d.meta.title, url: d.url, blurb: highlighted(d.excerpt, d.meta.title) });
+    }
+    return { prods, pgs };
+  }
+
   function run(q) {
     const words = norm(q).split(/[^a-z0-9$]+/).filter(Boolean);
     if (!words.length) return [];
@@ -361,22 +396,31 @@ export async function search() {
       .map(([, d]) => d);
   }
 
-  function render() {
+  function viaFallback(q) {
+    const hits = run(q);
+    return {
+      prods: hits.filter((d) => d.kind === "product").map((d) => d.p),
+      pgs: hits.filter((d) => d.kind === "page").map((d) => ({ title: d.g.title, url: d.g.url, blurb: `${d.g.text.split(". ")[0]}.` })),
+    };
+  }
+
+  async function render() {
     const q = input.value.trim();
     const url = new URL(location.href);
     q ? url.searchParams.set("q", q) : url.searchParams.delete("q");
     history.replaceState(null, "", url);
     if (!q) { status.textContent = ""; out.replaceChildren(suggest()); return; }
-    const hits = run(q);
-    const prods = hits.filter((d) => d.kind === "product").map((d) => d.p);
-    const pgs = hits.filter((d) => d.kind === "page").map((d) => d.g);
-    trackSearch(hits.length);
-    const parts = [prods.length &&`${prods.length} product${prods.length === 1 ? "" : "s"}`, pgs.length && `${pgs.length} page${pgs.length === 1 ? "" : "s"}`].filter(Boolean);
-    status.textContent = hits.length ? `${parts.join(" and ")} for “${q}”` : `Nothing found for “${q}”`;
-    if (!hits.length) { out.replaceChildren(h("div", { class: "gm-empty" }, h("p", {}, "Try a simpler word such as candle, beeswax, floral or gift, or browse by category."), suggest())); return; }
+    const found = pf ? await viaPagefind(q) : viaFallback(q);
+    if (!found) return;
+    const { prods, pgs } = found;
+    const total = prods.length + pgs.length;
+    trackSearch(total);
+    const parts = [prods.length &&`${prods.length} product${prods.length === 1 ? "" : "s"}`, pgs.length && `${pgs.length} ${pgs.length === 1 ? "result" : "results"} in pages and guides`].filter(Boolean);
+    status.textContent = total ? `${parts.join(" and ")} for “${q}”` : `Nothing found for “${q}”`;
+    if (!total) { out.replaceChildren(h("div", { class: "gm-empty" }, h("p", {}, "Try a simpler word such as candle, beeswax, floral or gift, or browse by category."), suggest())); return; }
     out.replaceChildren(
       prods.length > 0 && h("ul", { class: "gm-grid" }, prods.map((p) => h("li", {}, productCard(cat, p, undefined, "h2")))),
-      pgs.length > 0 && h("div", {}, h("h2", { class: "gm-h-small" }, "Pages"), h("ul", { class: "gm-linklist" }, pgs.map((g) => h("li", {}, h("a", { href: g.url }, g.title), h("span", {}, ` ${g.text.split(". ")[0]}.`)))))
+      pgs.length > 0 && h("div", {}, h("h2", { class: "gm-h-small" }, "Pages and guides"), h("ul", { class: "gm-linklist" }, pgs.map((g) => h("li", {}, h("a", { href: g.url }, g.title), h("span", {}, " ", g.blurb)))))
     );
   }
 

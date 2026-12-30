@@ -1,0 +1,13 @@
+{
+  "name": "gubbiandmoose-site",
+  "private": true,
+  "description": "Static site for gubbiandmoose.com. Content lives in data/; scripts/ builds it into dist/.",
+  "scripts": {
+    "check": "node scripts/check-data.js",
+    "build": "node scripts/check-data.js && node scripts/build.js && node scripts/search-index.mjs",
+    "serve": "python -m http.server 8080 -d dist"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0"
+  }
+}
