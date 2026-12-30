@@ -81,8 +81,7 @@
     {
       "id": "workshops",
       "label": "Workshops",
-      "url": "/workshops/all.html",
-      "requires": "workshops"
+      "url": "/workshops/all.html"
     },
     {
       "id": "about",
@@ -196,8 +195,7 @@
           },
           {
             "label": "Workshops",
-            "url": "/workshops/all.html",
-            "requires": "workshops"
+            "url": "/workshops/all.html"
           },
           {
             "label": "About",
