@@ -124,7 +124,7 @@ export function contactForm(cfg, mailto, extra = {}) {
         const value = valueOf(f);
         if (f.name === "message") { message = value; continue; }
         const entry = f.entry || entries[f.name];
-        if (entry) body.set(entry, value || (f.name === "name" ? NOT_GIVEN : ""));
+        if (entry) for (const id of [].concat(entry)) body.set(id, value || (f.name === "name" ? NOT_GIVEN : "")); // a field can fill more than one Form question
         else if (value) bundle.push(`${f.sheetLabel || f.label || f.name}: ${value}`);
       }
       for (const [k, v] of Object.entries(extra)) bundle.push(`${k}: ${v}`);

@@ -1,5 +1,5 @@
 {
-  "_help": "Settings for every form on the site. They all post to the same Google Form, so all leads land in one Sheet, told apart by the Topic column. shared holds the Google Form address and the entry ids (entries); each form below it has its own wording and fields. A field with no column of its own (no id in entries) is added to the Message text, so one Sheet row has everything. A field of type fixed is not shown and always sends its value. Every Topic value used here (the contact form's list, plus Custom gift request, Workshop interest, Product availability and Launch updates) must also be an option in the Google Form's topic question.",
+  "_help": "Settings for every form on the site. They all post to the same Google Form, so all leads land in one Sheet, told apart by the Topic column. shared holds the Google Form address and the entry ids (entries); each form below it has its own wording and fields. A field with no column of its own (no id in entries) is added to the Message text, so one Sheet row has everything. A field of type fixed is not shown and always sends its value. Every Topic value used here (the contact form's list, plus Custom gift request, Workshop interest, Product availability and Launch updates) must also be an option in the Google Form's topic question. The topic is sent to two Form questions: the dropdown 'What is it about?' (entry.165541) and the older short-text 'Topic' (entry.883638554), so it works whether or not the short-text one is kept. A required Form question the site does not send makes Google reject every submission; the build warns about that.",
   "shared": {
     "endpoint": "https://docs.google.com/forms/d/e/1FAIpQLSeg9JxNuURLB8Bt9ZG5jDavUeDJJD9mr43pogJgFf28jaKang/formResponse",
     "recaptchaSiteKey": "6LfWYUwuAAAAAM3-tkOdrZJzItx1QDf092zCqyAL",
@@ -11,7 +11,10 @@
     "entries": {
       "name": "entry.703002991",
       "email": "entry.1798013742",
-      "topic": "entry.883638554",
+      "topic": [
+        "entry.165541",
+        "entry.883638554"
+      ],
       "message": "entry.1415954614"
     }
   },
