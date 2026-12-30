@@ -37,7 +37,7 @@ async function listItems() {
   const items = await listItems();
   const byName = new Map(items.map((o) => [norm(o.item_data.name), o]));
   const dir = path.join(root, "data", "products");
-  const slugs = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8")).products;
+  const slugs = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5)).sort();
   const report = { linked: 0, review: [] };
 
   for (const slug of slugs) {

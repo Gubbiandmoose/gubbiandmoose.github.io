@@ -1,0 +1,83 @@
+# A button, not a schedule: Actions tab > "Sync with Square" > Run workflow.
+# It compares the site's products with your live Square catalogue and links each one to its Square variation id
+# (needed for the cart). Prices are only compared and reported, never changed.
+#   preview = show what would change and what needs a look; nothing is saved
+#   apply   = save the changes, then publish the site
+# One-time setup: the repository needs a secret called SQUARE_ACCESS_TOKEN (Settings > Secrets and variables > Actions).
+name: Sync with Square
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "preview = only show what would change. apply = save the changes and publish the site."
+        type: choice
+        options:
+          - preview
+          - apply
+        default: preview
+
+permissions:
+  contents: write   # to save the updated product files
+  actions: write    # to start the site build afterwards
+
+concurrency:
+  group: square-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the Square token is set
+        run: |
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then
+            echo "::error title=Square token missing::Add a repository secret called SQUARE_ACCESS_TOKEN (Settings > Secrets and variables > Actions > New repository secret), then run this again."
+            exit 1
+          fi
+
+      - name: Compare with Square
+        run: |
+          if [ "${{ inputs.mode }}" = "apply" ]; then
+            node worker/sync-catalog.cjs --write | tee sync.txt
+          else
+            node worker/sync-catalog.cjs | tee sync.txt
+          fi
+          {
+            echo "## Square sync: ${{ inputs.mode }}"
+            echo
+            echo '```'
+            cat sync.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the content files
+        if: inputs.mode == 'apply'
+        run: node scripts/check-data.js
+
+      - name: Save the changes and publish the site
+        if: inputs.mode == 'apply'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to save: the site already matches Square."
+            echo "Nothing changed: the site already matches Square." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/products
+          git commit -m "Sync product variation ids with Square"
+          git push
+          # A push made by this workflow does not start another one by itself, so start the build here
+          gh workflow run "Build and deploy" --ref main
+          echo "Saved, and the site is being rebuilt." >> "$GITHUB_STEP_SUMMARY"

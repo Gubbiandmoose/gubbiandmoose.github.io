@@ -36,7 +36,7 @@ const cents = (n) => Math.round(n * 100);
   } while (cursor);
 
   const dir = path.join(root, "data", "products");
-  const slugs = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8")).products;
+  const slugs = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json").map((f) => f.slice(0, -5)).sort();
   const objects = [];
   for (const slug of slugs) {
     const p = JSON.parse(fs.readFileSync(path.join(dir, `${slug}.json`), "utf8"));

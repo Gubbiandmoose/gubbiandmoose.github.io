@@ -14,7 +14,7 @@ Until `checkoutEndpoint` in `data/shop.json` is set, the site is unchanged: prod
    npx wrangler secret put SQUARE_ACCESS_TOKEN     (paste the token when asked)
    ```
    Set `SQUARE_LOCATION_ID` in `wrangler.toml`, then `npx wrangler deploy`. It prints the Worker address.
-4. **Link products to Square.**
+4. **Link products to Square.** The easy way is the **Sync with Square** button on the repository's Actions tab (needs the `SQUARE_ACCESS_TOKEN` repository secret; preview first, then apply). The command line does the same:
    ```
    node worker/sync-catalog.cjs            dry run, shows matches and anything to review
    node worker/sync-catalog.cjs --write    saves variation ids into data/products/*.json
