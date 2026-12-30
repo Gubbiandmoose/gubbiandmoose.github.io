@@ -62,6 +62,28 @@ for (const [section, s] of Object.entries(featured?.sections || {})) {
   for (const x of s.products || []) if (!slugs.has(x.slug)) bad("featured.json", `section "${section}" lists "${x.slug}", which is not a product`);
 }
 
+// 4. Workshops
+const ws = data["data/workshops.json"];
+const wslugs = new Set();
+for (const w of ws?.workshops || []) {
+  const at = `workshops.json (${w.slug || w.title || "a workshop"})`;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(w.slug || "")) bad(at, '"slug" must be lowercase letters, numbers and dashes, like candle-making-march');
+  if (wslugs.has(w.slug)) bad(at, "two workshops have the same slug");
+  wslugs.add(w.slug);
+  for (const k of ["title", "summary", "location"]) if (!w[k]) bad(at, `missing "${k}"`);
+  if (!Array.isArray(w.description) || !w.description.length) bad(at, '"description" must be a list of paragraphs');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(w.date || "") || Number.isNaN(Date.parse(w.date))) bad(at, '"date" must look like 2027-03-14');
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(w.start || "")) bad(at, '"start" must be 24 hour time like 14:00');
+  if (w.end && !/^([01]\d|2[0-3]):[0-5]\d$/.test(w.end)) bad(at, '"end" must be 24 hour time like 16:00');
+  if (w.end && w.start && w.end <= w.start) bad(at, '"end" must be later than "start"');
+  if (w.price != null && typeof w.price !== "number") bad(at, '"price" must be a number, like 45');
+  if (w.capacity != null && !Number.isInteger(w.capacity)) bad(at, '"capacity" must be a whole number');
+  if (w.spotsLeft != null && (!Number.isInteger(w.spotsLeft) || w.spotsLeft < 0 || (w.capacity != null && w.spotsLeft > w.capacity))) bad(at, '"spotsLeft" must be a whole number from 0 up to the capacity');
+  if (w.status && !["open", "waitlist", "full"].includes(w.status)) bad(at, '"status" must be open, waitlist or full');
+  if (w.image && !fs.existsSync(path.join(".", w.image.src || ""))) bad(at, `image file not found: ${w.image.src}`);
+  if (w.image && !w.image.alt) bad(at, 'image needs "alt" text');
+}
+
 function finish() {
   if (problems.length) {
     console.error(`\nContent check found ${problems.length} problem${problems.length === 1 ? "" : "s"}:\n`);

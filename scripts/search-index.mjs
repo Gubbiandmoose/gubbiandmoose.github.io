@@ -17,6 +17,8 @@ function text(node, out = []) {
   else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) if (!SKIP.has(k)) text(v, out);
   return out;
 }
+// Sentences joined with ". " read cleanly in result snippets: drop any full stop a part already ends with
+const tidy = (t) => String(t).trim().replace(/[.\s]+$/, "");
 const money = (p) => (p.price.from === p.price.to ? `$${p.price.from}` : `From $${p.price.from}`);
 
 const { index } = await pagefind.createIndex({ forceLanguage: "en" });
@@ -35,7 +37,7 @@ for (const slug of slugs) {
     url: `/products/${slug}.html`,
     content: [p.name, p.summary, ...(p.description || []), ...(p.details || []), ...(p.instructions || []),
       ...(p.options?.choices || []).flatMap((c) => [c.name, c.note || ""]), ...(p.ingredients || []).map((i) => ingName[i] || i),
-      category, ...tags, ...(p.collections || []).map((c) => label(tax.collections, c))].filter(Boolean).join(". "),
+      category, ...tags, ...(p.collections || []).map((c) => label(tax.collections, c))].filter(Boolean).map(tidy).join(". "),
     meta: { title: p.name, type: "product", slug, price: money(p), image: p.images?.[0]?.thumb || p.images?.[0]?.src || "" },
     filters: { type: ["product"], category: [category], tag: tags },
   });
@@ -45,7 +47,7 @@ for (const slug of slugs) {
 for (const i of ingredients.ingredients) {
   await add({
     url: `/about/ingredients.html#${i.id}`,
-    content: [i.name, i.what, i.usedIn ? text(i.usedIn).join(" ") : "", i.source || "", i.supplier || ""].filter(Boolean).join(". "),
+    content: [i.name, i.what, i.usedIn ? text(i.usedIn).join(" ") : "", i.source || "", i.supplier || ""].filter(Boolean).map(tidy).join(". "),
     meta: { title: i.name, type: "ingredient" },
     filters: { type: ["ingredient"] },
   });
@@ -54,7 +56,7 @@ for (const i of ingredients.ingredients) {
 // Each FAQ is its own result
 for (const g of read("data/faqs.json").groups) {
   for (const q of g.items) {
-    await add({ url: "/help/faqs.html", content: `${q.q}. ${q.a}`, meta: { title: q.q, type: "faq" }, filters: { type: ["faq"] } });
+    await add({ url: "/help/faqs.html", content: [q.q, q.a].map(tidy).join(". "), meta: { title: q.q, type: "faq" }, filters: { type: ["faq"] } });
   }
 }
 
@@ -66,14 +68,14 @@ const files = {
 };
 for (const g of read("data/pages.json").pages) {
   const extra = (files[g.url] || []).flatMap((f) => text(read(f)));
-  await add({ url: g.url, content: [g.title, g.text, ...extra].join(". "), meta: { title: g.title, type: "page" }, filters: { type: ["page"] } });
+  await add({ url: g.url, content: [g.title, g.text, ...extra].map(tidy).join(". "), meta: { title: g.title, type: "page" }, filters: { type: ["page"] } });
 }
 
 // Workshops, when there are any (data/workshops.json)
 if (fs.existsSync("data/workshops.json")) {
   const w = read("data/workshops.json");
   for (const x of (w.workshops || []).filter((x) => x.active !== false)) {
-    await add({ url: `/workshops/${x.slug}.html`, content: [x.title, x.summary, ...text(x.description || []), x.location || ""].filter(Boolean).join(". "), meta: { title: x.title, type: "workshop", date: x.date || "" }, filters: { type: ["workshop"] } });
+    await add({ url: `/workshops/${x.slug}.html`, content: [x.title, x.summary, ...text(x.description || []), x.location || ""].filter(Boolean).map(tidy).join(". "), meta: { title: x.title, type: "workshop", date: x.date || "" }, filters: { type: ["workshop"] } });
   }
 }
 

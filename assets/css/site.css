@@ -529,3 +529,26 @@ button.gm-pill { background: transparent; font-family: inherit; cursor: pointer;
 .gm-coupon { margin: var(--gm-space-5) 0 0; display: grid; gap: var(--gm-space-2); }
 .gm-coupon__row { display: flex; gap: var(--gm-space-2); }
 .gm-coupon .gm-note, .gm-coupon .gm-form__error { margin: 0; min-height: 1.4em; }
+
+/* ── Lead forms: checkbox rows and the launch-updates band ── */
+.gm-form__row--check label { display: flex; align-items: flex-start; gap: 0.6rem; font-weight: 500; }
+.gm-form__row--check input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; flex: none; accent-color: var(--gm-accent); }
+.gm-signup { display: grid; gap: var(--gm-space-5); align-items: start; }
+@media (min-width: 48rem) { .gm-signup { grid-template-columns: 1fr 1fr; gap: var(--gm-space-7); } }
+
+/* ── Workshops ── */
+.gm-wlist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gm-space-5); }
+@media (min-width: 48rem) { .gm-wlist { grid-template-columns: repeat(2, 1fr); } }
+.gm-wcard { display: grid; background: var(--gm-surface); border: 1px solid var(--gm-border); border-radius: var(--gm-radius-lg, 16px); overflow: hidden; }
+.gm-wcard__img img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.gm-wcard__body { display: grid; gap: var(--gm-space-2); padding: var(--gm-space-4) var(--gm-space-5) var(--gm-space-5); align-content: start; }
+.gm-wcard__body p, .gm-wcard__body h2 { margin: 0; }
+.gm-wcard__body a { color: inherit; }
+.gm-wpast { margin-top: var(--gm-space-6); }
+.gm-wpast summary { cursor: pointer; font-weight: 600; margin-bottom: var(--gm-space-4); }
+.gm-wlayout { display: grid; gap: var(--gm-space-6); align-items: start; }
+@media (min-width: 56rem) { .gm-wlayout { grid-template-columns: minmax(0, 1fr) 20rem; } .gm-wside { position: sticky; top: calc(var(--gm-header-h) + 1.5rem); } }
+.gm-wside { display: grid; gap: var(--gm-space-3); padding: var(--gm-space-5); background: var(--gm-surface); border: 1px solid var(--gm-border); border-radius: var(--gm-radius-lg, 16px); }
+.gm-wfacts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem var(--gm-space-4); }
+.gm-wfacts dt { color: var(--gm-text-muted); }
+.gm-wfacts dd { margin: 0; font-weight: 500; }

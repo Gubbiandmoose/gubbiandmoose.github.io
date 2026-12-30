@@ -2,6 +2,7 @@
 import { h, getJSON, loadCatalog, productCard, priceLabel, related, inCategory, inCollection, setMeta, statusLabel, money, icon, photoFor } from "./core.js";
 import { track, trackSearch } from "./analytics.js";
 import { cartAvailable, buyBox } from "./cart.js";
+import { loadForm } from "./form.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 
@@ -65,6 +66,10 @@ export async function home() {
   };
   strip("#home-scents", "scent");
   strip("#home-occasions", "occasion");
+
+  // "Hear about new pieces first": the launch-updates form (data/forms.json)
+  const signup = await loadForm("launch-updates");
+  if (signup) $("#main").append(h("section", { class: "gm-section gm-section--tint" }, h("div", { class: "gm-container gm-narrow" }, signup)));
 }
 
 /* ── Catalogue / hubs ──────────────────────────────────────── */
@@ -230,11 +235,24 @@ export async function product() {
 
   const buy = $("#p-buy");
   buy.href = p.square.url;
-  buy.textContent = p.status === "available" ? "Choose options and check out" : "View on Square";
+  buy.textContent = p.status === "available" ? "Choose options and check out" : p.status === "preorder" ? "Pre-order on Square" : "View on Square";
   $("#p-buy-note").textContent = p.options
     ? `You will pick your ${p.options.label.toLowerCase()}, then pickup or delivery, on the next page. Square handles the cart and payment.`
     : "You will choose pickup or delivery on the next page. Square handles the cart and payment.";
   $("#p-custom").hidden = !p.tags.includes("customizable");
+
+  // Coming soon or sold out: nothing to buy, so offer to tell people when there is news (the "notify" form in forms.json)
+  const unavailable = p.status === "coming-soon" || p.status === "sold-out";
+  if (unavailable) {
+    buy.hidden = true;
+    $("#p-buy-note").textContent = p.status === "coming-soon" ? "Not on sale yet." : "Sold out for now.";
+    const form = await loadForm("notify", { Product: p.name, Status: statusLabel(p.status) }, undefined, { title: p.status === "coming-soon" ? "Tell me when it is ready" : "Tell me when it is back", anchor: "notify" });
+    if (form) $("#p-notify").append(form);
+  } else if (p.status === "preorder") {
+    // Pre-order wording comes from the product file (preorder.note, preorder.ships); nothing is promised here
+    const when = p.preorder?.ships;
+    $("#p-buy-note").textContent = p.preorder?.note || (when ? `Pre-order. Expected ${when}.` : "Pre-order.");
+  }
 
   // On-site cart: when switched on and this product is mapped to Square, adding replaces the Square link
   let watch = buy;
@@ -243,11 +261,13 @@ export async function product() {
     const box = await buyBox(p);
     opts.hidden = true;
     buy.hidden = true;
-    $("#p-buy-note").textContent = "Pickup or delivery is chosen in your cart. Square takes the payment securely.";
+    const cartNote = "Pickup or delivery is chosen in your cart. Square takes the payment securely.";
+    $("#p-buy-note").textContent = p.status === "preorder" ? `${$("#p-buy-note").textContent} ${cartNote}` : cartNote;
     buy.before(box.root);
     watch = box.button;
-    stickyBtn = h("button", { type: "button", class: "gm-btn", onclick: box.add }, "Add to cart");
+    stickyBtn = h("button", { type: "button", class: "gm-btn", onclick: box.add }, p.status === "preorder" ? "Pre-order" : "Add to cart");
   }
+  if (unavailable) { stickyBtn = h("a", { class: "gm-btn", href: "#p-notify" }, "Notify me"); watch = $("#p-notify"); }
 
   // Mobile: keep the buy button on screen until the real one is visible
   const bar = h("aside", { class: "gm-stickybuy", hidden: true, "aria-label": "Quick buy" },

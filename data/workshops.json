@@ -1,0 +1,12 @@
+{
+  "_help": "Workshops. Each one needs: slug (the page name, lowercase with dashes), title, summary (one sentence), description (a list of paragraphs), date (YYYY-MM-DD), start and end (24 hour, like 14:00), location, price (a number; 0 is free), capacity, spotsLeft (type it in by hand and update it as places go; 0 means full). Optional: includes and bring (lists), image (src and alt), status (open, waitlist or full), registerUrl (a Square checkout link for a paid place; leave it out to use the interest form, where you confirm places by email), active (false hides it). A date in the past moves it to 'Past workshops' by itself. The Workshops menu link appears only when at least one active workshop is listed.",
+  "page": {
+    "kicker": "Make something with us",
+    "title": "Workshops",
+    "lead": "Small, hands-on sessions where you make something to take home.",
+    "description": "Hands-on candle and craft workshops from Gubbi & Moose in Ottawa. See dates and join the interest list.",
+    "emptyTitle": "No workshops are scheduled right now",
+    "emptyText": "Join the interest list below and we will email you when the next one opens."
+  },
+  "workshops": []
+}

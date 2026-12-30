@@ -45,12 +45,13 @@ let catalogPromise;
 export function loadCatalog() {
   if (!catalogPromise) {
     catalogPromise = (async () => {
-      const [taxonomy, manifest, featured, ingredients, site] = await Promise.all([
+      const [taxonomy, manifest, featured, ingredients, site, workshopData] = await Promise.all([
         getJSON("/data/taxonomy.json"),
         getJSON("/data/products/index.json"),
         getJSON("/data/featured.json"),
         getJSON("/data/ingredients.json"),
         getJSON("/data/site.json"),
+        getJSON("/data/workshops.json"),
       ]);
       const products = await Promise.all(manifest.products.map((s) => getJSON(`/data/products/${s}.json`)));
       const order = (featured.sections.home?.products || []).map((x) => x.slug);
@@ -63,7 +64,8 @@ export function loadCatalog() {
       const catById = Object.fromEntries(taxonomy.categories.map((c) => [c.id, c]));
       const colById = Object.fromEntries(taxonomy.collections.map((c) => [c.id, c]));
       const ingById = Object.fromEntries(ingredients.ingredients.map((i) => [i.id, i]));
-      return { taxonomy, products, featured, ingredients, site, tagById, catById, colById, ingById };
+      const workshops = (workshopData.workshops || []).filter((w) => w.active !== false);
+      return { taxonomy, products, featured, ingredients, site, workshops, tagById, catById, colById, ingById };
     })();
   }
   return catalogPromise;

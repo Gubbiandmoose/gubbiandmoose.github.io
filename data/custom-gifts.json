@@ -1,0 +1,17 @@
+{
+  "_help": "Text for the Custom gifts page. The request form itself is the 'custom-gift' form in forms.json. Icons: heart, gift, leaf, mail, instagram, return, question, flame, pin, lock, truck, palette, box, spark.",
+  "kicker": "Made for your occasion",
+  "title": "Custom gifts and party favours",
+  "lead": "Weddings, showers, birthdays and thank-you gifts, handmade in your colours and scents.",
+  "primary": { "label": "Start your request", "url": "#custom-gift" },
+  "secondary": { "label": "See favour ideas", "url": "/collections/custom-favours.html" },
+  "steps": {
+    "title": "How it works",
+    "items": [
+      { "icon": "mail", "title": "Tell us your idea", "text": "Share the occasion, the date, how many pieces and any colours or scents you have in mind." },
+      { "icon": "palette", "title": "We reply with ideas", "text": "We email you back with what is possible, what it would cost and how long it takes." },
+      { "icon": "gift", "title": "We make it by hand", "text": "When you are happy with the plan, we make your pieces and arrange pickup or delivery." }
+    ]
+  },
+  "note": "Prices and timing depend on the piece and how many you need. For a dated event, please ask early."
+}

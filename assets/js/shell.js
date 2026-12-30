@@ -4,6 +4,9 @@
 import { h, getJSON, loadCatalog, icon, photoFor, countTag } from "./core.js";
 import { wireHeaderCart } from "./cart.js";
 
+/* An item with "requires": "workshops" only shows when that list has something in it. */
+const shown = (it, cat) => !it.requires || cat[it.requires]?.length > 0;
+
 const bare = (u) => u.replace(/index\.html$/, "").replace(/\.html$/, "");
 const here = () => bare(location.pathname);
 /* Current page, or a parent section (product pages sit inside Shop). */
@@ -28,7 +31,7 @@ function expand(group, cat) {
     const used = new Set();
     return tax.tags.filter((t) => t.group === g).map((t) => ({ label: t.label, url: `/shop/all.html?tags=${t.id}`, img: photoFor(cat, "tag", t.id, used), count: countTag(cat, t.id) }));
   }
-  return (group.items || []).map((it) => ({ ...it, img: it.image ? { src: it.image, alt: "" } : null }));
+  return (group.items || []).filter((it) => shown(it, cat)).map((it) => ({ ...it, img: it.image ? { src: it.image, alt: "" } : null }));
 }
 
 const link = (it, cls) =>
@@ -99,7 +102,7 @@ function logo(brand) {
 
 function renderHeader(mount, nav, cat) {
   const list = h("ul", { class: "gm-nav__list" });
-  nav.items.forEach((item) => {
+  nav.items.filter((item) => shown(item, cat)).forEach((item) => {
     const li = h("li", { class: `gm-nav__item${item.compact ? " gm-nav__item--compact" : ""}` });
     if (!item.groups) {
       li.append(link(item, "gm-nav__link"));

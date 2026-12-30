@@ -79,6 +79,12 @@
       "url": "/about/ingredients.html"
     },
     {
+      "id": "workshops",
+      "label": "Workshops",
+      "url": "/workshops/all.html",
+      "requires": "workshops"
+    },
+    {
       "id": "about",
       "label": "About",
       "url": "/about/our-story.html",
@@ -144,6 +150,12 @@
               "icon": "return"
             },
             {
+              "label": "Custom gifts",
+              "url": "/help/custom-gifts.html",
+              "desc": "Weddings, showers and party favours",
+              "icon": "gift"
+            },
+            {
               "label": "Contact",
               "url": "/help/contact.html",
               "desc": "Custom orders, party favours, wholesale",
@@ -183,6 +195,11 @@
             "url": "/about/ingredients.html"
           },
           {
+            "label": "Workshops",
+            "url": "/workshops/all.html",
+            "requires": "workshops"
+          },
+          {
             "label": "About",
             "url": "/about/our-story.html"
           },
@@ -198,6 +215,10 @@
           {
             "label": "Returns",
             "url": "/help/returns.html"
+          },
+          {
+            "label": "Custom gifts",
+            "url": "/help/custom-gifts.html"
           },
           {
             "label": "Contact",

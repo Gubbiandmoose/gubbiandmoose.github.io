@@ -10,8 +10,8 @@
       "icon": "truck",
       "open": true,
       "items": [
-        { "q": "How do I order?", "a": "Open a product and press Choose options and check out. That takes you to the same product on our Square store, where you pick your option, choose pickup, delivery or shipping, and pay securely. Square handles the cart and payment." },
-        { "q": "How does pickup, delivery and shipping work?", "a": "Local pickup in Ottawa is free. Local delivery and shipping are also offered. You choose at Square checkout, where the options and prices are shown before you pay. If you pick pickup we confirm the time with you." }
+        { "q": "How do I order?", "a": "Open a product, choose your option and add it to your cart. In the cart, choose free pickup or delivery and press Check out. You pay on Square's secure payment page, and Square sends your receipt. If a product has no Add to cart button yet, its page links to the same product on our Square store." },
+        { "q": "How does pickup, delivery and shipping work?", "a": "Local pickup in Ottawa is free, and we confirm the time with you. Delivery is a flat $12. You choose pickup or delivery in your cart, and if you choose delivery you enter your address on Square's payment page. Any tax and discount are shown before you pay." }
       ]
     },
     {

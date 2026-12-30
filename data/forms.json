@@ -1,0 +1,248 @@
+{
+  "_help": "Settings for every form on the site. They all post to the same Google Form, so all leads land in one Sheet, told apart by the Topic column. shared holds the Google Form address and the entry ids (entries); each form below it has its own wording and fields. A field with no column of its own (no id in entries) is added to the Message text, so one Sheet row has everything. A field of type fixed is not shown and always sends its value. Every Topic value used here (the contact form's list, plus Custom gift request, Workshop interest, Product availability and Launch updates) must also be an option in the Google Form's topic question.",
+  "shared": {
+    "endpoint": "https://docs.google.com/forms/d/e/1FAIpQLSeg9JxNuURLB8Bt9ZG5jDavUeDJJD9mr43pogJgFf28jaKang/formResponse",
+    "recaptchaSiteKey": "6LfWYUwuAAAAAM3-tkOdrZJzItx1QDf092zCqyAL",
+    "recaptchaTokenEntry": "",
+    "privacyNote": "We use what you send to reply to you.",
+    "privacyLabel": "Read our privacy policy",
+    "privacyUrl": "/help/privacy.html",
+    "submitLabel": "Send message",
+    "entries": {
+      "name": "entry.703002991",
+      "email": "entry.1798013742",
+      "topic": "entry.883638554",
+      "message": "entry.1415954614"
+    }
+  },
+  "forms": {
+    "contact": {
+      "title": "Send us a message",
+      "intro": "Tell us about your idea and we will reply by email.",
+      "successTitle": "Thank you",
+      "successText": "Your message is in. We will reply as soon as we can.",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name",
+          "maxLength": 100
+        },
+        {
+          "name": "email",
+          "label": "Your email",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email",
+          "maxLength": 200
+        },
+        {
+          "name": "topic",
+          "label": "What is it about?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Custom order",
+            "Party favours",
+            "Wholesale",
+            "An order I placed",
+            "Something else"
+          ]
+        },
+        {
+          "name": "message",
+          "label": "Message",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 2000,
+          "hint": "If it is for an event, include the date and how many pieces."
+        }
+      ]
+    },
+    "custom-gift": {
+      "title": "Tell us about your custom gift or favours",
+      "intro": "A rough idea is enough to start. We will reply by email with questions and ideas.",
+      "submitLabel": "Send my request",
+      "successTitle": "Thank you",
+      "successText": "Your request is in. We will reply by email as soon as we can.",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name",
+          "maxLength": 100
+        },
+        {
+          "name": "email",
+          "label": "Your email",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email",
+          "maxLength": 200
+        },
+        {
+          "name": "topic",
+          "type": "fixed",
+          "value": "Custom gift request"
+        },
+        {
+          "name": "occasion",
+          "label": "What is the occasion?",
+          "type": "select",
+          "options": [
+            "Wedding",
+            "Baby or bridal shower",
+            "Birthday",
+            "Corporate or team gift",
+            "Holiday",
+            "Thank-you favours",
+            "Something else"
+          ]
+        },
+        {
+          "name": "needed-by",
+          "label": "Date you need it by",
+          "type": "date"
+        },
+        {
+          "name": "quantity",
+          "label": "How many pieces",
+          "type": "number",
+          "min": 1,
+          "max": 1000
+        },
+        {
+          "name": "details",
+          "label": "Colours, scents or budget",
+          "type": "text",
+          "maxLength": 300
+        },
+        {
+          "name": "message",
+          "label": "Tell us your idea",
+          "type": "textarea",
+          "required": true,
+          "maxLength": 2000,
+          "hint": "Who is it for, and what do you have in mind?"
+        }
+      ],
+      "anchor": "custom-gift"
+    },
+    "workshop-interest": {
+      "title": "Join the workshop interest list",
+      "intro": "Tell us what you would like to make and we will email you when a date is set.",
+      "submitLabel": "Add me to the list",
+      "successTitle": "You are on the list",
+      "successText": "Thank you. We will email you when a workshop is scheduled.",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name",
+          "maxLength": 100
+        },
+        {
+          "name": "email",
+          "label": "Your email",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email",
+          "maxLength": 200
+        },
+        {
+          "name": "topic",
+          "type": "fixed",
+          "value": "Workshop interest"
+        },
+        {
+          "name": "people",
+          "label": "How many people",
+          "type": "number",
+          "min": 1,
+          "max": 50
+        },
+        {
+          "name": "message",
+          "label": "What would you like to make or learn?",
+          "type": "textarea",
+          "rows": 4,
+          "maxLength": 1000
+        }
+      ]
+    },
+    "notify": {
+      "title": "Tell me when it is available",
+      "intro": "Leave your email and we will write to you about this piece.",
+      "submitLabel": "Notify me",
+      "successTitle": "Thank you",
+      "successText": "We will email you about this piece when there is news.",
+      "headingLevel": "h3",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name",
+          "maxLength": 100
+        },
+        {
+          "name": "email",
+          "label": "Your email",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email",
+          "maxLength": 200
+        },
+        {
+          "name": "topic",
+          "type": "fixed",
+          "value": "Product availability"
+        }
+      ]
+    },
+    "launch-updates": {
+      "title": "Hear about new pieces first",
+      "intro": "We email when something new launches.",
+      "submitLabel": "Sign me up",
+      "successTitle": "You are on the list",
+      "successText": "Thank you. Reply to any of our emails with the word stop and we will remove you.",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text",
+          "autocomplete": "name",
+          "maxLength": 100
+        },
+        {
+          "name": "email",
+          "label": "Your email",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email",
+          "maxLength": 200
+        },
+        {
+          "name": "topic",
+          "type": "fixed",
+          "value": "Launch updates"
+        },
+        {
+          "name": "consent",
+          "label": "Yes, email me when new pieces launch. I can say stop at any time.",
+          "type": "checkbox",
+          "required": true,
+          "sheetLabel": "Consent to launch emails"
+        }
+      ],
+      "anchor": "launch-updates"
+    }
+  }
+}

@@ -30,7 +30,7 @@ const choiceOf = (p, name) => p.options?.choices.find((c) => c.name === name);
 export const variationOf = (p, name) => (p.options ? choiceOf(p, name)?.variationId : p.square?.variationId) || "";
 export const unitPrice = (p, name) => choiceOf(p, name)?.price ?? p.price.from;
 export const canBuy = (p) =>
-  p.status === "available" && (p.options ? p.options.choices.some((c) => c.variationId) : !!p.square?.variationId);
+  (p.status === "available" || p.status === "preorder") && (p.options ? p.options.choices.some((c) => c.variationId) : !!p.square?.variationId);
 
 /* ── Changing the cart ── */
 export function add(p, optionName, qty, max) {
@@ -98,7 +98,7 @@ export async function buyBox(p) {
         }))
     : null;
 
-  const button = h("button", { type: "button", class: "gm-btn gm-btn--block" }, "Add to cart");
+  const button = h("button", { type: "button", class: "gm-btn gm-btn--block" }, p.status === "preorder" ? "Pre-order" : "Add to cart");
   const addNow = () => {
     status.replaceChildren();
     if (!add(p, picked, clamp(), max)) return;
@@ -133,7 +133,7 @@ export async function cartPage() {
 
   const resolve = (l) => {
     const p = cat.products.find((x) => x.slug === l.slug);
-    const ok = !!p && p.status === "available" && variationOf(p, l.option) === l.id;
+    const ok = !!p && (p.status === "available" || p.status === "preorder") && variationOf(p, l.option) === l.id;
     return { l, p, ok, price: ok ? unitPrice(p, l.option) : 0 };
   };
 

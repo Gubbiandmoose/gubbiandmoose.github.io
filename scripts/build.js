@@ -260,7 +260,8 @@ const productBody = `<div class="gm-container">
       <div id="p-options"></div>
       <a class="gm-btn gm-btn--block" id="p-buy" rel="noopener" href="#"></a>
       <p class="gm-note" id="p-buy-note"></p>
-      <p class="gm-note" id="p-custom" hidden>Want it in your colours or with your words? <a href="/help/contact.html">Ask about a custom order</a> before you buy.</p>
+      <div id="p-notify"></div>
+      <p class="gm-note" id="p-custom" hidden>Want it in your colours or with your words? <a href="/help/custom-gifts.html">Ask about a custom order</a> before you buy.</p>
       <ul class="gm-trust"><li>Made by hand in Ottawa</li><li>Free local pickup</li><li>Slight variations from the photos are part of the charm</li></ul>
     </div>
   </div>
@@ -318,7 +319,50 @@ contentPage({ url: "/help/returns.html", pageType: "returns", label: "Returns", 
 contentPage({ url: "/help/contact.html", pageType: "contact", label: "Contact", title: "Contact | Gubbi & Moose", description: "Contact Gubbi & Moose about custom orders, party favours and wholesale.", heading: "Contact", lead: "Reach out to me if you have an idea or want to discuss wholesale prices! Psssst, I have tons of party favour ideas!!", actions: `<a class="gm-btn" href="${mail("Custom%20order%20enquiry")}">Email us</a><a class="gm-btn gm-btn--ghost" href="${site.contact.instagramUrl}" rel="noopener">Message on Instagram</a>` });
 
 contentPage({ url: "/help/privacy.html", pageType: "privacy", label: "Privacy", title: "Privacy policy | Gubbi & Moose", description: "How Gubbi & Moose handles your information, including contact forms, orders, analytics and cookies.", heading: "Privacy policy", lead: "What we collect, why, who helps us handle it, and the choices you have.", actions: '<a class="gm-btn" href="#analytics">Analytics and cookies</a><a class="gm-btn gm-btn--ghost" href="/help/contact.html">Ask us a question</a>' });
+contentPage({ url: "/help/custom-gifts.html", pageType: "custom-gifts", label: "Custom gifts", title: "Custom gifts and party favours | Gubbi & Moose", description: "Handmade custom gifts and party favours for weddings, showers, birthdays and thank-yous, made in your colours and scents. Send a request.", heading: "Custom gifts and party favours", lead: "Weddings, showers, birthdays and thank-you gifts, handmade in your colours and scents.", actions: '<a class="gm-btn" href="#custom-gift">Start your request</a>' });
 contentPage({ url: "/help/terms.html", pageType: "terms", label: "Terms of use", title: "Terms of use | Gubbi & Moose", description: "The terms for using the Gubbi & Moose website: products, prices, checkout on Square, custom orders and returns.", heading: "Terms of use", lead: "The simple ground rules for using this website.", actions: '<a class="gm-btn" href="/help/returns.html">Returns</a><a class="gm-btn gm-btn--ghost" href="/help/privacy.html">Privacy policy</a>' });
+
+/* ── Workshops (data/workshops.json): a listing page and one page per workshop ── */
+const wdata = read("data/workshops.json");
+const workshops = (wdata.workshops || []).filter((w) => w.active !== false);
+const eventLd = (w) => {
+  const url = `${site.baseUrl}/workshops/${w.slug}.html`;
+  const full = w.status === "full" || w.spotsLeft === 0;
+  const ld = {
+    "@context": "https://schema.org", "@type": "Event", name: w.title, description: w.summary, url,
+    startDate: `${w.date}T${w.start}`, ...(w.end ? { endDate: `${w.date}T${w.end}` } : {}),
+    eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: w.location, address: w.location },
+    organizer: { "@type": "Organization", name: site.name, url: site.baseUrl },
+  };
+  if (w.image) ld.image = [abs(w.image.src)];
+  if (w.price != null) ld.offers = { "@type": "Offer", url: w.registerUrl || url, priceCurrency: w.currency || "CAD", price: Number(w.price).toFixed(2), availability: `https://schema.org/${full ? "SoldOut" : "InStock"}` };
+  return ld;
+};
+write("/workshops/all.html", page({
+  url: "/workshops/all.html", pageType: "workshops",
+  title: `${wdata.page.title} | Gubbi & Moose`, description: wdata.page.description,
+  body: `<header class="gm-pagehead"><div class="gm-container gm-narrow">
+  <nav aria-label="Breadcrumb"><ol class="gm-crumbs"><li><a href="/">Home</a></li><li aria-current="page">Workshops</li></ol></nav>
+  <p class="gm-eyebrow" id="page-kicker">${esc(wdata.page.kicker || "")}</p>
+  <h1 class="gm-h1" id="page-title">${esc(wdata.page.title)}</h1>
+  <p class="gm-lead" id="page-lead">${esc(wdata.page.lead || "")}</p>
+</div></header>
+<div id="workshops-root"></div>`,
+}));
+for (const w of workshops) {
+  const url = `/workshops/${w.slug}.html`;
+  write(url, page({
+    url, pageType: "workshop", bodyAttrs: `data-workshop="${esc(w.slug)}"`, ogType: "article", image: w.image?.src, jsonld: [eventLd(w)],
+    title: `${w.title} | Workshops | Gubbi & Moose`, description: w.summary,
+    body: `<header class="gm-pagehead"><div class="gm-container gm-narrow">
+  <nav aria-label="Breadcrumb"><ol class="gm-crumbs"><li><a href="/">Home</a></li><li><a href="/workshops/all.html">Workshops</a></li><li aria-current="page" id="w-crumb">${esc(w.title)}</li></ol></nav>
+  <h1 class="gm-h1" id="w-title">${esc(w.title)}</h1>
+  <p class="gm-lead" id="w-when"></p>
+</div></header>
+<div id="workshop-root"></div>`,
+  }));
+}
 
 /* ── Search ── */
 write("/search.html", page({
