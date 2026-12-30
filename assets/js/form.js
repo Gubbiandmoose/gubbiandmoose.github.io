@@ -44,7 +44,7 @@ export function contactForm(cfg, mailto, extra = {}) {
 
   const uid = String(cfg.id || "form").replace(/[^A-Za-z0-9-]/g, "");
   const evt = uid.replace(/-/g, "_") + "_form";
-  const opened = Date.now();
+  let started = 0; // when the person first touched the form (not when the page loaded)
   const status = h("p", { class: "gm-form__status", role: "status", "aria-live": "polite" });
   /* mousedown is cancelled so pressing Submit does not blur the field being edited: a blur can clear or add an error message
      above the button, move it, and lose the click. The submit handler checks every field anyway. */
@@ -88,7 +88,7 @@ export function contactForm(cfg, mailto, extra = {}) {
   }
 
   /* Bots fill every field they can find; people never see this one. */
-  const trap = h("input", { type: "text", name: "website", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
+  const trap = h("input", { type: "text", name: "hp_z7", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" }); // an odd name, so browsers and password managers do not fill it
   const trapWrap = h("div", { class: "gm-form__trap", "aria-hidden": "true" }, trap);
 
   /* data-clarity-mask hides everything typed here from Clarity recordings, whatever the dashboard masking mode is. */
@@ -99,6 +99,8 @@ export function contactForm(cfg, mailto, extra = {}) {
       h("a", { href: "https://policies.google.com/privacy", rel: "noopener" }, "Privacy Policy"), " and ",
       h("a", { href: "https://policies.google.com/terms", rel: "noopener" }, "Terms of Service"), " apply."));
 
+  form.addEventListener("focusin", () => { started ||= Date.now(); });
+  form.addEventListener("input", () => { started ||= Date.now(); });
   form.addEventListener("focusin", () => track(`${evt}_start`), { once: true });
   if (recaptchaSiteKey) form.addEventListener("focusin", () => loadRecaptcha(recaptchaSiteKey).catch(() => {}), { once: true });
 
@@ -111,11 +113,15 @@ export function contactForm(cfg, mailto, extra = {}) {
       inputs.get(bad[0]).control.focus();
       return;
     }
-    /* Honeypot or instant submit: pretend success, send nothing. */
-    if (trap.value || Date.now() - opened < MIN_FILL_MS) return done();
+    /* Honeypot: bots fill every field they can find, so a filled trap means a bot. Pretend success, send nothing. */
+    if (trap.value) { console.warn("Form: the hidden spam-check field was filled, so nothing was sent."); return done(); }
 
     submit.disabled = true;
     status.textContent = "Sending…";
+    /* A bot submits instantly. Never drop a real person for being quick (or for autofill): take the time a person
+       would have taken, then send. */
+    const wait = MIN_FILL_MS - (Date.now() - (started || Date.now()));
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
     try {
       const body = new URLSearchParams();
       const bundle = [];
